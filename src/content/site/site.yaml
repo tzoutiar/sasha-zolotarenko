@@ -9,7 +9,8 @@ main:
       url: https://www.behance.net/tzoutiar
     - label: Instagram
       url: https://www.instagram.com/tzoutiar/
-    # Telegram: add the link here
+    - label: Telegram
+      url: https://t.me/tzoutiar
   cv:
     brand: cv/Sasha-Zolotarenko-CV-Brand.pdf
     product: cv/Sasha-Zolotarenko-CV-Product.pdf
