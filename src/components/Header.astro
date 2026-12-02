@@ -4,6 +4,7 @@ import Logo from './Logo.astro';
 import { url } from '../lib/url';
 const site = (await getEntry('site', 'main'))!.data;
 ---
+<!-- No background: the header inverts against what is under it (dark on paper, light on dark images). -->
 <header class="site-header wrap">
   <div class="grid row">
     <a class="brand t-mono" href={url('/')} aria-label="Sasha Zolotarenko, home">
@@ -15,52 +16,63 @@ const site = (await getEntry('site', 'main'))!.data;
         <a href={url('/#work')}>Work</a>
         <a href={url('/about/')}>About</a>
         <a href="#contact">Contact</a>
-        <div class="cv">
-          <a class="cv-link" href={url('/' + site.cv.brand)} data-brand={url('/' + site.cv.brand)} data-product={url('/' + site.cv.product)} download>CV ↓</a>
-          <div class="cv-menu paper" role="menu">
-            <span class="paper-sheet"></span>
-            <a role="menuitem" href={url('/' + site.cv.brand)} download>Brand CV ↓</a>
-            <a role="menuitem" href={url('/' + site.cv.product)} download>Product CV ↓</a>
-          </div>
-        </div>
+        <a class="cv-link" href={url('/' + site.cv.brand)} data-brand={url('/' + site.cv.brand)} data-product={url('/' + site.cv.product)} download aria-haspopup="menu">CV ↓</a>
       </div>
-      <div class="lang"><span aria-current="true">EN</span> / <span class="muted" title="Ukrainian version coming soon">UA</span></div>
+      <div class="lang"><span aria-current="true">EN</span> / <span class="dim" title="Ukrainian version coming soon">UA</span></div>
     </nav>
   </div>
 </header>
+
+<!-- Outside the header, so the paper isn't inverted -->
+<div class="cv-menu paper t-mono" role="menu" hidden>
+  <span class="paper-sheet"></span>
+  <a role="menuitem" href={url('/' + site.cv.brand)} download>Brand CV ↓</a>
+  <a role="menuitem" href={url('/' + site.cv.product)} download>Product CV ↓</a>
+</div>
 
 <script>
   // CV: with ?for=brand or ?for=product the button gives that CV straight away,
   // otherwise it opens a small menu with both.
   const lens = document.documentElement.dataset.lens;
   const link = document.querySelector<HTMLAnchorElement>('.cv-link');
-  const cv = document.querySelector('.cv');
-  if (link && cv) {
+  const menu = document.querySelector<HTMLElement>('.cv-menu');
+  if (link && menu) {
     if (lens === 'brand' || lens === 'product') {
       link.href = link.dataset[lens]!;
     } else {
       link.removeAttribute('download');
-      link.addEventListener('click', (e) => { e.preventDefault(); cv.classList.toggle('open'); });
-      document.addEventListener('click', (e) => { if (!cv.contains(e.target as Node)) cv.classList.remove('open'); });
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const r = link.getBoundingClientRect();
+        menu.style.left = `${r.left - 16}px`;
+        menu.style.top = `${r.bottom + 10}px`;
+        menu.hidden = !menu.hidden;
+      });
+      document.addEventListener('click', (e) => { if (e.target !== link && !menu.contains(e.target as Node)) menu.hidden = true; });
+      addEventListener('scroll', () => { menu.hidden = true; }, { passive: true });
     }
   }
 </script>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 30; background: var(--paper); }
-  .row { padding: 28px 0; align-items: center; }
+  .site-header {
+    position: sticky; top: 0; z-index: 30;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
   :global(:root) { --header-h: 76px; }
+  .row { padding: 28px 0; align-items: center; }
   .brand { grid-column: 1 / 7; display: inline-flex; align-items: center; gap: 12px; justify-self: start; }
   .brand:hover { text-decoration: none; }
   .nav { grid-column: 7 / 13; display: flex; justify-content: space-between; align-items: center; }
   .nav-main { display: flex; gap: 24px; align-items: center; }
-  .cv { position: relative; }
+  .dim { opacity: 0.6; }
   .cv-menu {
     --tp-alpha: 0.88;
-    position: absolute; top: calc(100% + 10px); left: -16px;
-    display: none; flex-direction: column; gap: 6px; padding: 12px 16px; white-space: nowrap;
+    position: fixed; z-index: 40;
+    display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; white-space: nowrap;
   }
-  .cv.open .cv-menu { display: flex; }
+  .cv-menu[hidden] { display: none; }
   @media (max-width: 900px) {
     :global(:root) { --header-h: 92px; }
     .row { padding: 16px 0; row-gap: 10px; }

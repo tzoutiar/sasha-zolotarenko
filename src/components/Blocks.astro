@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { url } from '../lib/url';
 interface Props { c: CollectionEntry<'cases'> }
@@ -7,9 +7,12 @@ const { c } = Astro.props;
 const blocks = c.data.blocks;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 let noteNo = 0;
+// Posters for videos: the still frame shows while the video loads
+const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' && b.video && b.image ? (await getImage({ src: b.image, width: 1015, format: 'webp' })).src : undefined));
 ---
 <div class="blocks wrap">
   {blocks.map((b, i) => {
+    const poster = posters[i];
     const last = i === blocks.length - 1;
     if (b.type === 'section') return (
       <section class={`grid block section ${last ? 'is-last' : ''}`} id={b.anchor ?? slug(b.label)}>
@@ -35,7 +38,7 @@ let noteNo = 0;
       <figure class="grid block figure">
         <div class="media" style={!b.image && !b.video ? `aspect-ratio:${b.ratio ?? 1.6}` : undefined}>
           {b.video
-            ? <video src={url(b.video)} autoplay muted loop playsinline preload="metadata" aria-label={b.alt || b.caption}></video>
+            ? <video src={url(b.video)} poster={poster} autoplay muted loop playsinline aria-label={b.alt || b.caption}></video>
             : b.image
               ? <a class="zoom" href={b.image.src} data-zoom><Image src={b.image} alt={b.alt || b.caption} widths={[1015, 2030]} sizes="(max-width: 900px) 100vw, 1015px" /></a>
               : <div class="media-empty t-tag">Image to come</div>}

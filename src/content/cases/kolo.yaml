@@ -78,6 +78,7 @@ blocks:
   caption: Fig. 2 — the sign unfolds from short to full to horizontal, and the same grid holds the posts and the deck
   ratio: 1.334
   image: ../../assets/cases/kolo/f02-the-logo-and-the-grid-in-motion.webp
+  video: /media/kolo/fig02-logo-and-grid.mp4
 - type: step
   number: "03"
   title: Budget first, then scope.
