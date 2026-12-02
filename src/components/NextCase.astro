@@ -1,4 +1,6 @@
 ---
+// "Next case": the next project under a sheet of tracing paper.
+// Scrolling past the very bottom of the page turns over to the next case.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { url } from '../lib/url';
@@ -8,8 +10,11 @@ const d = next.data;
 const W = 1379, H = 800;
 const href = d.ready ? url(`/work/${next.id}/`) : url('/#work');
 ---
-<section class="next wrap" aria-label="Next case">
-  <p class="t-tag label">Next case</p>
+<section class="next wrap" aria-label="Next case" data-next={d.ready ? href : undefined}>
+  <div class="label">
+    <p class="t-tag">Next case</p>
+    <span class="progress" aria-hidden="true"></span>
+  </div>
   <a class="block" href={href}>
     {d.opening.map((cell) => (
       <div class="cell" style={`left:${(cell.x / W) * 100}%;top:${(cell.y / H) * 100}%;width:${(cell.w / W) * 100}%;height:${(cell.h / H) * 100}%`}>
@@ -24,17 +29,42 @@ const href = d.ready ? url(`/work/${next.id}/`) : url('/#work');
   </a>
 </section>
 
+<script>
+  const sec = document.querySelector<HTMLElement>('[data-next]');
+  if (sec) {
+    const target = sec.dataset.next!;
+    const bar = sec.querySelector<HTMLElement>('.progress')!;
+    const NEED = 420; // how far to keep scrolling past the bottom
+    let pull = 0, idle = 0, gone = false, touchY = 0;
+    const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const setPull = (v: number) => {
+      pull = Math.max(0, v);
+      bar.style.transform = `scaleX(${Math.min(1, pull / NEED)})`;
+      clearTimeout(idle);
+      idle = window.setTimeout(() => setPull(0), 900);
+      if (pull >= NEED && !gone) { gone = true; document.body.classList.add('leaving'); setTimeout(() => { location.href = target; }, 350); }
+    };
+    addEventListener('wheel', (e) => { if (atBottom() && e.deltaY > 0) setPull(pull + e.deltaY); else if (e.deltaY < 0) setPull(0); }, { passive: true });
+    addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', (e) => {
+      const dy = touchY - e.touches[0].clientY; touchY = e.touches[0].clientY;
+      if (atBottom() && dy > 0) setPull(pull + dy * 2.2); else if (dy < 0) setPull(0);
+    }, { passive: true });
+    addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && atBottom()) setPull(pull + 140); });
+  }
+</script>
+
 <style>
   .next { padding-top: 272px; padding-bottom: 104px; }
-  .label { padding-bottom: 24px; }
+  .label { position: relative; display: flex; justify-content: space-between; padding-bottom: 24px; }
+  .progress { position: absolute; left: 0; right: 0; bottom: 12px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; }
   .block { position: relative; display: block; aspect-ratio: 1360 / 600; overflow: hidden; }
   .block:hover { text-decoration: none; }
-  .cell { position: absolute; overflow: hidden; transition: transform 0.6s ease; }
-  .block:hover .cell { transform: scale(1.04); }
+  .cell { position: absolute; overflow: hidden; }
   .cell :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .cell-empty { width: 100%; height: 100%; background: rgb(33 33 31 / 0.08); }
-  .sheet { --tp-alpha: 0.86; position: absolute; inset: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.6s ease; }
-  .block:hover .sheet { transform: translateY(-6%); }
+  .sheet { --tp-alpha: 0.86; position: absolute; inset: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  :global(body.leaving main) { transform: translateY(-40px); transition: transform 0.35s ease; }
   @media (max-width: 900px) {
     .next { padding-top: 120px; padding-bottom: 56px; }
     .block { aspect-ratio: 4 / 5; }

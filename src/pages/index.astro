@@ -115,7 +115,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const show = f === 'all' || p.dataset.kind === f || (f.startsWith('skill:') && p.dataset.skills!.split('|').includes(f.slice(6)));
       p.hidden = !show;
     });
-    document.getElementById('work')!.scrollIntoView({ behavior: 'smooth' });
   }));
 
   // The hover paper follows the cursor
@@ -133,7 +132,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <style>
   .body { padding: 64px 0 168px; align-items: start; }
 
-  .sidebar { grid-column: 1 / 4; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 64px; }
+  .sidebar { grid-column: 1 / 4; position: sticky; top: calc(var(--header-h) + 24px); display: flex; flex-direction: column; gap: 64px; }
   .intro { margin-bottom: 40px; }
   .list { display: flex; flex-direction: column; gap: 8px; }
   .list .t-tag:first-child { margin-bottom: 12px; }
@@ -154,9 +153,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     --tp-alpha: 0.8;
     position: absolute; left: 0; top: 0; width: 361px; max-width: 80%;
     padding: 20px 24px 18px; display: flex; flex-direction: column; gap: 14px;
-    opacity: 0; transition: opacity 0.2s ease; pointer-events: none;
+    visibility: hidden; pointer-events: none;
   }
-  .cover:hover .hover { opacity: 1; }
+  .cover:hover .hover { visibility: visible; }
   .cta { align-self: flex-end; }
   .caption { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
   .title { font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; }

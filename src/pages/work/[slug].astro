@@ -32,7 +32,7 @@ const sections = d.blocks.filter((b) => b.type === 'section' || b.type === 'pape
 </Base>
 
 <style>
-  .strip { position: sticky; top: 0; z-index: 10; background: var(--paper); margin-top: 24px; }
+  .strip { position: sticky; top: var(--header-h); z-index: 10; background: var(--paper); margin-top: 24px; }
   .strip-row { padding: 16px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
   .strip-title { grid-column: 1 / 7; }
   .strip-nav { grid-column: 10 / 13; display: flex; justify-content: space-between; gap: 12px; }
