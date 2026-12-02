@@ -1,0 +1,46 @@
+number: "01"
+order: 2
+ready: false
+kind: Product
+skills:
+- Product thinking
+- UX & flows
+year: 2026
+title: Bite-sized lessons in a real day
+homeTitle: Bite-sized lessons in a real day
+description: "A plan screen that turned “bite-sized lessons” from a slogan into a real day: 10, 15 or 20 minutes, split into learn, practice and speak."
+hook: "A plan screen that turned “bite-sized lessons” from a slogan into a real day: 10, 15 or 20 minutes, split into learn, practice and speak."
+facts:
+- label: Role
+  value: Product Designer, Monetization
+- label: Company
+  value: Promova
+- label: Scope
+  value: Android and iOS
+- label: Team
+  value: PM, engineer, head of design, UX writer
+- label: Outcome
+  value: +24% start → purchase on Android
+cover: ../../assets/covers/cover-01-bite-sized-lessons.webp
+opening:
+- x: 920
+  y: 30
+  w: 210
+  h: 263
+- x: 230
+  y: 30
+  w: 210
+  h: 263
+- x: 460
+  y: 393
+  w: 210
+  h: 144
+- x: 690
+  y: 391
+  w: 210
+  h: 199
+- x: 1150
+  y: 391
+  w: 210
+  h: 263
+next: harbour

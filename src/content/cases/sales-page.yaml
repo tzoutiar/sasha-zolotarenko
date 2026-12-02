@@ -1,0 +1,42 @@
+number: "04"
+order: 8
+ready: false
+kind: Product
+skills:
+- Web & sales pages
+- Product thinking
+year: 2026
+title: A sales page where the plan is the spine
+homeTitle: A sales page where the plan is the spine
+description: Before-and-after and the plan were proven, and Promova had tested both. I made the plan the spine of the whole page, and gave the before-and-after a feeling people know.
+hook: Before-and-after and the plan were proven, and Promova had tested both. I made the plan the spine of the whole page, and gave the before-and-after a feeling people know.
+facts:
+- label: Role
+  value: Product Designer, Monetization
+- label: Company
+  value: Promova
+- label: Scope
+  value: Web · a long sales page
+- label: Team
+  value: PM
+- label: Outcome
+  value: Delivered, not tested before I left
+cover: ../../assets/covers/cover-04-sales-page.webp
+opening:
+- x: 919
+  y: 1
+  w: 324
+  h: 502
+- x: 461
+  y: 277
+  w: 209
+  h: 504
+- x: 235
+  y: 525
+  w: 209
+  h: 261
+- x: 460
+  y: 430
+  w: 210
+  h: 240
+next: youth-centre-lntu

@@ -1,0 +1,43 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Opening from '../../components/Opening.astro';
+import Blocks from '../../components/Blocks.astro';
+import NextCase from '../../components/NextCase.astro';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases', (c) => c.data.ready && !c.data.hidden);
+  return cases.map((c) => ({ params: { slug: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+const d = c.data;
+const next = d.next ? await getEntry('cases', d.next) : undefined;
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const sections = d.blocks.filter((b) => b.type === 'section' || b.type === 'paper') as { label: string; anchor?: string }[];
+---
+<Base title={d.homeTitle} description={d.description}>
+  <main>
+    <Opening c={c} />
+    <div class="strip wrap" data-strip>
+      <div class="grid strip-row">
+        <p class="t-mono strip-title">{d.stripTitle ?? d.homeTitle}</p>
+        <nav class="strip-nav" aria-label="Sections">
+          {sections.map((s) => <a class="t-tag muted" href={`#${s.anchor ?? slug(s.label)}`}>{s.label}</a>)}
+        </nav>
+      </div>
+    </div>
+    <Blocks c={c} />
+    {next && !next.data.hidden && <NextCase next={next} />}
+  </main>
+</Base>
+
+<style>
+  .strip { position: sticky; top: 0; z-index: 10; background: var(--paper); margin-top: 24px; }
+  .strip-row { padding: 16px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .strip-title { grid-column: 1 / 7; }
+  .strip-nav { grid-column: 10 / 13; display: flex; justify-content: space-between; gap: 12px; }
+  @media (max-width: 900px) {
+    .strip-nav { display: none; }
+    .strip-title { grid-column: 1 / -1; }
+  }
+</style>

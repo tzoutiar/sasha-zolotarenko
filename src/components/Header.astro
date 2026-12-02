@@ -1,0 +1,69 @@
+---
+import { getEntry } from 'astro:content';
+import Logo from './Logo.astro';
+import { url } from '../lib/url';
+const site = (await getEntry('site', 'main'))!.data;
+---
+<header class="site-header wrap">
+  <div class="grid row">
+    <a class="brand t-mono" href={url('/')} aria-label="Sasha Zolotarenko, home">
+      <Logo />
+      <span>Sasha Zolotarenko</span>
+    </a>
+    <nav class="nav t-mono" aria-label="Main">
+      <div class="nav-main">
+        <a href={url('/#work')}>Work</a>
+        <a href={url('/about/')}>About</a>
+        <a href="#contact">Contact</a>
+        <div class="cv">
+          <a class="cv-link" href={url('/' + site.cv.brand)} data-brand={url('/' + site.cv.brand)} data-product={url('/' + site.cv.product)} download>CV ↓</a>
+          <div class="cv-menu paper" role="menu">
+            <span class="paper-sheet"></span>
+            <a role="menuitem" href={url('/' + site.cv.brand)} download>Brand CV ↓</a>
+            <a role="menuitem" href={url('/' + site.cv.product)} download>Product CV ↓</a>
+          </div>
+        </div>
+      </div>
+      <div class="lang"><span aria-current="true">EN</span> / <span class="muted" title="Ukrainian version coming soon">UA</span></div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // CV: with ?for=brand or ?for=product the button gives that CV straight away,
+  // otherwise it opens a small menu with both.
+  const lens = document.documentElement.dataset.lens;
+  const link = document.querySelector<HTMLAnchorElement>('.cv-link');
+  const cv = document.querySelector('.cv');
+  if (link && cv) {
+    if (lens === 'brand' || lens === 'product') {
+      link.href = link.dataset[lens]!;
+    } else {
+      link.removeAttribute('download');
+      link.addEventListener('click', (e) => { e.preventDefault(); cv.classList.toggle('open'); });
+      document.addEventListener('click', (e) => { if (!cv.contains(e.target as Node)) cv.classList.remove('open'); });
+    }
+  }
+</script>
+
+<style>
+  .site-header { position: relative; z-index: 20; }
+  .row { padding: 28px 0; align-items: center; }
+  .brand { grid-column: 1 / 7; display: inline-flex; align-items: center; gap: 12px; justify-self: start; }
+  .brand:hover { text-decoration: none; }
+  .nav { grid-column: 7 / 13; display: flex; justify-content: space-between; align-items: center; }
+  .nav-main { display: flex; gap: 24px; align-items: center; }
+  .cv { position: relative; }
+  .cv-menu {
+    --tp-alpha: 0.88;
+    position: absolute; top: calc(100% + 10px); left: -16px;
+    display: none; flex-direction: column; gap: 6px; padding: 12px 16px; white-space: nowrap;
+  }
+  .cv.open .cv-menu { display: flex; }
+  @media (max-width: 900px) {
+    .row { padding: 16px 0; row-gap: 10px; }
+    .brand { grid-column: 1 / -1; }
+    .nav { grid-column: 1 / -1; }
+    .nav-main { gap: 16px; }
+  }
+</style>

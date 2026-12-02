@@ -1,0 +1,46 @@
+number: "10"
+order: 5
+ready: false
+kind: Brand
+skills:
+- Identity
+- Motion
+year: 2022
+title: "Octopi: a calm, clever brand for a trading tool"
+homeTitle: Octopi — a calm, clever brand for a trading tool
+description: Trading is linked with quick money and empty promises, so a new brand starts with low trust. Octopi had to look confident, practical and calm, because good trading runs on thinking.
+hook: Trading is linked with quick money and empty promises, so a new brand starts with low trust. Octopi had to look confident, practical and calm, because good trading runs on thinking.
+facts:
+- label: Role
+  value: Brand designer, League Design Agency
+- label: Company
+  value: Octopi Technologies
+- label: Scope
+  value: Identity, generative graphics in After Effects
+- label: Team
+  value: Design director Mike Samovarov, team lead Aleks Gusakov, project manager Maryna Blyzniuk
+- label: Outcome
+  value: Behance Featured · Led to at least 3 new clients for the agency
+cover: ../../assets/covers/cover-09-octopi.webp
+opening:
+- x: 690
+  y: 30
+  w: 210
+  h: 263
+- x: 1150
+  y: 30
+  w: 210
+  h: 263
+- x: 230
+  y: 391
+  w: 210
+  h: 263
+- x: 460
+  y: 391
+  w: 210
+  h: 263
+- x: 1150
+  y: 391
+  w: 210
+  h: 263
+next: paywall-story

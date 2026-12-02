@@ -1,0 +1,46 @@
+number: "12"
+order: 9
+ready: false
+kind: Brand
+skills:
+- Identity
+- Design systems
+year: 2026
+title: "Youth Centre LNTU: an identity anyone can run"
+homeTitle: Youth Centre LNTU — an identity anyone can run
+description: "A space that rearranges itself around the people who use it. The identity had to behave the same way: a logic people run themselves, which keeps working after I’m gone."
+hook: "A space that rearranges itself around the people who use it. The identity had to behave the same way: a logic people run themselves, which keeps working after I’m gone."
+facts:
+- label: Role
+  value: Brand designer, solo
+- label: Company
+  value: Youth Centre LNTU
+- label: Scope
+  value: Identity system and guidelines
+- label: Tools
+  value: Illustrator, Photoshop, Figma AI
+- label: Outcome
+  value: Set of templates ready to use
+cover: ../../assets/covers/cover-11-youth-centre-lntu.webp
+opening:
+- x: 230
+  y: 30
+  w: 210
+  h: 263
+- x: 920
+  y: 30
+  w: 210
+  h: 263
+- x: 460
+  y: 390
+  w: 210
+  h: 262
+- x: 690
+  y: 391
+  w: 210
+  h: 263
+- x: 1150
+  y: 391
+  w: 210
+  h: 263
+next: seldom

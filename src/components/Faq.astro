@@ -1,0 +1,22 @@
+---
+interface Props { items: { q: string; a: string }[]; openFirst?: boolean }
+const { items, openFirst = true } = Astro.props;
+---
+<div class="faq">
+  {items.map((it, i) => (
+    <details name="faq" open={openFirst && i === 0}>
+      <summary class="t-body"><span>{it.q}</span><span class="sign t-tag" aria-hidden="true"></span></summary>
+      <p class="t-body muted">{it.a}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  details { border-top: 1px solid var(--rule); padding: 14px 0; }
+  details:last-child { border-bottom: 1px solid var(--rule); }
+  summary { list-style: none; display: flex; justify-content: space-between; gap: 20px; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .sign::before { content: '+'; }
+  details[open] .sign::before { content: '−'; }
+  details p { margin-top: 8px; max-width: 555px; }
+</style>

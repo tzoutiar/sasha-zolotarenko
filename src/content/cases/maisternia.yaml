@@ -1,0 +1,51 @@
+number: "06"
+order: 7
+ready: false
+kind: Brand
+skills:
+- Identity
+- Packaging & merch
+- Web & sales pages
+title: "Maisternia: 122 tools in one box"
+homeTitle: Maisternia — 122 youth-work tools in one box
+description: "A card game for youth workers: 122 tools, each with a story from real practice. I designed it as one system, from the logo to the box, the website and an online demo."
+hook: "A card game for youth workers: 122 tools, each with a story from real practice. I designed it as one system, from the logo to the box, the website and an online demo."
+facts:
+- label: Role
+  value: Designer, end to end
+- label: Company
+  value: Maisternia, a card game
+- label: Scope
+  value: Cards, box, instructions, social, website, demo
+- label: Team
+  value: With the game author, Viktor Zolotarenko
+- label: Outcome
+  value: Printed, on sale, site and demo live
+cover: ../../assets/covers/cover-06-maisternia.webp
+opening:
+- x: 1151
+  y: 30
+  w: 210
+  h: 263
+  image: ../../assets/cases/maisternia/o01.webp
+- x: 689
+  y: 30
+  w: 210
+  h: 263
+  image: ../../assets/cases/maisternia/o02.webp
+- x: 230
+  y: 391
+  w: 210
+  h: 263
+  image: ../../assets/cases/maisternia/o03.webp
+- x: 461
+  y: 391
+  w: 210
+  h: 263
+  image: ../../assets/cases/maisternia/o04.webp
+- x: 920
+  y: 391
+  w: 210
+  h: 263
+  image: ../../assets/cases/maisternia/o05.webp
+next: sales-page

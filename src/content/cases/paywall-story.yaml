@@ -1,0 +1,42 @@
+number: "02"
+order: 6
+ready: false
+kind: Product
+skills:
+- Product thinking
+- Motion
+year: 2026
+title: A paywall story built on what people click
+homeTitle: A paywall story built on what people click
+description: "Eleven education paywalls and our own ad data, turned into one story across six screens: feel it, understand it, believe it, buy it."
+hook: "Eleven education paywalls and our own ad data, turned into one story across six screens: feel it, understand it, believe it, buy it."
+facts:
+- label: Role
+  value: Product Designer, Monetization
+- label: Company
+  value: Promova
+- label: Scope
+  value: iOS and Android · ~6 screens
+- label: Team
+  value: PM, engineers, UX writer
+- label: Outcome
+  value: Concept, not shipped before I left
+cover: ../../assets/covers/cover-02-paywall-story.webp
+opening:
+- x: 230
+  y: 392
+  w: 210
+  h: 263
+- x: 803
+  y: 30
+  w: 210
+  h: 263
+- x: 1150
+  y: 30
+  w: 210
+  h: 263
+- x: 920
+  y: 392
+  w: 210
+  h: 263
+next: maisternia

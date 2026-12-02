@@ -1,0 +1,47 @@
+main:
+  intro: "I design identities, and the systems that hold them up: inside apps, on sales pages, on paper. Six years in brand, eight months in product."
+  footer: "Sasha Zolotarenko designs identities and the systems that hold them up. Logo drawn by hand, the rest built in code. All projects shown with permission."
+  email: tzoutiar@gmail.com
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/sasha-zolotarenko
+    - label: Behance
+      url: https://www.behance.net/tzoutiar
+    - label: Instagram
+      url: https://www.instagram.com/tzoutiar/
+    # Telegram: add the link here
+  cv:
+    brand: cv/Sasha-Zolotarenko-CV-Brand.pdf
+    product: cv/Sasha-Zolotarenko-CV-Product.pdf
+  faq:
+    - q: Where are you based, and do you work remotely?
+      a: Kyiv, Ukraine, UTC+2. Open to remote. I’ve worked with clients in the UK and the US and set call times that suit both sides.
+      home: true
+    - q: What are your salary expectations?
+      a: From $1,800 a month for a full-time role. The final number depends on the role, the field and the scope, so I’m happy to talk it through.
+      home: true
+    - q: Full-time or contract?
+      a: Both. As a sole proprietor I can invoice B2B. I work best with a flexible schedule.
+      home: true
+    - q: When can you start?
+      a: A few days to a week after we agree.
+      home: true
+    - q: What roles are you looking for?
+      a: Brand designer in a product company, or a product designer where the brand matters. The domain is open.
+      home: true
+    - q: What languages do you speak?
+      a: Ukrainian (native) and English (C1). I run client calls and presentations in English.
+    - q: Where have you worked?
+      a: "Promova: Brand & Communication Designer 2025–26, Product Designer (Monetization) 2026 · League Design Agency: Brand Designer 2021–25 · Centre of United Actions: in-house designer 2020–21"
+    - q: What’s your education?
+      a: Ostroh Academy, Germanic languages and literature · School of Visual Communication · Projector
+    - q: What tools do you use?
+      a: Figma, Illustrator, Photoshop, InDesign, After Effects, Jitter, Weblium, Claude, Gemini
+    - q: What’s outside your field?
+      a: Illustration and 3D. I direct 3D artists, I don’t model.
+    - q: What’s your process?
+      a: I start from the brief and what the business needs from it, look at what’s already out there, and sketch a few directions. We choose one together, and I test it where it will live — a mockup, a print sample, a screen in the flow — before I hand over files people can keep using.
+    # - q: What work do you enjoy least?
+    #   a: (Sasha's answer)
+    - q: Do you do test tasks?
+      a: Yes, when they’re scoped. Have a look through the work here first — I may have done something close already.

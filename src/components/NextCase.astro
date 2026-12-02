@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+interface Props { next: CollectionEntry<'cases'> }
+const { next } = Astro.props;
+const d = next.data;
+const W = 1379, H = 800;
+const href = d.ready ? url(`/work/${next.id}/`) : url('/#work');
+---
+<section class="next wrap" aria-label="Next case">
+  <p class="t-tag label">Next case</p>
+  <a class="block" href={href}>
+    {d.opening.map((cell) => (
+      <div class="cell" style={`left:${(cell.x / W) * 100}%;top:${(cell.y / H) * 100}%;width:${(cell.w / W) * 100}%;height:${(cell.h / H) * 100}%`}>
+        {cell.image ? <Image src={cell.image} alt="" widths={[cell.w, cell.w * 2]} sizes="20vw" /> : <div class="cell-empty"></div>}
+      </div>
+    ))}
+    <div class="sheet paper">
+      <span class="paper-sheet"></span>
+      <p class="t-tag">{[d.kind, ...d.skills].join(' · ')}</p>
+      <p class="t-heading">{d.title} →</p>
+    </div>
+  </a>
+</section>
+
+<style>
+  .next { padding-top: 272px; padding-bottom: 104px; }
+  .label { padding-bottom: 24px; }
+  .block { position: relative; display: block; aspect-ratio: 1360 / 600; overflow: hidden; }
+  .block:hover { text-decoration: none; }
+  .cell { position: absolute; overflow: hidden; transition: transform 0.6s ease; }
+  .block:hover .cell { transform: scale(1.04); }
+  .cell :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .cell-empty { width: 100%; height: 100%; background: rgb(33 33 31 / 0.08); }
+  .sheet { --tp-alpha: 0.86; position: absolute; inset: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.6s ease; }
+  .block:hover .sheet { transform: translateY(-6%); }
+  @media (max-width: 900px) {
+    .next { padding-top: 120px; padding-bottom: 56px; }
+    .block { aspect-ratio: 4 / 5; }
+  }
+</style>

@@ -1,0 +1,42 @@
+number: "11"
+order: 3
+ready: false
+kind: Brand
+skills:
+- Identity
+- Art direction
+year: 2024
+title: "Harbour: a transport hub between crypto and the bank"
+homeTitle: Harbour — a transport hub between crypto and the bank
+description: A British neobank that connects crypto and traditional finance in one app. I turned that into a transport hub, where you change between worlds without losing time.
+hook: A British neobank that connects crypto and traditional finance in one app. I turned that into a transport hub, where you change between worlds without losing time.
+facts:
+- label: Role
+  value: Brand designer, League Design Agency
+- label: Company
+  value: Harbour, a British neobank
+- label: Scope
+  value: Identity and 3D direction
+- label: Team
+  value: Design director Mike Samovarov, team lead Aleks Gusakov, project manager Maryna Blyzniuk; 3D designers Vadim Revin and Dima Khrunov, directed by me
+- label: Outcome
+  value: From 7 of 10 to a satisfied client
+cover: ../../assets/covers/cover-10-harbour.webp
+opening:
+- x: 689
+  y: 30
+  w: 210
+  h: 263
+- x: 230
+  y: 391
+  w: 321
+  h: 262
+- x: 919
+  y: 30
+  w: 326
+  h: 262
+- x: 920
+  y: 391
+  w: 210
+  h: 263
+next: sell-after-the-value

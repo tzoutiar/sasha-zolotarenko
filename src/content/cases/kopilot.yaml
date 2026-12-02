@@ -1,0 +1,37 @@
+number: "16"
+order: 15
+ready: false
+kind: Brand
+skills:
+- Packaging & merch
+year: 2024
+title: A box that puts the tag in the centre
+homeTitle: Kopilot — a box that puts the tag in the centre
+description: Kopilot is an NFC tag that carries a person’s medical data. The tag is the whole product, so the box is built around it.
+hook: Kopilot is an NFC tag that carries a person’s medical data. The tag is the whole product, so the box is built around it.
+facts:
+- label: Role
+  value: Brand designer, League Design Agency
+- label: Company
+  value: Kopilot, kopilot.id
+- label: Scope
+  value: Box, foil pouch, print files
+- label: Team
+  value: Team lead Aleks Gusakov, the print house engineers
+- label: Outcome
+  value: In production, sold on kopilot.id
+cover: ../../assets/covers/cover-19-kopilot-box.webp
+opening:
+- x: 920
+  y: 30
+  w: 210
+  h: 263
+- x: 461
+  y: 344
+  w: 436
+  h: 321
+- x: 1150
+  y: 391
+  w: 210
+  h: 263
+next: functional-drink

@@ -1,0 +1,23 @@
+number: "15"
+order: 17
+ready: false
+kind: Note
+skills:
+- Identity
+- Product thinking
+year: 2026
+title: Brand is a bridge, too
+homeTitle: Brand is a bridge, too
+description: "What product design taught me about brand identity: it is a bridge between a business and its people, and someone has to keep it balanced."
+hook: "What product design taught me about brand identity: it is a bridge between a business and its people, and someone has to keep it balanced."
+facts:
+- label: Kind
+  value: Note
+- label: About
+  value: Brand identity, seen from product
+- label: Grew from
+  value: My experience as product and brand designer
+- label: Read
+  value: "2 minutes"
+cover: ../../assets/covers/cover-18-brand-is-a-bridge-too.webp
+opening: []

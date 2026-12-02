@@ -1,0 +1,41 @@
+number: "07"
+order: 11
+ready: false
+kind: Print
+skills:
+- Editorial
+year: 2021
+title: An annual report you read like a journey
+homeTitle: An annual report you read like a journey
+description: Right after a big rebrand, the Centre of United Actions expected a standard annual report. I proposed one where every spread moves the story forward, and defended it until the team agreed.
+hook: Right after a big rebrand, the Centre of United Actions expected a standard annual report. I proposed one where every spread moves the story forward, and defended it until the team agreed.
+facts:
+- label: Role
+  value: In-house designer
+- label: Company
+  value: Centre of United Actions, an NGO
+- label: Scope
+  value: Annual report 2020, print and PDF
+- label: Tools
+  value: InDesign, Photoshop, Illustrator
+- label: Outcome
+  value: Printed and published
+cover: ../../assets/covers/cover-07-annual-report.webp
+opening:
+- x: 575
+  y: 391
+  w: 210
+  h: 263
+- x: 1150
+  y: 391
+  w: 210
+  h: 263
+- x: 230
+  y: 391
+  w: 322
+  h: 262
+- x: 920
+  y: 30
+  w: 210
+  h: 263
+next: history-book

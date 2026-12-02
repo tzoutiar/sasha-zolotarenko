@@ -1,0 +1,28 @@
+{
+  "name": "sasha-zolotarenko",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "local": "LOCAL_FONTS=1 astro build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tzoutiar/sasha-zolotarenko.git"
+  },
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/tzoutiar/sasha-zolotarenko/issues"
+  },
+  "homepage": "https://github.com/tzoutiar/sasha-zolotarenko#readme",
+  "dependencies": {
+    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "private": true,
+  "type": "module"
+}

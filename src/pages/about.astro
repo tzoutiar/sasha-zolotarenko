@@ -1,0 +1,51 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { url } from '../lib/url';
+const site = (await getEntry('site', 'main'))!.data;
+---
+<Base title="About">
+  <main class="wrap">
+    <section class="grid sec first">
+      <div class="label"><h1 class="t-section">Hi, I’m Sasha</h1><p class="t-tag muted">About · Kyiv</p></div>
+      <div class="body">
+        <p class="t-body">I design identities, and the systems that hold them up: inside apps, on sales pages, on paper. Six years in brand, and since January 2026 in product, where I learned that a good interface also has to sell.</p>
+        <p class="t-body">I don’t so much organise chaos as make things out of it: searching, collecting, combining, until one option is clearly the right one for the client.</p>
+      </div>
+    </section>
+
+    <!-- Portrait and "Hands" come later, when Sasha has the photos and lines. -->
+
+    <section class="grid sec">
+      <div class="label"><h2 class="t-section">Quick facts</h2><p class="t-tag muted">For recruiters</p></div>
+      <div class="body">
+        <p class="t-body muted">Answers to the questions I’m usually asked first.</p>
+        <Faq items={site.faq} />
+        <p class="t-body cv">CV · <a href={url('/' + site.cv.brand)} download>Brand ↓</a> · <a href={url('/' + site.cv.product)} download>Product ↓</a></p>
+      </div>
+    </section>
+
+    <section class="grid sec last">
+      <div class="label"><h2 class="t-section">Say hello</h2><p class="t-tag muted">Contact</p></div>
+      <div class="body">
+        <a class="t-body" href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="t-body links">{site.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .sec { padding-top: 168px; align-items: start; }
+  .first { padding-top: 104px; }
+  .last { padding-bottom: 168px; }
+  .label { grid-column: 1 / 4; display: flex; flex-direction: column; gap: 10px; }
+  .body { grid-column: 4 / 9; display: flex; flex-direction: column; gap: 22px; }
+  .links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .cv { padding-top: 12px; }
+  @media (max-width: 900px) {
+    .sec { padding-top: 80px; row-gap: 20px; }
+    .label, .body { grid-column: 1 / -1; }
+  }
+</style>

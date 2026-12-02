@@ -1,0 +1,41 @@
+number: "14"
+order: 14
+ready: false
+kind: Brand
+skills:
+- Packaging & merch
+year: 2025
+title: Event design under a week
+homeTitle: Event design under a week
+description: "Promova at DOU Marketing Day 2025: a big booth built from the identity’s blocks in under a week, then a merch set, every piece prepared for print and every word checked."
+hook: "Promova at DOU Marketing Day 2025: a big booth built from the identity’s blocks in under a week, then a merch set, every piece prepared for print and every word checked."
+facts:
+- label: Role
+  value: Brand & Communication Designer
+- label: Company
+  value: Promova
+- label: Scope
+  value: Booth, print files, T-shirts, socks, pencils, shopper
+- label: Event
+  value: DOU Marketing Day
+- label: Outcome
+  value: Booth and merch in two weeks
+cover: ../../assets/covers/cover-15-booth-and-merch.webp
+opening:
+- x: 1039
+  y: 30
+  w: 321
+  h: 263
+- x: 688
+  y: 391
+  w: 325
+  h: 263
+- x: 114
+  y: 392
+  w: 210
+  h: 263
+- x: 347
+  y: 392
+  w: 210
+  h: 263
+next: kopilot

@@ -1,0 +1,30 @@
+number: "03"
+order: 4
+ready: false
+kind: Product
+skills:
+- UX & flows
+- Product thinking
+year: 2026
+title: Sell after the value, not before it
+homeTitle: Sell after the value, not before it
+description: Three paywalls in three days were requested. I designed three days of lessons and one paywall at the end, mostly by adapting screens we already had.
+hook: Three paywalls in three days were requested. I designed three days of lessons and one paywall at the end, mostly by adapting screens we already had.
+facts:
+- label: Role
+  value: Product Designer, Monetization
+- label: Company
+  value: Promova
+- label: Scope
+  value: iOS and Android · flow + 2 screens
+- label: Team
+  value: PM, manager, engineers
+- label: Outcome
+  value: Delivered, not tested before I left
+cover: ../../assets/covers/cover-03-sell-after-the-value.webp
+opening:
+- x: 686
+  y: 324
+  w: 675
+  h: 337
+next: octopi

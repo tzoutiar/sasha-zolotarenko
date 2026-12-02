@@ -1,0 +1,45 @@
+number: "08"
+order: 12
+ready: false
+kind: Print
+skills:
+- Editorial
+year: 2021
+title: A 200-page history book, and old photos turned into a style
+homeTitle: A 200-page history book, and old photos turned into a style
+description: A book on the history of the balance of power in independent Ukraine, full of archive photos too poor to print. I was the only designer, with no art director.
+hook: A book on the history of the balance of power in independent Ukraine, full of archive photos too poor to print. I was the only designer, with no art director.
+facts:
+- label: Role
+  value: In-house designer, the only one
+- label: Company
+  value: Centre of United Actions, an NGO
+- label: Scope
+  value: A 200-page book, print
+- label: Tools
+  value: InDesign, Photoshop, Illustrator
+- label: Outcome
+  value: Printed
+cover: ../../assets/covers/cover-07b-history-book.webp
+opening:
+- x: 230
+  y: 30
+  w: 210
+  h: 263
+- x: 805
+  y: 30
+  w: 210
+  h: 263
+- x: 1036
+  y: 30
+  w: 324
+  h: 263
+- x: 460
+  y: 391
+  w: 323
+  h: 262
+- x: 805
+  y: 391
+  w: 210
+  h: 263
+next: "14-languages"

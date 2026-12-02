@@ -1,0 +1,46 @@
+number: "17"
+order: 16
+ready: false
+kind: Brand
+skills:
+- Packaging & merch
+- Workflow & AI
+year: 2026
+title: Packaging that fits the price of the drink
+homeTitle: A functional drink — packaging that fits its price
+description: A functional drink in sachets. I took the box from a few AI pictures to a format, an exact drawing, a print-house sample and product photos.
+hook: A functional drink in sachets. I took the box from a few AI pictures to a format, an exact drawing, a print-house sample and product photos.
+facts:
+- label: Role
+  value: Brand designer, freelance
+- label: Company
+  value: A functional drink brand, under NDA
+- label: Scope
+  value: Format, drawing, mockups, photos
+- label: Tools
+  value: Figma, Illustrator, Gemini, Claude
+- label: Outcome
+  value: A print-house sample and product photos
+cover: ../../assets/covers/cover-20-functional-drink-box.webp
+opening:
+- x: 230
+  y: 30
+  w: 210
+  h: 263
+- x: 689
+  y: 30
+  w: 322
+  h: 263
+- x: 460
+  y: 391
+  w: 210
+  h: 263
+- x: 920
+  y: 391
+  w: 210
+  h: 263
+- x: 1150
+  y: 30
+  w: 210
+  h: 263
+next: brand-is-a-bridge

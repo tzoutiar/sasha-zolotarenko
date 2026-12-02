@@ -1,0 +1,37 @@
+number: "13"
+order: 13
+ready: false
+kind: Brand
+skills:
+- Workflow & AI
+year: 2025
+title: "14 languages in an afternoon"
+homeTitle: "14 languages in an afternoon"
+description: Infographics and store screenshots in many languages were adapted by hand. A plugin and a format for translators cut days to hours, and then the routine moved to another team.
+hook: Infographics and store screenshots in many languages were adapted by hand. A plugin and a format for translators cut days to hours, and then the routine moved to another team.
+facts:
+- label: Role
+  value: Brand & Communication Designer
+- label: Company
+  value: Promova
+- label: Scope
+  value: Localisation plugin and workflow
+- label: Team
+  value: A developer, the localisation and SEO teams
+- label: Outcome
+  value: "2–3 days → about 4 hours"
+cover: ../../assets/covers/cover-13-14-languages-in-an-afternoon-visual-t.webp
+opening:
+- x: 1150
+  y: 391
+  w: 210
+  h: 263
+- x: 690
+  y: 391
+  w: 210
+  h: 263
+- x: 230
+  y: 30
+  w: 210
+  h: 263
+next: event-design

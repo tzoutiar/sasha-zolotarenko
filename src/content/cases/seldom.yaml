@@ -1,0 +1,48 @@
+number: "09"
+order: 10
+ready: false
+hidden: true
+kind: Product
+skills:
+- Product thinking
+- UX & flows
+- Identity
+year: 2026
+title: "Seldom: reminders for the things you do twice a year"
+homeTitle: Seldom — reminders for rare things
+description: "Rare things still matter: replacing mascara, seeing a doctor, calling a friend every three months. Reminder apps drown them among daily tasks, so I designed a separate place for them."
+hook: "Rare things still matter: replacing mascara, seeing a doctor, calling a friend every three months. Reminder apps drown them among daily tasks, so I designed a separate place for them."
+facts:
+- label: Role
+  value: Product designer, solo
+- label: Company
+  value: Own concept
+- label: Scope
+  value: Research, IA, flows, prototype, logo, style
+- label: Tools
+  value: Figma, Claude, Gemini
+- label: Outcome
+  value: Concept with a detailed prototype
+cover: ../../assets/covers/cover-08-seldom.webp
+opening:
+- x: 460
+  y: 30
+  w: 210
+  h: 263
+- x: 1150
+  y: 30
+  w: 210
+  h: 263
+- x: 230
+  y: 391
+  w: 210
+  h: 263
+- x: 690
+  y: 391
+  w: 210
+  h: 263
+- x: 920
+  y: 391
+  w: 210
+  h: 263
+next: annual-report

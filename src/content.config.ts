@@ -1,0 +1,93 @@
+import { defineCollection, z } from 'astro:content';
+import { glob, file } from 'astro/loaders';
+
+/*
+  Every case is one YAML file in src/content/cases/.
+  Pages CMS edits these files through forms (see .pages.yml).
+*/
+
+const cases = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/cases' }),
+  schema: ({ image }) => {
+    // A photo cell on the opening, positioned on the 1379 × 800 stage (Figma px).
+    const cell = z.object({
+      image: image().optional(),
+      x: z.number(),
+      y: z.number(),
+      w: z.number(),
+      h: z.number(),
+      alt: z.string().default(''),
+    });
+
+    const block = z.discriminatedUnion('type', [
+      // Big section with a label on the left: Problem, Decisions, Result…
+      z.object({
+        type: z.literal('section'),
+        label: z.string(),
+        paragraphs: z.array(z.string()).default([]),
+        notes: z.array(z.string()).default([]),
+        anchor: z.string().optional(),
+      }),
+      // Numbered step: "01 Two ideas in one sign." + text
+      z.object({
+        type: z.literal('step'),
+        number: z.coerce.string(),
+        title: z.string(),
+        text: z.string(),
+        label: z.string().optional(),
+        notes: z.array(z.string()).default([]),
+      }),
+      // One image or video per screen, in its own proportions
+      z.object({
+        type: z.literal('figure'),
+        image: image().optional(),
+        video: z.string().optional(),
+        caption: z.string().default(''),
+        alt: z.string().default(''),
+        ratio: z.number().optional(), // width / height, used while the image is missing
+      }),
+      // A sheet of tracing paper with text on it, e.g. "What I cut"
+      z.object({
+        type: z.literal('paper'),
+        label: z.string(),
+        paragraphs: z.array(z.string()).default([]),
+        anchor: z.string().optional(),
+      }),
+    ]);
+
+    return z.object({
+      number: z.coerce.string(), // case folder number in Figma, e.g. "05"
+      order: z.number(), // position on Home and Work index
+      ready: z.boolean().default(false), // false = listed, but the page isn't built yet
+      hidden: z.boolean().default(false), // true = not shown anywhere yet
+      kind: z.enum(['Brand', 'Product', 'Print', 'Note']),
+      skills: z.array(z.string()).default([]),
+      year: z.number().optional(),
+      title: z.string(), // big title on the opening
+      homeTitle: z.string(), // title under the cover on Home
+      stripTitle: z.string().optional(), // small title in the sticky strip
+      description: z.string().default(''),
+      hook: z.string().default(''), // text on the hover paper on Home
+      facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      cover: image().optional(),
+      opening: z.array(cell).default([]),
+      blocks: z.array(block).default([]),
+      credits: z.string().optional(),
+      next: z.string().optional(), // slug of the next case
+    });
+  },
+});
+
+const site = defineCollection({
+  loader: file('./src/content/site/site.yaml'),
+  schema: z.object({
+    intro: z.string(),
+    footer: z.string(),
+    email: z.string(),
+    links: z.array(z.object({ label: z.string(), url: z.string() })),
+    cv: z.object({ brand: z.string(), product: z.string() }),
+    faq: z.array(z.object({ q: z.string(), a: z.string(), home: z.boolean().default(false) })),
+  }),
+});
+
+export const collections = { cases, site };

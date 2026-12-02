@@ -1,0 +1,55 @@
+---
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  footer?: boolean;
+}
+const { title, description = 'Sasha Zolotarenko designs identities, and the systems that hold them up: inside apps, on sales pages, on paper.', footer = true } = Astro.props;
+const pageTitle = title ? `${title} — Sasha Zolotarenko` : 'Sasha Zolotarenko — brand and product designer';
+// Periodica is only loaded in local previews (desktop licence). On the live site
+// it will come from Rentafont web hosting; until then the free fallback serif is used.
+const localFonts = import.meta.env.LOCAL_FONTS === '1' || process.env.LOCAL_FONTS === '1';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    {localFonts && (
+      <style is:inline set:html={`
+        @font-face { font-family: 'Periodica'; src: url('${url('/_local/Periodica-Regular.ttf')}') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+        @font-face { font-family: 'Periodica'; src: url('${url('/_local/Periodica-Italic.ttf')}') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+      `} />
+    )}
+    <script is:inline>
+      // Lens: the link you send decides what comes first. ?for=brand | ?for=product, ?pick=slug,slug
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search);
+          var f = q.get('for'), p = q.get('pick');
+          if (f === 'brand' || f === 'product' || f === 'all') sessionStorage.setItem('lens', f);
+          if (p) sessionStorage.setItem('pick', p);
+          document.documentElement.dataset.lens = sessionStorage.getItem('lens') || 'all';
+        } catch (e) { document.documentElement.dataset.lens = 'all'; }
+      })();
+    </script>
+  </head>
+  <body>
+    <Header />
+    <slot />
+    {footer && <Footer />}
+  </body>
+</html>
