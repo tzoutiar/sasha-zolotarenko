@@ -15,7 +15,7 @@ const kinds = [
   ['Print', 'Print', cases.filter((c) => c.data.kind === 'Print').length],
   ['Notes', 'Note', cases.filter((c) => c.data.kind === 'Note').length],
 ] as const;
-const skillOrder = ['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Presentations', 'Packaging & merch', 'Editorial', 'Motion', 'Art direction', 'Workflow & AI'];
+const skillOrder = ['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Presentations', 'Packaging', 'Merch', 'Editorial', 'Motion', 'Art direction', 'Workflow & AI'];
 const skills = skillOrder
   .map((s) => [s, cases.filter((c) => c.data.skills.includes(s)).length] as const)
   .filter(([, n]) => n > 0);
@@ -25,13 +25,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <main class="wrap">
     <div class="grid body">
       <aside class="sidebar">
-        <p class="t-body intro">{site.intro}</p>
+        <p class="t-body intro ink">{site.intro}</p>
 
         <nav class="list" aria-label="Work">
           <p class="t-tag">Work</p>
           {kinds.map(([label, key, n]) => (
-            <button class="item t-body" data-filter={key} aria-pressed={key === 'all' ? 'true' : 'false'}>
-              <span>{label}</span><span class="t-tag">{pad(n)}</span>
+            <button class="item t-body ink" data-filter={key} aria-pressed={key === 'all' ? 'true' : 'false'}>
+              <span>{label}</span><span class="t-tag ink-72 count">{pad(n)}</span>
             </button>
           ))}
         </nav>
@@ -39,16 +39,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <nav class="list" aria-label="What you might look for">
           <p class="t-tag">What you might look for</p>
           {skills.map(([label, n]) => (
-            <button class="item t-body" data-filter={'skill:' + label} aria-pressed="false">
-              <span>{label}</span><span class="t-tag">{pad(n)}</span>
+            <button class="item t-body ink" data-filter={'skill:' + label} aria-pressed="false">
+              <span>{label}</span><span class="t-tag ink-72 count">{pad(n)}</span>
             </button>
           ))}
         </nav>
 
         <div class="list">
           <p class="t-tag">Say hello</p>
-          <a class="item t-body" href={`mailto:${site.email}`}>{site.email}</a>
-          {site.links.map((l) => <a class="item t-body" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
+          <a class="item t-body ink" href={`mailto:${site.email}`}>{site.email}</a>
+          {site.links.map((l) => <a class="item t-body ink" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
         </div>
       </aside>
 
@@ -72,7 +72,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   </div>
                 </div>
                 <div class="caption">
-                  <span class="title">{d.homeTitle}</span>
+                  <span class="title ink">{d.homeTitle}</span>
                   <span class="t-tag tags">{[d.kind, ...d.skills.slice(0, 2)].join(' · ')}</span>
                 </div>
               </Tag>
@@ -103,9 +103,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const inLens = lens === 'all' || !lens || p.dataset.lens!.split(' ').includes(lens);
     p.style.order = String(pi >= 0 ? pi - 1000 : inLens ? i : i + 100);
   });
-  // Renumber in visual order
-  [...projects].sort((a, b) => +a.style.order - +b.style.order)
+  // Numbers count the projects in the section that is shown, in visual order
+  const renumber = () => [...projects].filter((p) => !p.hidden)
+    .sort((a, b) => +a.style.order - +b.style.order)
     .forEach((p, i) => { p.querySelector('.num')!.textContent = `(${String(i + 1).padStart(2, '0')})`; });
+  renumber();
 
   // Sidebar filters
   buttons.forEach((b) => b.addEventListener('click', () => {
@@ -115,6 +117,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const show = f === 'all' || p.dataset.kind === f || (f.startsWith('skill:') && p.dataset.skills!.split('|').includes(f.slice(6)));
       p.hidden = !show;
     });
+    renumber();
+    if (scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
   }));
 
   // The hover paper follows the cursor
@@ -130,9 +134,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </script>
 
 <style>
-  .body { padding: 64px 0 168px; align-items: start; }
+  .body { padding: 40px 0 168px; align-items: start; }
 
-  .sidebar { grid-column: 1 / 4; position: sticky; top: calc(var(--header-h) + 24px); display: flex; flex-direction: column; gap: 64px; }
+  .sidebar {
+    grid-column: 1 / 4; position: sticky; top: calc(var(--header-h) + 24px);
+    max-height: calc(100vh - var(--header-h) - 24px); overflow-y: auto; overscroll-behavior: contain;
+    padding-bottom: 48px; scrollbar-width: none;
+    display: flex; flex-direction: column; gap: 64px;
+  }
+  .sidebar::-webkit-scrollbar { display: none; }
   .intro { margin-bottom: 40px; }
   .list { display: flex; flex-direction: column; gap: 8px; }
   .list .t-tag:first-child { margin-bottom: 12px; }
@@ -159,7 +169,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .cta { align-self: flex-end; }
   .caption { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
   .title { font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; }
-  .tags { white-space: nowrap; font-size: 10px; }
+  .tags { white-space: nowrap; }
 
   .quick { margin-left: calc(100% - 670px); padding-top: 40px; display: flex; flex-direction: column; gap: 24px; }
 

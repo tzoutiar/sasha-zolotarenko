@@ -4,7 +4,7 @@ ready: false
 kind: Brand
 skills:
 - Identity
-- Packaging & merch
+- Packaging
 - Web & sales pages
 title: "Maisternia: 122 tools in one box"
 homeTitle: Maisternia — 122 youth-work tools in one box
@@ -48,4 +48,4 @@ opening:
   w: 210
   h: 263
   image: ../../assets/cases/maisternia/o05.webp
-next: sales-page
+next: annual-report

@@ -16,14 +16,14 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
     const last = i === blocks.length - 1;
     if (b.type === 'section') return (
       <section class={`grid block section ${last ? 'is-last' : ''}`} id={b.anchor ?? slug(b.label)}>
-        <h2 class="t-section muted label">{b.label}</h2>
+        <h2 class="t-section label">{b.label}</h2>
         <div class="body">{b.paragraphs.map((p) => <p class="t-body">{p}</p>)}</div>
         <aside class="notes">{b.notes.map((n) => <p class="note"><span class="t-mono">{++noteNo}</span><span class="t-note">{n}</span></p>)}</aside>
       </section>
     );
     if (b.type === 'step') return (
       <section class="grid block step">
-        {b.label && <h2 class="t-section muted label">{b.label}</h2>}
+        {b.label && <h2 class="t-section label">{b.label}</h2>}
         <div class="body step-body">
           <span class="t-tag">{b.number}</span>
           <div class="step-text">
@@ -48,7 +48,7 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
     );
     if (b.type === 'paper') return (
       <section class="grid block section" id={b.anchor ?? slug(b.label)}>
-        <h2 class="t-section muted label">{b.label}</h2>
+        <h2 class="t-section label">{b.label}</h2>
         <div class="paper cut">
           <span class="paper-sheet"></span>
           {b.paragraphs.map((p) => <p class="t-body">{p}</p>)}

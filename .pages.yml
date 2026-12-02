@@ -1,0 +1,150 @@
+# Pages CMS (app.pagescms.org): forms for editing the site without touching code.
+media:
+  - name: images
+    label: Images
+    input: src/assets
+    output: ../../assets
+  - name: cv
+    label: CV files
+    input: public/cv
+    output: cv
+  - name: videos
+    label: Videos
+    input: public/media
+    output: /media
+
+content:
+  - name: cases
+    label: Cases
+    type: collection
+    path: src/content/cases
+    format: yaml
+    view:
+      fields: [homeTitle, kind, order, ready]
+      primary: homeTitle
+      sort: [order]
+    fields:
+      - { name: homeTitle, label: Title on Home, type: string, required: true }
+      - { name: title, label: Big title on the opening, type: string, required: true }
+      - { name: stripTitle, label: Short title in the case bar, type: string }
+      - { name: order, label: Position on Home (1 = first), type: number, required: true }
+      - { name: ready, label: Case page is ready, type: boolean }
+      - { name: hidden, label: Hide from the site, type: boolean }
+      - name: kind
+        label: Kind
+        type: select
+        required: true
+        options:
+          values: [Brand, Product, Print, Note]
+      - name: skills
+        label: Tags (What you might look for)
+        type: select
+        options:
+          multiple: true
+          values:
+            - Identity
+            - Product thinking
+            - Design systems
+            - UX & flows
+            - Web & sales pages
+            - Presentations
+            - Packaging
+            - Merch
+            - Editorial
+            - Motion
+            - Art direction
+            - Workflow & AI
+      - { name: year, label: Year, type: number }
+      - { name: description, label: Description on the opening, type: text }
+      - { name: hook, label: Text on the hover paper (Home), type: text }
+      - name: facts
+        label: Facts (Role, Company, Scope…)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
+      - { name: cover, label: Cover on Home (1340 × 940), type: image }
+      - name: opening
+        label: Photos on the opening (positions in Figma px on the 1379 × 800 stage)
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: x, label: X, type: number }
+          - { name: y, label: Y, type: number }
+          - { name: w, label: Width, type: number }
+          - { name: h, label: Height, type: number }
+          - { name: alt, label: Alt text, type: string }
+      - name: blocks
+        label: Story
+        type: block
+        list: true
+        blockKey: type
+        blocks:
+          - name: section
+            label: Section (Problem, Decisions, Result…)
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: paragraphs, label: Paragraphs, type: text, list: true }
+              - { name: notes, label: Notes on the margin, type: text, list: true }
+          - name: step
+            label: Numbered step
+            fields:
+              - { name: number, label: Number, type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: notes, label: Notes on the margin, type: text, list: true }
+          - name: figure
+            label: Figure (image or video)
+            fields:
+              - { name: image, label: Image, type: image }
+              - name: video
+                label: Video (MP4, optional)
+                type: file
+                options: { media: videos }
+              - { name: caption, label: Caption, type: string }
+              - { name: alt, label: Alt text, type: string }
+          - name: paper
+            label: Text on tracing paper (What I cut…)
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: paragraphs, label: Paragraphs, type: text, list: true }
+      - { name: credits, label: Credits at the bottom, type: text }
+      - { name: next, label: Next case (file name without .yaml), type: string }
+      - { name: number, label: Case number in Figma, type: string }
+
+  - name: site
+    label: Site texts, contacts, FAQ, CV
+    type: file
+    path: src/content/site/site.yaml
+    format: yaml
+    fields:
+      - name: main
+        label: Site
+        type: object
+        fields:
+          - { name: intro, label: Intro on Home, type: text }
+          - { name: footer, label: Footer text, type: text }
+          - { name: email, label: Email, type: string }
+          - name: links
+            label: Links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: url, label: URL, type: string }
+          - name: cv
+            label: CV files
+            type: object
+            fields:
+              - { name: brand, label: Brand CV, type: file, options: { media: cv } }
+              - { name: product, label: Product CV, type: file, options: { media: cv } }
+          - name: faq
+            label: FAQ
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: Answer, type: text }
+              - { name: home, label: Also on Home (Quick answers), type: boolean }

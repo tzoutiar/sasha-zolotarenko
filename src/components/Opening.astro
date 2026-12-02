@@ -23,14 +23,14 @@ const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
       <div class="title-block">
         <div class="title-col">
           <h1 class="t-display">{d.title}</h1>
-          <p class="t-tag">{tagLine}</p>
+          <p class="t-tag ink-60">{tagLine}</p>
         </div>
-        <p class="t-body desc">{d.description}</p>
+        <p class="t-body desc ink-72">{d.description}</p>
       </div>
       <dl class="facts">
         {d.facts.map((f, i) => (
           <div class={`fact f${i + 1}`}>
-            <dt class="t-tag">{f.label}</dt>
+            <dt class="t-tag ink-50">{f.label}</dt>
             <dd class="t-mono">{f.value}</dd>
           </div>
         ))}
@@ -58,6 +58,10 @@ const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
 
 <style>
   .opening { --p: 0; }
+  @media (min-width: 901px) {
+    /* The cover stays in place; the case page slides up over it */
+    .opening { position: sticky; top: var(--header-h); z-index: 0; }
+  }
   .stage {
     position: relative;
     width: calc(100% + 19px);
@@ -80,7 +84,6 @@ const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
     width: calc(100% + 21px); height: 100%;
     padding: 20px 20px 48px;
     display: flex; flex-direction: column; justify-content: space-between;
-    transform: translateY(calc(var(--p) * -45%));
   }
   .title-block {
     display: grid;

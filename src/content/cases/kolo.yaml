@@ -5,7 +5,7 @@ kind: Brand
 skills:
 - Identity
 - Presentations
-- Packaging & merch
+- Merch
 year: 2026
 title: A circle that keeps its corners
 homeTitle: Kolo — a circle that keeps its corners
@@ -65,7 +65,7 @@ blocks:
   title: Two ideas in one sign.
   text: "I usually advise against merging two ideas. Here they overlapped in meaning, so there was room for both: a planning calendar where nothing shifts or overlaps, and golden hour, the circle of the sun at the best light of the day."
 - type: figure
-  caption: "Fig. 1 — the sign: a calendar grid and the golden-hour circle in one mark"
+  caption: "Fig. 1 — calendar grid + golden-hour circle"
   ratio: 1.683
   image: ../../assets/cases/kolo/f01-the-sign.webp
 - type: step
@@ -75,7 +75,7 @@ blocks:
   notes:
   - Коло means “circle” in Ukrainian.
 - type: figure
-  caption: Fig. 2 — the sign unfolds from short to full to horizontal, and the same grid holds the posts and the deck
+  caption: "Fig. 2 — short, full, horizontal: one grid"
   ratio: 1.334
   image: ../../assets/cases/kolo/f02-the-logo-and-the-grid-in-motion.webp
   video: /media/kolo/fig02-logo-and-grid.mp4
@@ -84,19 +84,19 @@ blocks:
   title: Budget first, then scope.
   text: The client always knew where we stood on budget. Social media and the presentation came first, then merch and documents. All the priority carriers made it in.
 - type: figure
-  caption: "Fig. 3 — first on the budget: social media"
+  caption: "Fig. 3 — social media, first on the budget"
   ratio: 1.683
   image: ../../assets/cases/kolo/f03-social-media.webp
 - type: figure
-  caption: "Fig. 4 — also first: the presentation"
+  caption: "Fig. 4 — the presentation"
   ratio: 1.683
   image: ../../assets/cases/kolo/f04-the-presentation.webp
 - type: figure
-  caption: "Fig. 5 — an extra: the folder and documents"
+  caption: "Fig. 5 — extra: folder and documents"
   ratio: 1.683
   image: ../../assets/cases/kolo/f05-documents.webp
 - type: figure
-  caption: "Fig. 6 — an extra: T-shirts"
+  caption: "Fig. 6 — extra: T-shirts"
   ratio: 1.683
   image: ../../assets/cases/kolo/f06-merch.webp
 - type: paper
