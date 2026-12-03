@@ -16,6 +16,7 @@ const cases = defineCollection({
       video: z.string().optional(),
       videoBox: z.object({ x: z.number(), y: z.number(), w: z.number(), radius: z.string().default('0') }).optional(),
       // on the 12-column grid (see src/lib/grid.ts) …
+      phone: z.boolean().default(true), // false = not on the phone cover (phones show up to 6, in list order)
       row: z.coerce.number().optional(), // 1 = top, 2 = bottom
       col: z.coerce.number().optional(), // first column, 1–12
       span: z.coerce.number().optional(), // width in columns, 2–12

@@ -76,6 +76,7 @@ content:
         list: true
         fields:
           - { name: image, label: Photo, type: image }
+          - { name: phone, label: "Show on phone (phones show up to 6 photos in two columns: 1st left, 2nd right, 3rd left…)", type: boolean, default: true }
           - name: row
             label: Row
             type: select

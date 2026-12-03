@@ -28,6 +28,16 @@ const localFonts = import.meta.env.LOCAL_FONTS === '1' || process.env.LOCAL_FONT
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    {/* Periodica web fonts from Rentafont (order 333929, licensed for tzoutiar.github.io/sasha-zolotarenko).
+        Local previews use the desktop files instead (npm run local). */}
+    {!localFonts && (
+      <Fragment>
+        <script is:inline type="text/javascript" src="https://rentafont.com/javascripts/webfonts.js" async></script>
+        <script is:inline type="text/javascript">
+          WebFontConfig = {id: 'NDQ0OTY0b3JkZXIzMzM5Mjk=', fonts: [/*'Periodica Italic'*/'16177610', /*'Periodica Regular'*/'16177611'], by_style: 1};
+        </script>
+      </Fragment>
+    )}
     {localFonts && (
       <style is:inline set:html={`
         @font-face { font-family: 'Periodica'; src: url('${url('/_local/Periodica-Regular.ttf')}') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }

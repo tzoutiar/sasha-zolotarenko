@@ -8,12 +8,14 @@ interface Props { c: CollectionEntry<'cases'> }
 const { c } = Astro.props;
 const d = c.data;
 import { box, W, H } from '../lib/grid';
+// phone cover: up to six photos, in list order, left / right alternating
+let phoneSlot = 0;
 const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
 ---
 <section class="opening wrap" data-opening>
   <div class="stage">
-    {d.opening.map((c0, i) => { const cell = { ...c0, ...box(c0) }; return (
-      <div class={`cell ${i < 6 ? 'm' + i : 'm-off'}`} style={`left:${(cell.x / W) * 100}%;top:${(cell.y / H) * 100}%;width:${(cell.w / W) * 100}%;height:${(cell.h / H) * 100}%`}>
+    {d.opening.map((c0) => { const cell = { ...c0, ...box(c0) }; const m = c0.phone ? phoneSlot++ : 99; return (
+      <div class={`cell ${m < 6 ? 'm' + m : 'm-off'}`} style={`left:${(cell.x / W) * 100}%;top:${(cell.y / H) * 100}%;width:${(cell.w / W) * 100}%;height:${(cell.h / H) * 100}%`}>
         {cell.image
           ? <Image src={cell.image} alt={cell.alt} widths={[Math.round(cell.w), Math.round(cell.w * 2)]} sizes={`${Math.round((cell.w / W) * 100)}vw`} loading="eager" />
           : <div class="cell-empty"></div>}
