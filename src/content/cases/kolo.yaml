@@ -16,7 +16,7 @@ facts:
 - label: Role
   value: Brand designer, solo
 - label: Company
-  value: Kolo Weddings & Events
+  value: "Kolo Weddings & Events"
 - label: Scope
   value: Rebrand · social, deck, merch, docs
 - label: Team
@@ -25,31 +25,26 @@ facts:
   value: All priority carriers, on budget
 cover: ../../assets/covers/cover-05-kolo.webp
 opening:
-- x: 920
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/kolo/o01.webp
-- x: 1152
-  y: 391
-  w: 210
-  h: 262
-  image: ../../assets/cases/kolo/o02.webp
-- x: 232
-  y: 30
-  w: 210
-  h: 262
-  image: ../../assets/cases/kolo/o03.webp
-- x: 461
-  y: 391
-  w: 210
-  h: 262
-  image: ../../assets/cases/kolo/o04.webp
-- x: 925
-  y: 391
-  w: 210
-  h: 262
-  image: ../../assets/cases/kolo/o05.webp
+- image: ../../assets/cases/kolo/o01.webp
+  row: 1
+  col: 9
+  span: 2
+- image: ../../assets/cases/kolo/o02.webp
+  row: 2
+  col: 11
+  span: 2
+- image: ../../assets/cases/kolo/o03.webp
+  row: 1
+  col: 3
+  span: 2
+- image: ../../assets/cases/kolo/o04.webp
+  row: 2
+  col: 5
+  span: 2
+- image: ../../assets/cases/kolo/o05.webp
+  row: 2
+  col: 9
+  span: 2
 blocks:
 - type: section
   label: Problem
@@ -65,7 +60,7 @@ blocks:
   title: Two ideas in one sign.
   text: "I usually advise against merging two ideas. Here they overlapped in meaning, so there was room for both: a planning calendar where nothing shifts or overlaps, and golden hour, the circle of the sun at the best light of the day."
 - type: figure
-  caption: "Fig. 1 — calendar grid + golden-hour circle"
+  caption: Fig. 1 — calendar grid + golden-hour circle
   ratio: 1.683
   image: ../../assets/cases/kolo/f01-the-sign.webp
 - type: step
@@ -84,11 +79,11 @@ blocks:
   title: Budget first, then scope.
   text: The client always knew where we stood on budget. Social media and the presentation came first, then merch and documents. All the priority carriers made it in.
 - type: figure
-  caption: "Fig. 3 — social media, first on the budget"
+  caption: Fig. 3 — social media, first on the budget
   ratio: 1.683
   image: ../../assets/cases/kolo/f03-social-media.webp
 - type: figure
-  caption: "Fig. 4 — the presentation"
+  caption: Fig. 4 — the presentation
   ratio: 1.683
   image: ../../assets/cases/kolo/f04-the-presentation.webp
 - type: figure

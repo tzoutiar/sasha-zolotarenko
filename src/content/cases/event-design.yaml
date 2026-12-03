@@ -23,26 +23,22 @@ facts:
   value: Booth and merch in two weeks
 cover: ../../assets/covers/cover-15-booth-and-merch.webp
 opening:
-- x: 1039
-  y: 30
-  w: 321
-  h: 263
-  image: ../../assets/cases/event-design/o01.webp
-- x: 688
-  y: 391
-  w: 325
-  h: 263
-  image: ../../assets/cases/event-design/o02.webp
-- x: 114
-  y: 392
-  w: 210
-  h: 263
-  image: ../../assets/cases/event-design/o03.webp
-- x: 347
-  y: 392
-  w: 210
-  h: 263
-  image: ../../assets/cases/event-design/o04.webp
+- image: ../../assets/cases/event-design/o01.webp
+  row: 1
+  col: 10
+  span: 3
+- image: ../../assets/cases/event-design/o02.webp
+  row: 2
+  col: 7
+  span: 3
+- image: ../../assets/cases/event-design/o03.webp
+  row: 2
+  col: 2
+  span: 2
+- image: ../../assets/cases/event-design/o04.webp
+  row: 2
+  col: 4
+  span: 2
 blocks:
 - type: section
   label: Problem

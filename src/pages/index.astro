@@ -7,7 +7,11 @@ import ShowThrough from '../components/ShowThrough.astro';
 import { url, lensOf } from '../lib/url';
 
 const site = (await getEntry('site', 'main'))!.data;
-const cases = (await getCollection('cases', (c) => !c.data.hidden)).sort((a, b) => a.data.order - b.data.order);
+// Order: the list in Site → "Order on Home" (drag to reorder in Pages CMS); cases not in it follow by their own number
+const slugOf = (v: string) => v.split('/').pop()!.replace(/\.ya?ml$/, '');
+const rankIn = (list: string[], id: string) => { const i = list.map(slugOf).indexOf(id); return i < 0 ? null : i + 1; };
+const cases = (await getCollection('cases', (c) => !c.data.hidden)).sort((a, b) =>
+  (rankIn(site.homeOrder, a.id) ?? 1000 + a.data.order) - (rankIn(site.homeOrder, b.id) ?? 1000 + b.data.order));
 
 const kinds = [
   ['All work', 'all', cases.length],
@@ -65,7 +69,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           const href = d.ready ? url(`/work/${c.id}/`) : undefined;
           const Tag = href ? 'a' : 'div';
           return (
-            <article class="project" data-kind={d.kind} data-skills={d.skills.join('|')} data-lens={lensOf(d.kind).join(' ')} data-slug={c.id} data-ob={d.orderBrand ?? ''} data-op={d.orderProduct ?? ''} style={`order:${i}`}>
+            <article class="project" data-kind={d.kind} data-skills={d.skills.join('|')} data-lens={lensOf(d.kind).join(' ')} data-slug={c.id} data-ob={rankIn(site.brandOrder, c.id) ?? d.orderBrand ?? ''} data-op={rankIn(site.productOrder, c.id) ?? d.orderProduct ?? ''} style={`order:${i}`}>
               <span class="num t-tag">({pad(i + 1)})</span>
               <Tag class="card" href={href}>
                 <div class="cover">

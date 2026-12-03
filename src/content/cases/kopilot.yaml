@@ -23,21 +23,20 @@ facts:
   value: In production, sold on kopilot.id
 cover: ../../assets/covers/cover-19-kopilot-box.webp
 opening:
-- x: 920
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/kopilot/o01.webp
-- x: 461
-  y: 344
-  w: 436
-  h: 321
-  image: ../../assets/cases/kopilot/o02.webp
-- x: 1150
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/kopilot/o03.webp
+- image: ../../assets/cases/kopilot/o01.webp
+  row: 1
+  col: 9
+  span: 2
+- image: ../../assets/cases/kopilot/o02.webp
+  row: 2
+  col: 5
+  span: 4
+  height: 321
+  shift: -47
+- image: ../../assets/cases/kopilot/o03.webp
+  row: 2
+  col: 11
+  span: 2
 blocks:
 - type: section
   label: Problem

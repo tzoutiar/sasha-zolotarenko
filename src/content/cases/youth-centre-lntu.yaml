@@ -24,31 +24,26 @@ facts:
   value: Set of templates ready to use
 cover: ../../assets/covers/cover-11-youth-centre-lntu.webp
 opening:
-- x: 230
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/youth-centre-lntu/o01.webp
-- x: 920
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/youth-centre-lntu/o02.webp
-- x: 460
-  y: 390
-  w: 210
-  h: 262
-  image: ../../assets/cases/youth-centre-lntu/o03.webp
-- x: 690
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/youth-centre-lntu/o04.webp
-- x: 1150
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/youth-centre-lntu/o05.webp
+- image: ../../assets/cases/youth-centre-lntu/o01.webp
+  row: 1
+  col: 3
+  span: 2
+- image: ../../assets/cases/youth-centre-lntu/o02.webp
+  row: 1
+  col: 9
+  span: 2
+- image: ../../assets/cases/youth-centre-lntu/o03.webp
+  row: 2
+  col: 5
+  span: 2
+- image: ../../assets/cases/youth-centre-lntu/o04.webp
+  row: 2
+  col: 7
+  span: 2
+- image: ../../assets/cases/youth-centre-lntu/o05.webp
+  row: 2
+  col: 11
+  span: 2
 blocks:
 - type: section
   label: Problem

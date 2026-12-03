@@ -23,31 +23,26 @@ facts:
   value: Printed
 cover: ../../assets/covers/cover-07b-history-book.webp
 opening:
-- x: 230
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/history-book/o01.webp
-- x: 805
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/history-book/o02.webp
-- x: 1036
-  y: 30
-  w: 324
-  h: 263
-  image: ../../assets/cases/history-book/o03.webp
-- x: 460
-  y: 391
-  w: 323
-  h: 262
-  image: ../../assets/cases/history-book/o04.webp
-- x: 805
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/history-book/o05.webp
+- image: ../../assets/cases/history-book/o01.webp
+  row: 1
+  col: 3
+  span: 2
+- image: ../../assets/cases/history-book/o02.webp
+  row: 1
+  col: 8
+  span: 2
+- image: ../../assets/cases/history-book/o03.webp
+  row: 1
+  col: 10
+  span: 3
+- image: ../../assets/cases/history-book/o04.webp
+  row: 2
+  col: 5
+  span: 3
+- image: ../../assets/cases/history-book/o05.webp
+  row: 2
+  col: 8
+  span: 2
 blocks:
 - type: figure
   caption: Fig. 1 — 200 pages of parliamentary history

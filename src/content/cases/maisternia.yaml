@@ -24,31 +24,26 @@ facts:
   value: Printed, on sale, site and demo live
 cover: ../../assets/covers/cover-06-maisternia.webp
 opening:
-- x: 1151
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/maisternia/o01.webp
-- x: 689
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/maisternia/o02.webp
-- x: 230
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/maisternia/o03.webp
-- x: 461
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/maisternia/o04.webp
-- x: 920
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/maisternia/o05.webp
+- image: ../../assets/cases/maisternia/o01.webp
+  row: 1
+  col: 11
+  span: 2
+- image: ../../assets/cases/maisternia/o02.webp
+  row: 1
+  col: 7
+  span: 2
+- image: ../../assets/cases/maisternia/o03.webp
+  row: 2
+  col: 3
+  span: 2
+- image: ../../assets/cases/maisternia/o04.webp
+  row: 2
+  col: 5
+  span: 2
+- image: ../../assets/cases/maisternia/o05.webp
+  row: 2
+  col: 9
+  span: 2
 blocks:
 - type: section
   label: Problem

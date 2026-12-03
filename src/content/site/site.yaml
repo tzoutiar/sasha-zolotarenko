@@ -12,6 +12,26 @@ main:
   cv:
     brand: cv/Sasha-Zolotarenko-CV-Brand.pdf
     product: cv/Sasha-Zolotarenko-CV-Product.pdf
+  homeOrder:
+    - src/content/cases/kolo.yaml
+    - src/content/cases/bite-sized.yaml
+    - src/content/cases/harbour.yaml
+    - src/content/cases/sell-after-the-value.yaml
+    - src/content/cases/octopi.yaml
+    - src/content/cases/paywall-story.yaml
+    - src/content/cases/maisternia.yaml
+    - src/content/cases/sales-page.yaml
+    - src/content/cases/youth-centre-lntu.yaml
+    - src/content/cases/seldom.yaml
+    - src/content/cases/annual-report.yaml
+    - src/content/cases/history-book.yaml
+    - src/content/cases/14-languages.yaml
+    - src/content/cases/event-design.yaml
+    - src/content/cases/kopilot.yaml
+    - src/content/cases/functional-drink.yaml
+    - src/content/cases/brand-is-a-bridge.yaml
+  brandOrder: []
+  productOrder: []
   lookFor:
     - Identity
     - Product thinking

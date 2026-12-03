@@ -15,10 +15,17 @@ const cases = defineCollection({
       // Optional looping video laid over the photo; box in % of the cell
       video: z.string().optional(),
       videoBox: z.object({ x: z.number(), y: z.number(), w: z.number(), radius: z.string().default('0') }).optional(),
-      x: z.number(),
-      y: z.number(),
-      w: z.number(),
-      h: z.number(),
+      // on the 12-column grid (see src/lib/grid.ts) …
+      row: z.coerce.number().optional(), // 1 = top, 2 = bottom
+      col: z.coerce.number().optional(), // first column, 1–12
+      span: z.coerce.number().optional(), // width in columns, 2–12
+      height: z.coerce.number().optional(), // px on the Figma stage, default 263
+      shift: z.coerce.number().optional(), // move up (−) or down (+), px
+      // … or exact Figma px on the 1379 × 800 stage
+      x: z.number().optional(),
+      y: z.number().optional(),
+      w: z.number().optional(),
+      h: z.number().optional(),
       alt: z.string().default(''),
     });
 
@@ -95,6 +102,10 @@ const site = defineCollection({
     links: z.array(z.object({ label: z.string(), url: z.string() })),
     cv: z.object({ brand: z.string(), product: z.string() }),
     // "What you might look for": the tags, in the order shown. A tag appears only if some case has it.
+    // Order of the cases on Home, and for links sent with ?for=brand / ?for=product (file names; the rest follow)
+    homeOrder: z.array(z.string()).default([]),
+    brandOrder: z.array(z.string()).default([]),
+    productOrder: z.array(z.string()).default([]),
     lookFor: z.array(z.string()).default(['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Presentations', 'Packaging', 'Merch', 'Editorial', 'Motion', 'Art direction', 'Workflow & AI']),
     faq: z.array(z.object({ q: z.string(), a: z.string(), home: z.boolean().default(false) })),
   }),

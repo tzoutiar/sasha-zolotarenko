@@ -24,31 +24,26 @@ facts:
   value: A print-house sample and product photos
 cover: ../../assets/covers/cover-20-functional-drink-box.webp
 opening:
-- x: 230
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/functional-drink/o01.webp
-- x: 689
-  y: 30
-  w: 322
-  h: 263
-  image: ../../assets/cases/functional-drink/o02.webp
-- x: 460
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/functional-drink/o03.webp
-- x: 920
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/functional-drink/o04.webp
-- x: 1150
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/functional-drink/o05.webp
+- image: ../../assets/cases/functional-drink/o01.webp
+  row: 1
+  col: 3
+  span: 2
+- image: ../../assets/cases/functional-drink/o02.webp
+  row: 1
+  col: 7
+  span: 3
+- image: ../../assets/cases/functional-drink/o03.webp
+  row: 2
+  col: 5
+  span: 2
+- image: ../../assets/cases/functional-drink/o04.webp
+  row: 2
+  col: 9
+  span: 2
+- image: ../../assets/cases/functional-drink/o05.webp
+  row: 1
+  col: 11
+  span: 2
 blocks:
 - type: section
   label: Problem

@@ -1,6 +1,7 @@
 ---
 import { getEntry, getCollection } from 'astro:content';
 import Logo from './Logo.astro';
+import Cross from './Cross.astro';
 import { url } from '../lib/url';
 const site = (await getEntry('site', 'main'))!.data;
 const cases = await getCollection('cases', (c) => !c.data.hidden);
@@ -34,7 +35,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <span class="paper-sheet"></span>
   <div class="m-top wrap">
     <a class="brand t-mono" href={url('/')}><Logo /><span>Sasha Zolotarenko</span></a>
-    <button class="m-close t-mono" type="button">Close</button>
+    <button class="m-close x-btn" type="button" aria-label="Close"><Cross /></button>
   </div>
   <div class="m-body wrap">
     <nav class="m-links" aria-label="Main">
@@ -183,6 +184,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain;
     }
     .m-menu .paper-sheet, .m-menu::after { position: fixed; }
+    .m-close { margin-right: -6px; }
     .m-top { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; }
     .m-body { flex: 1; display: flex; flex-direction: column; padding-top: 28px; padding-bottom: 24px; }
     .m-links { display: flex; flex-direction: column; gap: 2px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }

@@ -24,32 +24,28 @@ facts:
   value: Concept, not shipped before I left
 cover: ../../assets/covers/cover-02-paywall-story.webp
 opening:
-- x: 230
-  y: 392
-  w: 210
-  h: 263
-  image: ../../assets/cases/paywall-story/o01.webp
-- x: 803
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/paywall-story/o02.webp
-- x: 1150
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/paywall-story/o03.webp
+- image: ../../assets/cases/paywall-story/o01.webp
+  row: 2
+  col: 3
+  span: 2
+- image: ../../assets/cases/paywall-story/o02.webp
+  row: 1
+  col: 8
+  span: 2
+- image: ../../assets/cases/paywall-story/o03.webp
+  row: 1
+  col: 11
+  span: 2
   video: /media/paywall-story/opening-video.mp4
   videoBox:
     x: 11.43
     y: 24.19
     w: 77.14
     radius: "5.4% / 4.9%"
-- x: 920
-  y: 392
-  w: 210
-  h: 263
-  image: ../../assets/cases/paywall-story/o04.webp
+- image: ../../assets/cases/paywall-story/o04.webp
+  row: 2
+  col: 9
+  span: 2
 blocks:
 - type: section
   label: Problem

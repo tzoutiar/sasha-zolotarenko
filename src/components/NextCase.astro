@@ -7,7 +7,7 @@ import { url } from '../lib/url';
 interface Props { next: CollectionEntry<'cases'> }
 const { next } = Astro.props;
 const d = next.data;
-const W = 1379, H = 800;
+import { box, W, H } from '../lib/grid';
 const href = d.ready ? url(`/work/${next.id}/`) : url('/#work');
 // The next case's cover as laid out in Figma (export page "next-<slug>"), if there is one
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/next/*.webp', { eager: true });
@@ -19,11 +19,11 @@ const cover = covers[`../assets/next/next-${next.id}.webp`]?.default;
     <span class="progress" aria-hidden="true"></span>
   </div>
   <a class="block" href={href}>
-    {cover ? <Image class="cover" src={cover} alt="" widths={[680, 1360]} sizes="(max-width: 900px) 200vw, 100vw" /> : d.opening.map((cell) => (
+    {cover ? <Image class="cover" src={cover} alt="" widths={[680, 1360]} sizes="(max-width: 900px) 200vw, 100vw" /> : d.opening.map((c0) => { const cell = { ...c0, ...box(c0) }; return (
       <div class="cell" style={`left:${(cell.x / W) * 100}%;top:${(cell.y / H) * 100}%;width:${(cell.w / W) * 100}%;height:${(cell.h / H) * 100}%`}>
-        {cell.image ? <Image src={cell.image} alt="" widths={[cell.w, cell.w * 2]} sizes="20vw" /> : <div class="cell-empty"></div>}
+        {cell.image ? <Image src={cell.image} alt="" widths={[Math.round(cell.w), Math.round(cell.w * 2)]} sizes="20vw" /> : <div class="cell-empty"></div>}
       </div>
-    ))}
+    ); })}
     <div class="sheet paper">
       <span class="paper-sheet"></span>
       <p class="t-tag ink-72">{[d.kind, ...d.skills].join(' · ')}</p>

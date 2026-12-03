@@ -24,31 +24,26 @@ facts:
   value: Behance Featured · Led to at least 3 new clients for the agency
 cover: ../../assets/covers/cover-09-octopi.webp
 opening:
-- x: 690
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/octopi/o01.webp
-- x: 1150
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/octopi/o02.webp
-- x: 230
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/octopi/o03.webp
-- x: 460
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/octopi/o04.webp
-- x: 1150
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/octopi/o05.webp
+- image: ../../assets/cases/octopi/o01.webp
+  row: 1
+  col: 7
+  span: 2
+- image: ../../assets/cases/octopi/o02.webp
+  row: 1
+  col: 11
+  span: 2
+- image: ../../assets/cases/octopi/o03.webp
+  row: 2
+  col: 3
+  span: 2
+- image: ../../assets/cases/octopi/o04.webp
+  row: 2
+  col: 5
+  span: 2
+- image: ../../assets/cases/octopi/o05.webp
+  row: 2
+  col: 11
+  span: 2
 blocks:
 - type: section
   label: Problem

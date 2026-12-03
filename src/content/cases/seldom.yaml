@@ -5,7 +5,7 @@ hidden: true
 kind: Product
 skills:
 - Product thinking
-- UX & flows
+- "UX & flows"
 - Identity
 year: 2026
 title: "Seldom: reminders for the things you do twice a year"
@@ -25,24 +25,19 @@ facts:
   value: Concept with a detailed prototype
 cover: ../../assets/covers/cover-08-seldom.webp
 opening:
-- x: 460
-  y: 30
-  w: 210
-  h: 263
-- x: 1150
-  y: 30
-  w: 210
-  h: 263
-- x: 230
-  y: 391
-  w: 210
-  h: 263
-- x: 690
-  y: 391
-  w: 210
-  h: 263
-- x: 920
-  y: 391
-  w: 210
-  h: 263
+- row: 1
+  col: 5
+  span: 2
+- row: 1
+  col: 11
+  span: 2
+- row: 2
+  col: 3
+  span: 2
+- row: 2
+  col: 7
+  span: 2
+- row: 2
+  col: 9
+  span: 2
 next: octopi

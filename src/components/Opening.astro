@@ -7,20 +7,26 @@ import type { CollectionEntry } from 'astro:content';
 interface Props { c: CollectionEntry<'cases'> }
 const { c } = Astro.props;
 const d = c.data;
-const W = 1379, H = 800;
+import { box, W, H } from '../lib/grid';
 const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
 ---
 <section class="opening wrap" data-opening>
   <div class="stage">
-    {d.opening.map((cell, i) => (
+    {d.opening.map((c0, i) => { const cell = { ...c0, ...box(c0) }; return (
       <div class={`cell ${i < 6 ? 'm' + i : 'm-off'}`} style={`left:${(cell.x / W) * 100}%;top:${(cell.y / H) * 100}%;width:${(cell.w / W) * 100}%;height:${(cell.h / H) * 100}%`}>
         {cell.image
-          ? <Image src={cell.image} alt={cell.alt} widths={[cell.w, cell.w * 2]} sizes={`${Math.round((cell.w / W) * 100)}vw`} loading="eager" />
+          ? <Image src={cell.image} alt={cell.alt} widths={[Math.round(cell.w), Math.round(cell.w * 2)]} sizes={`${Math.round((cell.w / W) * 100)}vw`} loading="eager" />
           : <div class="cell-empty"></div>}
         {cell.video && <video class="cell-video" src={url(cell.video)} autoplay muted loop playsinline aria-hidden="true"
           style={cell.videoBox ? `left:${cell.videoBox.x}%;top:${cell.videoBox.y}%;width:${cell.videoBox.w}%;clip-path:inset(0.6% round ${cell.videoBox.radius})` : 'inset:0;width:100%;height:100%;object-fit:cover'}></video>}
       </div>
-    ))}
+    ); })}
+    <!-- ?grid in the address: the 12 columns and 2 rows, with the paper lifted, to place photos -->
+    <div class="grid-help" aria-hidden="true">
+      {Array.from({ length: 12 }, (_, i) => <span style={`left:${(i * 115 / W) * 100}%;width:${(95 / W) * 100}%`}><b>{i + 1}</b></span>)}
+      <i style={`top:${(30 / H) * 100}%;height:${(263 / H) * 100}%`}>Row 1</i>
+      <i style={`top:${(391 / H) * 100}%;height:${(263 / H) * 100}%`}>Row 2</i>
+    </div>
     <div class="sheet paper" data-sheet>
       <span class="paper-sheet"></span>
       <div class="title-block">
@@ -60,6 +66,8 @@ const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
     const el = isFig ? first.querySelector<HTMLElement>('.media') ?? first : first.querySelector<HTMLElement>('.label, .body') ?? first;
     return Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - headerH() - (isFig ? 24 : 48)));
   };
+
+  if (op && new URLSearchParams(location.search).has('grid')) op.classList.add('show-grid');
 
   if (op && !reduce) {
     const sheet = op.querySelector<HTMLElement>('[data-sheet]')!;
@@ -131,6 +139,12 @@ const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
 <style>
   .opening { --p: 0; --s: 0; --lag: 0; }
   .cell-video { position: absolute; height: auto; display: block; }
+  .grid-help { display: none; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  :global(.show-grid) .grid-help { display: block; }
+  :global(.show-grid) .sheet { display: none; }
+  .grid-help span { position: absolute; top: 0; bottom: 0; background: rgb(255 60 120 / 0.1); border-inline: 1px solid rgb(255 60 120 / 0.35); }
+  .grid-help b { position: absolute; top: -22px; left: 0; right: 0; text-align: center; font: 12px var(--mono); color: rgb(200 30 90); }
+  .grid-help i { position: absolute; left: 0; right: 0; border-block: 1px dashed rgb(255 60 120 / 0.6); font: normal 12px var(--mono); color: rgb(200 30 90); padding: 4px 6px; }
   /* No z-index here: the paper (z 2) has to lie over the case page (z 1) for a moment */
   .opening { position: relative; }
   .stage {

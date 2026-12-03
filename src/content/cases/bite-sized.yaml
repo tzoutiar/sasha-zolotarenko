@@ -24,31 +24,28 @@ facts:
   value: "+24% start → purchase on Android"
 cover: ../../assets/covers/cover-01-bite-sized-lessons.webp
 opening:
-- x: 920
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/bite-sized/o01.webp
-- x: 230
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/bite-sized/o02.webp
-- x: 460
-  y: 393
-  w: 210
-  h: 144
-  image: ../../assets/cases/bite-sized/o03.webp
-- x: 690
-  y: 391
-  w: 210
-  h: 199
-  image: ../../assets/cases/bite-sized/o04.webp
-- x: 1150
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/bite-sized/o05.webp
+- image: ../../assets/cases/bite-sized/o01.webp
+  row: 1
+  col: 9
+  span: 2
+- image: ../../assets/cases/bite-sized/o02.webp
+  row: 1
+  col: 3
+  span: 2
+- image: ../../assets/cases/bite-sized/o03.webp
+  row: 2
+  col: 5
+  span: 2
+  height: 144
+- image: ../../assets/cases/bite-sized/o04.webp
+  row: 2
+  col: 7
+  span: 2
+  height: 199
+- image: ../../assets/cases/bite-sized/o05.webp
+  row: 2
+  col: 11
+  span: 2
 blocks:
 - type: section
   label: Problem

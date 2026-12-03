@@ -24,11 +24,12 @@ facts:
   value: Delivered, not tested before I left
 cover: ../../assets/covers/cover-03-sell-after-the-value.webp
 opening:
-- x: 686
-  y: 324
-  w: 675
-  h: 337
-  image: ../../assets/cases/sell-after-the-value/o01.webp
+- image: ../../assets/cases/sell-after-the-value/o01.webp
+  row: 2
+  col: 7
+  span: 6
+  height: 337
+  shift: -67
 blocks:
 - type: section
   label: Problem

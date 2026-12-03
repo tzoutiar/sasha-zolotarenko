@@ -23,21 +23,18 @@ facts:
   value: "2–3 days → about 4 hours"
 cover: ../../assets/covers/cover-13-14-languages-in-an-afternoon-visual-t.webp
 opening:
-- x: 1150
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/14-languages/o01.webp
-- x: 690
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/14-languages/o02.webp
-- x: 230
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/14-languages/o03.webp
+- image: ../../assets/cases/14-languages/o01.webp
+  row: 2
+  col: 11
+  span: 2
+- image: ../../assets/cases/14-languages/o02.webp
+  row: 2
+  col: 7
+  span: 2
+- image: ../../assets/cases/14-languages/o03.webp
+  row: 1
+  col: 3
+  span: 2
 blocks:
 - type: section
   label: Problem

@@ -24,26 +24,22 @@ facts:
   value: From 7 of 10 to a satisfied client
 cover: ../../assets/covers/cover-10-harbour.webp
 opening:
-- x: 689
-  y: 30
-  w: 210
-  h: 263
-  image: ../../assets/cases/harbour/o01.webp
-- x: 230
-  y: 391
-  w: 321
-  h: 262
-  image: ../../assets/cases/harbour/o02.webp
-- x: 919
-  y: 30
-  w: 326
-  h: 262
-  image: ../../assets/cases/harbour/o03.webp
-- x: 920
-  y: 391
-  w: 210
-  h: 263
-  image: ../../assets/cases/harbour/o04.webp
+- image: ../../assets/cases/harbour/o01.webp
+  row: 1
+  col: 7
+  span: 2
+- image: ../../assets/cases/harbour/o02.webp
+  row: 2
+  col: 3
+  span: 3
+- image: ../../assets/cases/harbour/o03.webp
+  row: 1
+  col: 9
+  span: 3
+- image: ../../assets/cases/harbour/o04.webp
+  row: 2
+  col: 9
+  span: 2
 blocks:
 - type: section
   label: Problem

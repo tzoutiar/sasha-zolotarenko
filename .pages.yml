@@ -32,9 +32,7 @@ content:
       - { name: homeTitle, label: Title on Home, type: string, required: true }
       - { name: title, label: Big title on the opening, type: string, required: true }
       - { name: stripTitle, label: Short title in the case bar, type: string }
-      - { name: order, label: Position on Home (1 = first), type: number, required: true }
-      - { name: orderBrand, label: "Position for Brand links (?for=brand); empty = after the numbered ones", type: number }
-      - { name: orderProduct, label: "Position for Product links (?for=product); empty = after the numbered ones", type: number }
+      - { name: order, label: "Spare number (order is set in Site → Order on Home; this is used only for cases not in that list)", type: number, required: true }
       - { name: ready, label: Case page is ready, type: boolean }
       - { name: hidden, label: Hide from the site, type: boolean }
       - name: kind
@@ -73,20 +71,43 @@ content:
           - { name: value, label: Value, type: string }
       - { name: cover, label: Cover on Home (1340 × 940), type: image }
       - name: opening
-        label: Photos on the opening (positions in Figma px on the 1379 × 800 stage)
+        label: "Cover photos: on the 12-column grid, 2 rows (as in Figma). Add ?grid to the case address to see the columns"
         type: object
         list: true
         fields:
           - { name: image, label: Photo, type: image }
-          - { name: x, label: X, type: number }
-          - { name: y, label: Y, type: number }
-          - { name: w, label: Width, type: number }
-          - { name: h, label: Height, type: number }
+          - name: row
+            label: Row
+            type: select
+            options:
+              values:
+                - { value: 1, label: Top }
+                - { value: 2, label: Bottom }
+          - name: col
+            label: First column (1–12)
+            type: select
+            options:
+              values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+          - name: span
+            label: Width in columns (2 = a normal photo)
+            type: select
+            options:
+              values: [2, 3, 4, 5, 6, 7, 8]
+          - { name: height, label: "Height, px (empty = 263, a normal photo)", type: number }
+          - { name: shift, label: "Move up (−) or down (+), px (empty = on the row)", type: number }
           - { name: alt, label: Alt text, type: string }
           - name: video
             label: Video over this photo (MP4, optional)
             type: file
             options: { media: videos }
+          - name: videoBox
+            label: Where the video sits in the photo (% of the photo; only if the video is smaller than the photo)
+            type: object
+            fields:
+              - { name: x, label: Left %, type: number }
+              - { name: y, label: Top %, type: number }
+              - { name: w, label: Width %, type: number }
+              - { name: radius, label: Corner radius (CSS), type: string }
       - name: blocks
         label: Story
         type: block
@@ -162,6 +183,21 @@ content:
             fields:
               - { name: brand, label: Brand CV, type: file, options: { media: cv } }
               - { name: product, label: Product CV, type: file, options: { media: cv } }
+          - name: homeOrder
+            label: Order on Home (drag to reorder; cases not listed follow by their spare number)
+            type: reference
+            list: true
+            options: { collection: cases, label: "{homeTitle}" }
+          - name: brandOrder
+            label: Order for Brand links (?for=brand), drag to reorder; the rest follow
+            type: reference
+            list: true
+            options: { collection: cases, label: "{homeTitle}" }
+          - name: productOrder
+            label: Order for Product links (?for=product), drag to reorder; the rest follow
+            type: reference
+            list: true
+            options: { collection: cases, label: "{homeTitle}" }
           - name: lookFor
             label: What you might look for (tags, in this order; a tag shows only if a case has it)
             type: string

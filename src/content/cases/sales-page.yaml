@@ -24,26 +24,29 @@ facts:
   value: Delivered, not tested before I left
 cover: ../../assets/covers/cover-04-sales-page.webp
 opening:
-- x: 919
-  y: 1
-  w: 324
-  h: 502
-  image: ../../assets/cases/sales-page/o01.webp
-- x: 461
-  y: 277
-  w: 209
-  h: 504
-  image: ../../assets/cases/sales-page/o02.webp
-- x: 235
-  y: 525
-  w: 209
-  h: 261
-  image: ../../assets/cases/sales-page/o03.webp
-- x: 460
-  y: 430
-  w: 210
-  h: 240
-  image: ../../assets/cases/sales-page/o04.webp
+- image: ../../assets/cases/sales-page/o01.webp
+  row: 1
+  col: 9
+  span: 3
+  height: 502
+  shift: -29
+- image: ../../assets/cases/sales-page/o02.webp
+  row: 2
+  col: 5
+  span: 2
+  height: 504
+  shift: -114
+- image: ../../assets/cases/sales-page/o03.webp
+  row: 2
+  col: 3
+  span: 2
+  shift: 134
+- image: ../../assets/cases/sales-page/o04.webp
+  row: 2
+  col: 5
+  span: 2
+  height: 240
+  shift: 39
 blocks:
 - type: section
   label: Problem
