@@ -1,45 +1,74 @@
-number: "15"
+homeTitle: Brand is a bridge, too
+title: Brand is a bridge, too
+stripTitle: Brand is a bridge, too
 order: 17
 ready: true
+hidden: false
 kind: Note
 skills:
-- Identity
-- Product thinking
+  - Identity
+  - Product thinking
 year: 2026
-title: Brand is a bridge, too
-homeTitle: Brand is a bridge, too
-stripTitle: Brand is a bridge, too
-description: "What product design taught me about brand identity: it is a bridge between a business and its people, and someone has to keep it balanced."
-hook: "What product design taught me about brand identity: it is a bridge between a business and its people, and someone has to keep it balanced."
+description: >-
+  What product design taught me about brand identity: it is a bridge between a
+  business and its people, and someone has to keep it balanced.
+hook: >-
+  What product design taught me about brand identity: it is a bridge between a
+  business and its people, and someone has to keep it balanced.
 facts:
-- label: Kind
-  value: Note
-- label: About
-  value: Brand identity, seen from product
-- label: Grew from
-  value: My experience as product and brand designer
-- label: Read
-  value: "2 minutes"
+  - label: Kind
+    value: Note
+  - label: About
+    value: Brand identity, seen from product
+  - label: Grew from
+    value: My experience as product and brand designer
+  - label: Read
+    value: 2 minutes
 cover: ../../assets/covers/cover-18-brand-is-a-bridge-too.webp
-opening: []
+opening:
+  - image: ../../assets/covers/cover-18-brand-is-a-bridge-too.webp
 blocks:
-- type: section
-  label: Product
-  paragraphs:
-  - On my first day as a product designer I realised something obvious. A good interface also has to serve the business. Sometimes that makes it a little less friendly, because the app has to sell in order to keep growing.
-  - Obvious, right? Right?
-- type: section
-  label: Brand
-  paragraphs:
-  - It changed how I see brand identity. I was never naive about it; I always knew a brand is more than something that looks good. I still believe visual communication should look good, and I’m not giving that belief up.
-  - What product showed me is that brand identity is the same kind of bridge as product design, between a business and its people. The business has messages that help it earn and grow. The character and values the brand carries have to feel close to the client, so they want to buy, and want to connect.
-- type: section
-  label: Carriers
-  paragraphs:
-  - "That’s why I love working on merch and other carriers: a sweatshirt people actually want to wear, a bag they carry by choice, a post they want to share."
-  - I’ve seen the opposite too. A designer I worked with didn’t want to repost his own company’s post, a useful one, because it didn’t look good. Employees skip the company hoodie, leave the branded bag at home, scroll past the company post.
-- type: section
-  label: Balance
-  paragraphs:
-  - Brands often focus on putting the logo everywhere they can. That matters. It also needs a balance with what people want to wear and share. The perfect balance doesn’t exist; it’s always balancing.
-  - I see my role as the balancer.
+  - label: Product
+    paragraphs:
+      - >-
+        On my first day as a product designer I realised something obvious. A
+        good interface also has to serve the business. Sometimes that makes it a
+        little less friendly, because the app has to sell in order to keep
+        growing.
+      - Obvious, right? Right?
+    type: section
+  - label: Brand
+    paragraphs:
+      - >-
+        It changed how I see brand identity. I was never naive about it; I
+        always knew a brand is more than something that looks good. I still
+        believe visual communication should look good, and I’m not giving that
+        belief up.
+      - >-
+        What product showed me is that brand identity is the same kind of bridge
+        as product design, between a business and its people. The business has
+        messages that help it earn and grow. The character and values the brand
+        carries have to feel close to the client, so they want to buy, and want
+        to connect.
+    type: section
+  - label: Carriers
+    paragraphs:
+      - >-
+        That’s why I love working on merch and other carriers: a sweatshirt
+        people actually want to wear, a bag they carry by choice, a post they
+        want to share.
+      - >-
+        I’ve seen the opposite too. A designer I worked with didn’t want to
+        repost his own company’s post, a useful one, because it didn’t look
+        good. Employees skip the company hoodie, leave the branded bag at home,
+        scroll past the company post.
+    type: section
+  - label: Balance
+    paragraphs:
+      - >-
+        Brands often focus on putting the logo everywhere they can. That
+        matters. It also needs a balance with what people want to wear and
+        share. The perfect balance doesn’t exist; it’s always balancing.
+      - I see my role as the balancer.
+    type: section
+number: "15"
