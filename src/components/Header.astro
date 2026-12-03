@@ -40,8 +40,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <a class="t-heading" href={url('/#work')}>Work</a>
       <a class="t-heading" href={url('/about/')}>About</a>
       <a class="t-heading" href="#contact" data-close>Contact</a>
-      <p class="m-cv"><span class="t-heading">CV ↓</span>
-        <span class="t-mono"><a href={url('/' + site.cv.brand)} download>Brand</a> · <a href={url('/' + site.cv.product)} download>Product</a>, PDF</span></p>
+      <a class="t-heading m-cv" href={url('/' + site.cv.brand)} download>CV Brand ↓ <span class="t-mono">PDF</span></a>
+      <a class="t-heading m-cv" href={url('/' + site.cv.product)} download>CV Product ↓ <span class="t-mono">PDF</span></a>
     </nav>
     <div class="m-block">
       <p class="t-tag">Work shown for</p>
@@ -150,9 +150,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .m-top { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; }
     .m-body { flex: 1; display: flex; flex-direction: column; padding-top: 28px; padding-bottom: 24px; }
     .m-links { display: flex; flex-direction: column; gap: 2px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
-    .m-links > a, .m-cv .t-heading { line-height: 1.25; }
+    .m-links > a { line-height: 1.25; }
     .m-links a:hover { text-decoration: none; }
-    .m-cv { display: flex; align-items: baseline; gap: 16px; margin: 0; }
+    .m-cv { display: flex; align-items: baseline; gap: 12px; }
+    .m-cv .t-mono { color: var(--ink-64); }
     .m-block { padding: 24px 0; border-bottom: 1px solid var(--rule); }
     .m-block > .t-tag { margin-bottom: 14px; }
     .m-lens { display: flex; gap: 20px; }

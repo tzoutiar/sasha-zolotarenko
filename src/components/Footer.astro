@@ -9,7 +9,7 @@ const site = (await getEntry('site', 'main'))!.data;
     <div class="c2">
       <a href={`mailto:${site.email}`}>{site.email}</a>
       <div class="links">
-        {site.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
+        {site.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗︎</a>)}
       </div>
     </div>
     <p class="c3">{site.footer}</p>

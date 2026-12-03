@@ -52,7 +52,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="list hello">
           <p class="t-tag">Say hello</p>
           <a class="item t-body ink" href={`mailto:${site.email}`}>{site.email}</a>
-          {site.links.map((l) => <a class="item t-body ink" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
+          {site.links.map((l) => <a class="item t-body ink" href={l.url} target="_blank" rel="noopener">{l.label} ↗︎</a>)}
         </div>
       </aside>
 
@@ -78,7 +78,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 </div>
                 <div class="caption">
                   <span class="title ink">{d.homeTitle}</span>
-                  <span class="t-tag tags">{[d.kind, ...d.skills.slice(0, 2)].join(' · ')}</span>
+                  <span class="t-tag tags ink-60">{[d.kind, ...d.skills.slice(0, 2)].join(' · ')}</span>
                 </div>
               </Tag>
             </article>

@@ -1,44 +1,63 @@
 ---
-// The back of another page showing through the thin paper:
-// real content from another page, mirrored, at 6% with a 1 px blur (as in Figma).
+// The back of another page showing through the thin paper (as in Figma):
+// real text from another page, small, mirrored, at 6% with a 1 px blur. No images.
+//   kind="case"  — the start of another case page (labels, text, steps, notes)
+//   kind="index" — the Work index: sidebar + the list of projects
 import { getCollection, getEntry } from 'astro:content';
+import { md } from '../lib/md';
 interface Props {
-  kind: 'case' | 'index' | 'sidebar';
+  kind: 'case' | 'index';
   top: number; // px from the top of the page area it sits in
-  exclude?: string; // don't show the current case on its own back
+  caseId?: string; // which case to show on the back (e.g. the recommended next one)
+  exclude?: string; // never show the current case on its own back
+  skip?: number; // start a few blocks in, so two backs on one page differ
 }
-const { kind, top, exclude } = Astro.props;
+const { kind, top, caseId, exclude, skip = 0 } = Astro.props;
 const cases = (await getCollection('cases', (c) => !c.data.hidden)).sort((a, b) => a.data.order - b.data.order);
 const site = (await getEntry('site', 'main'))!.data;
-const other = cases.find((c) => c.id !== exclude && c.data.blocks.length > 0) ?? cases.find((c) => c.id !== exclude);
-const sections = (other?.data.blocks ?? []).filter((b) => b.type === 'section' || b.type === 'step').slice(0, 4);
+const withText = cases.filter((c) => c.id !== exclude && c.data.blocks.length > 0);
+const other = withText.find((c) => c.id === caseId) ?? withText[0];
+const blocks = (other?.data.blocks ?? []).filter((b) => b.type === 'section' || b.type === 'step').slice(skip, skip + 5);
 const pad = (n: number) => String(n).padStart(2, '0');
+const kinds = [['All work', cases.length], ['Brand', 0], ['Product', 0], ['Print', 0]].map(([l, n]) => [l, n || cases.filter((c) => c.data.kind === l).length] as const);
+const skills = ['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Packaging', 'Presentations', 'Motion'];
 ---
 <div class={`show-through ${kind}`} style={`top:${top}px`} aria-hidden="true">
-  {kind === 'case' && sections.map((b) => (
-    <div class="st-row">
-      <p class="t-section st-label">{b.type === 'section' ? b.label : ''}</p>
+  {kind === 'case' && blocks.map((b) => (
+    <div class={`st-row ${b.type === 'step' && !b.label ? 'st-step' : ''}`}>
+      <p class="st-label">{b.label && <span class="t-section">{b.label}</span>}</p>
       <div class="st-body">
-        {b.type === 'section' && b.paragraphs.map((p) => <p class="t-body">{p}</p>)}
-        {b.type === 'step' && <><p class="t-body">{b.number} {b.title}</p><p class="t-body">{b.text}</p></>}
+        {b.type === 'section' && b.paragraphs.map((p) => <p class="t-body" set:html={md(p)} />)}
+        {b.type === 'step' && (
+          <div class="st-steptext">
+            <span class="t-tag">{b.number}</span>
+            <div><p class="t-body">{b.title}</p><p class="t-body ink-72" set:html={md(b.text.split(/\n\s*\n/)[0])} /></div>
+          </div>
+        )}
       </div>
+      <div class="st-notes">{b.notes.map((n, i) => <p class="t-note">{n}</p>)}</div>
     </div>
   ))}
-  {kind === 'index' && cases.map((c, i) => (
-    <div class="st-index-row">
-      <span class="t-tag">{pad(i + 1)}</span>
-      <span class="t-heading">{c.data.homeTitle}</span>
-      <span class="t-tag">{[c.data.kind, ...c.data.skills.slice(0, 2)].join(' · ')}</span>
-      <span class="t-tag">{c.data.year ?? ''}</span>
-    </div>
-  ))}
-  {kind === 'sidebar' && (
-    <div class="st-side">
-      <p class="t-body">{site.intro}</p>
-      <p class="t-tag">Work</p>
-      {['All work', 'Brand', 'Product', 'Print', 'Notes'].map((l) => <p class="t-body">{l}</p>)}
-      <p class="t-tag">What you might look for</p>
-      {['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Presentations', 'Packaging', 'Merch'].map((l) => <p class="t-body">{l}</p>)}
+  {kind === 'index' && (
+    <div class="st-index">
+      <div class="st-side">
+        <p class="t-body">{site.intro}</p>
+        <p class="t-tag st-gap">Work</p>
+        {kinds.map(([l, n]) => <p class="t-body st-item"><span>{l}</span><span class="t-tag">{pad(n)}</span></p>)}
+        <p class="t-tag st-gap">What you might look for</p>
+        {skills.map((l) => <p class="t-body st-item"><span>{l}</span></p>)}
+      </div>
+      <div class="st-list">
+        <div class="st-li st-head t-tag"><span>No.</span><span>Title</span><span>Field</span><span>Kind</span></div>
+        {cases.map((c, i) => (
+          <div class="st-li">
+            <span class="t-tag">({pad(i + 1)})</span>
+            <span class="t-body">{c.data.homeTitle}</span>
+            <span class="t-tag">{c.data.kind}</span>
+            <span class="t-tag">{c.data.kind === 'Note' ? 'Note' : 'Case'}</span>
+          </div>
+        ))}
+      </div>
     </div>
   )}
 </div>
@@ -49,15 +68,27 @@ const pad = (n: number) => String(n).padStart(2, '0');
     z-index: -1; pointer-events: none; user-select: none;
     opacity: 0.06; filter: blur(1px);
     transform: scaleX(-1);
+    color: var(--ink);
   }
   .show-through * { filter: none; }
-  .st-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: 168px; }
+  .t-section { font-size: 29px; }
+  .t-body { font-size: 18px; }
+  .t-tag { font-size: 11px; }
+  .t-note { font-size: 14px; }
+  .st-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: 120px; align-items: start; }
   .st-row:first-child { padding-top: 0; }
-  .st-label { grid-column: 1 / 4; }
-  .st-body { grid-column: 4 / 9; display: flex; flex-direction: column; gap: 22px; }
-  .st-index-row { display: grid; grid-template-columns: 1fr 7fr 3fr 1fr; gap: var(--gutter); align-items: baseline; padding: 18px 0; border-top: 1px solid var(--ink); }
-  .sidebar { right: auto; width: min(325px, 30%); }
-  .st-side { display: flex; flex-direction: column; gap: 8px; }
-  .st-side .t-tag { margin-top: 48px; }
+  .st-row.st-step { padding-top: 28px; }
+  .st-label { grid-column: 1 / 4; margin: 0; }
+  .st-body { grid-column: 4 / 9; display: flex; flex-direction: column; gap: 18px; }
+  .st-steptext { display: grid; grid-template-columns: 28px 1fr; }
+  .st-steptext p + p { margin-top: 4px; }
+  .st-notes { grid-column: 10 / 13; display: flex; flex-direction: column; gap: 12px; }
+  .st-index { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .st-side { grid-column: 1 / 4; display: flex; flex-direction: column; gap: 2px; }
+  .st-gap { margin-top: 64px; margin-bottom: 14px; }
+  .st-item { display: flex; justify-content: space-between; }
+  .st-list { grid-column: 4 / 9; }
+  .st-li { display: grid; grid-template-columns: 44px 1fr 96px 60px; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--ink); }
+  .st-head { padding-top: 0; }
   @media (max-width: 900px) { .show-through { display: none; } }
 </style>

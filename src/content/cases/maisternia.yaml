@@ -67,10 +67,12 @@ blocks:
   text: I designed the logo, the cards, the box, the instructions, the packaging and the social media templates as one system. The whole system is connected with the idea of a workshop and toolbox.
 - type: figure
   caption: Fig. 1 — the logo
-  ratio: 1.683
+  ratio: 3.113
+  image: ../../assets/cases/maisternia/g01-the-logo.webp
 - type: figure
   caption: Fig. 2 — a logo inspired by a toolbox
-  ratio: 1.683
+  ratio: 1.436
+  image: ../../assets/cases/maisternia/g02-the-game.webp
 - type: figure
   caption: Fig. 3 — 122 tools from real practice
   image: ../../assets/cases/maisternia/f01-the-logo.webp
@@ -81,17 +83,20 @@ blocks:
   ratio: 1.614
 - type: figure
   caption: Fig. 5 — one tool per card, no pictures
-  ratio: 1.683
+  ratio: 0.799
+  image: ../../assets/cases/maisternia/g05-the-cards.webp
 - type: figure
   caption: Fig. 6 — post templates in the same voice
-  ratio: 1.683
+  ratio: 0.781
+  image: ../../assets/cases/maisternia/g06-social-media.webp
 - type: step
   number: "02"
   title: Hands-on print production.
   text: At the print house I chose the Pantone colours, the cardboard stock and the lamination, and worked out the die-cut with the printer.
 - type: figure
   caption: Fig. 7 — Pantone, stock, lamination, die-cut
-  ratio: 1.683
+  ratio: 1.332
+  image: ../../assets/cases/maisternia/g07-print-details.webp
 - type: figure
   caption: Fig. 8 — the instructions
   image: ../../assets/cases/maisternia/f03-instructions.webp
@@ -114,6 +119,7 @@ blocks:
   caption: Fig. 10 — try a card before buying the box
   image: ../../assets/cases/maisternia/f05-the-demo-live-embed-on-the-site.webp
   ratio: 1.311
+  embed: "https://demo.maisternia-youth-work.com.ua/"
 - type: paper
   label: What I cut
   paragraphs:

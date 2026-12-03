@@ -42,7 +42,7 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
           <span class="t-tag">{b.number}</span>
           <div class="step-text">
             <h3 class="t-body">{b.title}</h3>
-            {paras(b.text).map((p) => <p class="t-body" set:html={md(p)} />)}
+            {paras(b.text).map((p) => <p class="t-body ink-72" set:html={md(p)} />)}
           </div>
         </div>
         <aside class="notes">{b.notes.map((n) => <p class="note"><span class="t-mono">{++noteNo}</span><span class="t-note" set:html={md(n)} /></p>)}</aside>
@@ -51,13 +51,17 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
     if (b.type === 'figure') return (
       <figure class={`grid block figure ${last ? 'is-last' : ''}`}>
         <div class="media" style={!b.image && !b.video ? `aspect-ratio:${b.ratio ?? 1.6}` : undefined}>
-          {b.video
+          {b.embed ? (
+            <div class="embed" style={`aspect-ratio:${b.ratio ?? 1.3}`}>
+              <iframe src={b.embed} title={b.alt || b.caption} loading="lazy" allow="clipboard-write"></iframe>
+            </div>
+          ) : b.video
             ? <video src={url(b.video)} poster={poster} autoplay muted loop playsinline aria-label={b.alt || b.caption}></video>
             : b.image
               ? <a class="zoom" href={b.image.src} data-zoom><Image src={b.image} alt={b.alt || b.caption} widths={[1015, 2030]} sizes="(max-width: 900px) 100vw, 1015px" /></a>
               : <div class="media-empty t-tag">Image to come</div>}
         </div>
-        {b.caption && <figcaption class="t-caption">{b.caption}</figcaption>}
+        {b.caption && <figcaption class="t-caption">{b.caption}{b.embed && <> · <a href={b.embed} target="_blank" rel="noopener">Open it full screen ↗&#xFE0E;</a></>}</figcaption>}
       </figure>
     );
     if (b.type === 'paper') return (
@@ -109,6 +113,9 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
   .media :global(img), .media video { width: 100%; height: auto; }
   .media-empty { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(33 33 31 / 0.05); color: var(--ink-50); }
   .zoom { cursor: zoom-in; display: block; }
+  /* Live demo inside the figure: a phone-sized window on the game's green */
+  .embed { position: relative; background: rgb(81 100 60); display: grid; place-items: center; padding: 28px 0; }
+  .embed iframe { width: min(400px, 86%); height: 100%; border: 0; border-radius: 22px; background: rgb(226 236 212); box-shadow: 0 10px 40px rgb(0 0 0 / 0.25); }
   .figure figcaption { margin-top: 12px; max-width: 700px; }
 
   .cut { --tp-alpha: 0.88; grid-column: 4 / 9; max-width: 495px; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; }
@@ -134,6 +141,8 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
     .is-last { padding-bottom: 80px; }
     .label, .body, .notes, .media, .figure figcaption, .cut, .credits p { grid-column: 1 / -1; }
     .plain { padding-top: 32px; }
+    .embed { aspect-ratio: 9 / 15 !important; padding: 16px 0; }
+    .embed iframe { width: 92%; }
     .credits { padding-bottom: 64px; }
     .label { margin-bottom: 16px; }
     .notes { padding-top: 16px; }

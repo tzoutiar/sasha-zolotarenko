@@ -1,6 +1,6 @@
 ---
 // "Next case": the next project under a sheet of tracing paper.
-// Scrolling past the very bottom of the page turns over to the next case.
+// Scrolling it up to ~40% of the screen turns over to the next case.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { url } from '../lib/url';
@@ -9,48 +9,64 @@ const { next } = Astro.props;
 const d = next.data;
 const W = 1379, H = 800;
 const href = d.ready ? url(`/work/${next.id}/`) : url('/#work');
+// The next case's cover as laid out in Figma (export page "next-<slug>"), if there is one
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/next/*.webp', { eager: true });
+const cover = covers[`../assets/next/next-${next.id}.webp`]?.default;
 ---
 <section class="next wrap" aria-label="Next case" data-next={d.ready ? href : undefined}>
   <div class="label">
-    <p class="t-tag">Next case</p>
+    <p class="t-tag ink-72">Next case</p>
     <span class="progress" aria-hidden="true"></span>
   </div>
   <a class="block" href={href}>
-    {d.opening.map((cell) => (
+    {cover ? <Image class="cover" src={cover} alt="" widths={[680, 1360]} sizes="(max-width: 900px) 200vw, 100vw" /> : d.opening.map((cell) => (
       <div class="cell" style={`left:${(cell.x / W) * 100}%;top:${(cell.y / H) * 100}%;width:${(cell.w / W) * 100}%;height:${(cell.h / H) * 100}%`}>
         {cell.image ? <Image src={cell.image} alt="" widths={[cell.w, cell.w * 2]} sizes="20vw" /> : <div class="cell-empty"></div>}
       </div>
     ))}
     <div class="sheet paper">
       <span class="paper-sheet"></span>
-      <p class="t-tag">{[d.kind, ...d.skills].join(' · ')}</p>
+      <p class="t-tag ink-72">{[d.kind, ...d.skills].join(' · ')}</p>
       <p class="t-heading">{d.title} →</p>
     </div>
   </a>
 </section>
 
 <script>
+  // When the next case comes up to about 40% of the screen while you scroll down,
+  // it glides to the top and the next page opens with the same cover.
   const sec = document.querySelector<HTMLElement>('[data-next]');
   if (sec) {
-    const target = sec.dataset.next!;
+    const href = sec.dataset.next!;
+    const block = sec.querySelector<HTMLElement>('.block')!;
     const bar = sec.querySelector<HTMLElement>('.progress')!;
-    const NEED = 420; // how far to keep scrolling past the bottom
-    let pull = 0, idle = 0, gone = false, touchY = 0;
-    const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    const setPull = (v: number) => {
-      pull = Math.max(0, v);
-      bar.style.transform = `scaleX(${Math.min(1, pull / NEED)})`;
-      clearTimeout(idle);
-      idle = window.setTimeout(() => setPull(0), 900);
-      if (pull >= NEED && !gone) { gone = true; document.body.classList.add('leaving'); setTimeout(() => { location.href = target; }, 350); }
+    const root = document.documentElement;
+    let lastInput = 0, lastY = scrollY, gone = false;
+    const mark = () => { lastInput = performance.now(); };
+    addEventListener('wheel', mark, { passive: true });
+    addEventListener('touchmove', mark, { passive: true });
+    addEventListener('keydown', mark);
+    const go = () => {
+      gone = true;
+      const headerH = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 76;
+      const from = scrollY, to = from + block.getBoundingClientRect().top - headerH, t0 = performance.now(), dur = 650;
+      root.style.scrollBehavior = 'auto';
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+        scrollTo(0, from + (to - from) * e);
+        if (t < 1) requestAnimationFrame(step); else location.href = href;
+      };
+      requestAnimationFrame(step);
     };
-    addEventListener('wheel', (e) => { if (atBottom() && e.deltaY > 0) setPull(pull + e.deltaY); else if (e.deltaY < 0) setPull(0); }, { passive: true });
-    addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
-    addEventListener('touchmove', (e) => {
-      const dy = touchY - e.touches[0].clientY; touchY = e.touches[0].clientY;
-      if (atBottom() && dy > 0) setPull(pull + dy * 2.2); else if (dy < 0) setPull(0);
+    addEventListener('scroll', () => {
+      const y = scrollY, top = block.getBoundingClientRect().top, vh = innerHeight;
+      bar.style.transform = `scaleX(${Math.min(1, Math.max(0, (vh - top) / (vh * 0.6)))})`;
+      const userDown = y > lastY && performance.now() - lastInput < 400;
+      lastY = y;
+      if (!gone && userDown && top <= vh * 0.4) go();
     }, { passive: true });
-    addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && atBottom()) setPull(pull + 140); });
+    // the page came back from history: let it be used again
+    addEventListener('pageshow', () => { gone = false; });
   }
 </script>
 
@@ -60,13 +76,15 @@ const href = d.ready ? url(`/work/${next.id}/`) : url('/#work');
   .progress { position: absolute; left: 0; right: 0; bottom: 12px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; }
   .block { position: relative; display: block; aspect-ratio: 1360 / 600; overflow: hidden; }
   .block:hover { text-decoration: none; }
+  .block :global(.cover) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .cell { position: absolute; overflow: hidden; }
   .cell :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .cell-empty { width: 100%; height: 100%; background: rgb(33 33 31 / 0.08); }
   .sheet { --tp-alpha: 0.86; position: absolute; inset: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-  :global(body.leaving main) { transform: translateY(-40px); transition: transform 0.35s ease; }
   @media (max-width: 900px) {
     .next { padding-top: 120px; padding-bottom: 56px; }
     .block { aspect-ratio: 4 / 5; }
+    /* phone: crop to the part with the most photos */
+    .block :global(.cover) { object-position: 72% 50%; }
   }
 </style>

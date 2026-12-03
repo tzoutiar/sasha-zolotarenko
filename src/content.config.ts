@@ -47,6 +47,7 @@ const cases = defineCollection({
         type: z.literal('figure'),
         image: image().optional(),
         video: z.string().optional(),
+        embed: z.string().optional(), // a live page shown inside the figure (e.g. the Maisternia demo)
         caption: z.string().default(''),
         alt: z.string().default(''),
         ratio: z.number().optional(), // width / height, used while the image is missing

@@ -65,7 +65,8 @@ blocks:
   text: A grid gives the structure, and rectangles fill it. Corners come in three values, sharp, medium and fully round, and the same layout reads as urgent, warm or playful. Every poster looks related, and none repeats another.
 - type: figure
   caption: Fig. 1 — one sign, three kinds of corners
-  ratio: 1.683
+  ratio: 1.703
+  image: ../../assets/cases/youth-centre-lntu/g01-one-sign-three-corners.webp
 - type: figure
   caption: Fig. 2 — related posters, none repeated
   image: ../../assets/cases/youth-centre-lntu/f01-posters-from-one-grid.webp

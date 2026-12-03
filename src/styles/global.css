@@ -127,6 +127,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .t-display { font-size: 40px; letter-spacing: -0.06em; }
   /* Smaller mono on phones, as in the Figma mobile frames */
   .t-tag, .t-caption { font-size: 11px; }
+  /* Phones: the grain needs more weight to be seen on dense screens */
+  body::before { opacity: 0.16; background-size: 200px 200px; }
+  /* One even, stronger blur over the whole sheet (the left-to-right fade reads as
+     "no blur in the middle" on a narrow screen), and a coarser, visible grain */
+  .paper > .paper-sheet { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .paper > .paper-sheet::before { display: none; }
+  .paper > .paper-sheet::after { background-size: 150px 150px; opacity: 0.2; mix-blend-mode: multiply; }
   .t-mono { font-size: 12px; }
   .t-heading { font-size: 32px; letter-spacing: -0.05em; }
   .t-section { font-size: 24px; }

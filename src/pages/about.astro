@@ -33,7 +33,7 @@ const site = (await getEntry('site', 'main'))!.data;
       <div class="label"><h2 class="t-section">Say hello</h2><p class="t-tag muted">Contact</p></div>
       <div class="body">
         <a class="t-body" href={`mailto:${site.email}`}>{site.email}</a>
-        <p class="t-body links">{site.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</p>
+        <p class="t-body links">{site.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗︎</a>)}</p>
       </div>
     </section>
   </main>

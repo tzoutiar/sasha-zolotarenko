@@ -20,8 +20,9 @@ const sections = d.blocks.filter((b) => (b.type === 'section' || b.type === 'pap
   <main>
     <Opening c={c} />
     <div class="case-sheet" data-sheet-page>
-      <ShowThrough kind="index" top={573} />
-      <ShowThrough kind="sidebar" top={2173} />
+      <ShowThrough kind="case" caseId={d.next} exclude={c.id} top={480} />
+      <ShowThrough kind="index" top={2700} />
+      <ShowThrough kind="case" caseId={d.next} exclude={c.id} skip={3} top={5000} />
       <Blocks c={c} />
       {next && !next.data.hidden && <NextCase next={next} />}
     </div>
@@ -41,43 +42,6 @@ const sections = d.blocks.filter((b) => (b.type === 'section' || b.type === 'pap
 </Base>
 
 <script>
-  // One smooth scroll from the cover: the case page glides up over it (and back down).
-  const sheetPage = document.querySelector<HTMLElement>('[data-sheet-page]');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (sheetPage && !reduceMotion && matchMedia('(min-width: 901px)').matches) {
-    let busy = false;
-    // Land with the first section label (Problem) just under the header
-    const firstLabel = sheetPage.querySelector<HTMLElement>('.label');
-    const target = () => firstLabel
-      ? Math.round(firstLabel.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76) - 48)
-      : sheetPage.offsetTop;
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const glide = (to: number) => {
-      busy = true;
-      const from = scrollY, dist = to - from, dur = 1100, t0 = performance.now();
-      document.documentElement.style.scrollBehavior = 'auto';
-      const step = (now: number) => {
-        const t = Math.min(1, (now - t0) / dur);
-        scrollTo(0, from + dist * ease(t));
-        if (t < 1) requestAnimationFrame(step);
-        else setTimeout(() => { busy = false; document.documentElement.style.scrollBehavior = ''; }, 120);
-      };
-      requestAnimationFrame(step);
-    };
-    addEventListener('wheel', (e) => {
-      const y = scrollY, top = target();
-      if (busy) { e.preventDefault(); return; }
-      if (e.deltaY > 0 && y < top - 2) { e.preventDefault(); glide(top); }
-      else if (e.deltaY < 0 && y > 2 && y <= top + 2) { e.preventDefault(); glide(0); }
-    }, { passive: false });
-    addEventListener('keydown', (e) => {
-      if (busy) return;
-      const y = scrollY, top = target();
-      if (['ArrowDown', 'PageDown', ' '].includes(e.key) && y < top - 2) { e.preventDefault(); glide(top); }
-      if (['ArrowUp', 'PageUp'].includes(e.key) && y > 2 && y <= top + 2) { e.preventDefault(); glide(0); }
-    });
-  }
-
   const bar = document.querySelector<HTMLElement>('[data-casebar]');
   const opening = document.querySelector<HTMLElement>('[data-opening]');
   if (bar && opening) {
@@ -105,7 +69,7 @@ const sections = d.blocks.filter((b) => (b.type === 'section' || b.type === 'pap
 
 <style>
   .case-sheet {
-    position: relative; z-index: 1;
+    position: relative; z-index: 1; overflow: clip;
     background: var(--grain-soft), var(--paper);
     box-shadow: 0 -1px 2px rgb(0 0 0 / 0.08), 0 -10px 24px rgb(0 0 0 / 0.05);
   }
