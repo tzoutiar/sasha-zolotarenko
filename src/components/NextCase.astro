@@ -48,6 +48,7 @@ const cover = covers[`../assets/next/next-${next.id}.webp`]?.default;
     addEventListener('keydown', mark);
     const go = () => {
       gone = true;
+      (window as any).paperSound?.('turn');
       const headerH = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 76;
       const from = scrollY, to = from + block.getBoundingClientRect().top - headerH, t0 = performance.now(), dur = 650;
       root.style.scrollBehavior = 'auto';

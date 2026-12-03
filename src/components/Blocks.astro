@@ -53,10 +53,10 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
         <div class="media" style={!b.image && !b.video ? `aspect-ratio:${b.ratio ?? 1.6}` : undefined}>
           {b.embed ? (
             <div class="embed" style={`aspect-ratio:${b.ratio ?? 1.3}`}>
-              <iframe src={b.embed} title={b.alt || b.caption} loading="lazy" allow="clipboard-write"></iframe>
+              <div class="screen" data-screen><iframe src={b.embed} title={b.alt || b.caption} loading="lazy" allow="clipboard-write"></iframe></div>
             </div>
           ) : b.video
-            ? <video src={url(b.video)} poster={poster} autoplay muted loop playsinline aria-label={b.alt || b.caption}></video>
+            ? <video data-inview src={url(b.video)} poster={poster} muted loop playsinline preload="metadata" aria-label={b.alt || b.caption}></video>
             : b.image
               ? <a class="zoom" href={b.image.src} data-zoom><Image src={b.image} alt={b.alt || b.caption} widths={[1015, 2030]} sizes="(max-width: 900px) 100vw, 1015px" /></a>
               : <div class="media-empty t-tag">Image to come</div>}
@@ -80,6 +80,22 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
 <dialog class="lightbox" aria-label="Image, enlarged"><img alt="" /><button class="t-mono close">Close ×</button></dialog>
 
 <script>
+  // Animations start from the beginning each time they scroll into view
+  const vids = document.querySelectorAll<HTMLVideoElement>('video[data-inview]');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) { v.currentTime = 0; v.play().catch(() => {}); }
+      else v.pause();
+    }
+  }, { threshold: 0.35 });
+  vids.forEach((v) => io.observe(v));
+
+  // Live embed: scale the laptop-width page to the figure
+  const screens = document.querySelectorAll<HTMLElement>('[data-screen]');
+  const fit = () => screens.forEach((el) => el.style.setProperty('--k', String(el.clientWidth / 1440)));
+  fit(); addEventListener('resize', fit);
+
   // Open figures larger, so details can be seen up close
   const dlg = document.querySelector<HTMLDialogElement>('.lightbox');
   if (dlg) {
@@ -114,8 +130,10 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
   .media-empty { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(33 33 31 / 0.05); color: var(--ink-50); }
   .zoom { cursor: zoom-in; display: block; }
   /* Live demo inside the figure: a phone-sized window on the game's green */
-  .embed { position: relative; background: rgb(81 100 60); display: grid; place-items: center; padding: 28px 0; }
-  .embed iframe { width: min(400px, 86%); height: 100%; border: 0; border-radius: 22px; background: rgb(226 236 212); box-shadow: 0 10px 40px rgb(0 0 0 / 0.25); }
+  /* Desktop: the live site at a laptop width (1440 × 900), scaled to fit the figure */
+  .embed { position: relative; background: rgb(81 100 60); display: grid; place-items: center; }
+  .screen { --k: 0.6; position: relative; width: 86%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: rgb(226 236 212); box-shadow: 0 10px 40px rgb(0 0 0 / 0.25); }
+  .screen iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform: scale(var(--k)); transform-origin: 0 0; }
   .figure figcaption { margin-top: 12px; max-width: 700px; }
 
   .cut { --tp-alpha: 0.88; grid-column: 4 / 9; max-width: 495px; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; }
@@ -141,8 +159,10 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
     .is-last { padding-bottom: 80px; }
     .label, .body, .notes, .media, .figure figcaption, .cut, .credits p { grid-column: 1 / -1; }
     .plain { padding-top: 32px; }
+    /* Phone: the same site at phone width */
     .embed { aspect-ratio: 9 / 15 !important; padding: 16px 0; }
-    .embed iframe { width: 92%; }
+    .screen { width: 92%; height: 100%; aspect-ratio: auto; border-radius: 18px; }
+    .screen iframe { position: static; width: 100%; height: 100%; transform: none; }
     .credits { padding-bottom: 64px; }
     .label { margin-bottom: 16px; }
     .notes { padding-top: 16px; }

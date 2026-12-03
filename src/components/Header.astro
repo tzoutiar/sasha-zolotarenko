@@ -22,7 +22,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <a href="#contact">Contact</a>
         <a class="cv-link" href={url('/' + site.cv.brand)} data-brand={url('/' + site.cv.brand)} data-product={url('/' + site.cv.product)} download aria-haspopup="menu">CV ↓</a>
       </div>
-      <div class="lang"><span aria-current="true">EN</span> / <span class="dim" title="Ukrainian version coming soon">UA</span></div>
+      <div class="nav-end"><button class="sound" type="button" data-sound-toggle aria-pressed="true">Sound <span class="on-label">on</span><span class="off-label">off</span></button>
+      <div class="lang"><span aria-current="true">EN</span> / <span class="dim" title="Ukrainian version coming soon">UA</span></div></div>
     </nav>
     <button class="menu-btn t-mono" type="button" aria-expanded="false" aria-controls="m-menu">Menu <span class="burger" aria-hidden="true"></span></button>
   </div>
@@ -46,9 +47,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="m-block">
       <p class="t-tag">Work shown for</p>
       <div class="m-lens t-body">
-        <a href="?for=brand" data-lens="brand">Brand</a>
-        <a href="?for=product" data-lens="product">Product</a>
-        <a href="?for=all" data-lens="all">All</a>
+        <a href={url('/?for=brand')} data-home={url('/')} data-lens="brand">Brand</a>
+        <a href={url('/?for=product')} data-home={url('/')} data-lens="product">Product</a>
+        <a href={url('/?for=all')} data-home={url('/')} data-lens="all">All</a>
       </div>
     </div>
     <details class="m-block m-skills">
@@ -57,7 +58,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
         {skills.map(([label, n]) => <li><a class="t-body" href={url('/?filter=' + encodeURIComponent('skill:' + label) + '#work')}>{label}<sup class="t-mono">{pad(n)}</sup></a></li>)}
       </ul>
     </details>
-    <p class="m-lang t-mono"><span aria-current="true">EN</span> / <span class="dim">UA</span></p>
+    <p class="m-lang t-mono"><span><span aria-current="true">EN</span> / <span class="dim">UA</span></span>
+      <button class="sound t-mono" type="button" data-sound-toggle aria-pressed="true">Sound <span class="on-label">on</span><span class="off-label">off</span></button></p>
   </div>
 </div>
 
@@ -69,6 +71,31 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </div>
 
 <script>
+  import { paper, soundOn, setSound } from '../lib/sound';
+  // Sound on / off
+  setSound(soundOn());
+  document.querySelectorAll<HTMLButtonElement>('[data-sound-toggle]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(soundOn()));
+    b.addEventListener('click', () => {
+      const on = !soundOn(); setSound(on);
+      document.querySelectorAll('[data-sound-toggle]').forEach((x) => x.setAttribute('aria-pressed', String(on)));
+      if (on) setTimeout(() => paper('tap'), 30);
+    });
+  });
+  // A rustle on every click on a link or button (not on the toggle itself);
+  // internal links wait a moment so the sound can start before the page changes.
+  document.addEventListener('click', (e) => {
+    const el = (e.target as HTMLElement).closest('a, button, summary');
+    if (!el || el.hasAttribute('data-sound-toggle')) return;
+    paper('tap');
+    const a = el as HTMLAnchorElement;
+    if (soundOn() && a.tagName === 'A' && a.href && a.origin === location.origin && !a.hasAttribute('download')
+        && !a.target && !(e as MouseEvent).metaKey && !(e as MouseEvent).ctrlKey && a.pathname !== location.pathname) {
+      e.preventDefault();
+      setTimeout(() => { location.href = a.href; }, 140);
+    }
+  }, true);
+
   // Phone menu
   const mBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
   const mMenu = document.querySelector<HTMLElement>('.m-menu');
@@ -85,7 +112,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const lens = document.documentElement.dataset.lens || 'all';
     mMenu.querySelectorAll<HTMLAnchorElement>('[data-lens]').forEach((a) => {
       if (a.dataset.lens === lens) a.setAttribute('aria-current', 'true');
-      a.href = location.pathname + '?for=' + a.dataset.lens;
+      // the lens takes you to the work it names: Home, ordered and filtered for it
+      const filter = { brand: 'Brand', product: 'Product', all: 'all' }[a.dataset.lens!];
+      a.href = a.dataset.home + '?for=' + a.dataset.lens + '&filter=' + filter + '#work';
+      a.addEventListener('click', () => set(false));
     });
   }
 
@@ -132,6 +162,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .cv-menu[hidden] { display: none; }
   .menu-btn, .m-menu { display: none; }
+  .nav-end { display: flex; align-items: center; gap: 28px; }
+  .sound { color: inherit; opacity: 0.64; }
+  .sound:hover { opacity: 1; }
+  .sound .off-label, :global([data-sound='off']) .sound .on-label { display: none; }
+  :global([data-sound='off']) .sound .off-label { display: inline; }
   :global(.menu-open) .site-header { visibility: hidden; }
   @media (max-width: 900px) {
     :global(:root) { --header-h: 64px; }
@@ -146,7 +181,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       display: flex; flex-direction: column;
       position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain;
     }
-    .m-menu .paper-sheet { position: fixed; }
+    .m-menu .paper-sheet, .m-menu::after { position: fixed; }
     .m-top { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; }
     .m-body { flex: 1; display: flex; flex-direction: column; padding-top: 28px; padding-bottom: 24px; }
     .m-links { display: flex; flex-direction: column; gap: 2px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
@@ -164,6 +199,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .m-skills[open] summary span { transform: rotate(180deg); }
     .m-skills ul { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .m-skills sup { margin-left: 4px; font-size: 10px; color: var(--ink-64); }
-    .m-lang { margin-top: auto; padding-top: 24px; }
+    .m-lang { margin-top: auto; padding-top: 24px; display: flex; justify-content: space-between; }
   }
 </style>

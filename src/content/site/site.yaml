@@ -5,8 +5,6 @@ main:
   links:
     - label: LinkedIn
       url: https://www.linkedin.com/in/sasha-zolotarenko
-    - label: Behance
-      url: https://www.behance.net/tzoutiar
     - label: Instagram
       url: https://www.instagram.com/tzoutiar/
     - label: Telegram

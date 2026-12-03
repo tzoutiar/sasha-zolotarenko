@@ -20,6 +20,7 @@
   --max: 1440px;
 
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
 }
@@ -91,34 +92,40 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
    Milky matte paper: a light blur that grows across the sheet,
    a hairline shadow and two grains (fibres + fine). */
 .paper { position: relative; isolation: isolate; }
+/* Tracing paper, as in Figma (look D): a light blur everywhere, a stronger one fading in
+   from the right, then the paper itself (fill + grain) on top. The blur layers are
+   siblings, never nested, so each one sees the page behind it. */
 .paper > .paper-sheet {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: rgb(var(--tp-color) / var(--tp-alpha));
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
 }
-.paper > .paper-sheet::before {
-  /* stronger blur, faded in across the sheet */
+.paper > .paper-sheet::before,
+.paper > .paper-sheet::after {
   content: '';
   position: absolute;
   inset: 0;
+}
+.paper > .paper-sheet::before {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.paper > .paper-sheet::after {
+  /* blur 3 → 8 px from 66% to 29% of the width (Figma: progressive blur) */
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   -webkit-mask-image: linear-gradient(to left, transparent 34%, #000 71%);
   mask-image: linear-gradient(to left, transparent 34%, #000 71%);
 }
-.paper > .paper-sheet::after {
+.paper::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: var(--grain);
-  background-size: 180px 180px;
-  opacity: 0.16;
-  mix-blend-mode: soft-light;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--grain-paper) 0 0 / 180px 180px, rgb(var(--tp-color) / var(--tp-alpha));
 }
 
 /* ───────── Mobile ───────── */
@@ -129,11 +136,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .t-tag, .t-caption { font-size: 11px; }
   /* Phones: the grain needs more weight to be seen on dense screens */
   body::before { opacity: 0.16; background-size: 200px 200px; }
-  /* One even, stronger blur over the whole sheet (the left-to-right fade reads as
-     "no blur in the middle" on a narrow screen), and a coarser, visible grain */
-  .paper > .paper-sheet { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .paper > .paper-sheet::before { display: none; }
-  .paper > .paper-sheet::after { background-size: 150px 150px; opacity: 0.2; mix-blend-mode: multiply; }
+  /* Phone paper as in the Figma mobile frames: 85% fill, a touch more grain */
+  .paper::after { background-size: 140px 140px; }
   .t-mono { font-size: 12px; }
   .t-heading { font-size: 32px; letter-spacing: -0.05em; }
   .t-section { font-size: 24px; }

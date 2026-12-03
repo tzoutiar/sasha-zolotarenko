@@ -93,6 +93,7 @@ const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const glide = (to: number) => {
       busy = true;
+      (window as any).paperSound?.('slide');
       const from = scrollY, dist = to - from, dur = 1200, t0 = performance.now();
       root.style.scrollBehavior = 'auto';
       const step = (now: number) => {
@@ -195,6 +196,7 @@ const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
     .m5 { top: 73% !important; }
     .m-off { display: none; }
     .sheet {
+      --tp-alpha: 0.85;
       position: relative; left: 0; width: 100%; height: auto;
       min-height: calc(100svh - var(--header-h) - 16px);
       padding: 16px 16px 20px; gap: 40px;
