@@ -1,8 +1,12 @@
 ---
-import { getEntry } from 'astro:content';
+import { getEntry, getCollection } from 'astro:content';
 import Logo from './Logo.astro';
 import { url } from '../lib/url';
 const site = (await getEntry('site', 'main'))!.data;
+const cases = await getCollection('cases', (c) => !c.data.hidden);
+const skillOrder = ['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Presentations', 'Packaging', 'Merch', 'Editorial', 'Motion', 'Art direction', 'Workflow & AI'];
+const skills = skillOrder.map((s) => [s, cases.filter((c) => c.data.skills.includes(s)).length] as const).filter(([, n]) => n > 0);
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <!-- No background: the header inverts against what is under it (dark on paper, light on dark images). -->
 <header class="site-header wrap">
@@ -20,8 +24,42 @@ const site = (await getEntry('site', 'main'))!.data;
       </div>
       <div class="lang"><span aria-current="true">EN</span> / <span class="dim" title="Ukrainian version coming soon">UA</span></div>
     </nav>
+    <button class="menu-btn t-mono" type="button" aria-expanded="false" aria-controls="m-menu">Menu <span class="burger" aria-hidden="true"></span></button>
   </div>
 </header>
+
+<!-- Phone menu: a sheet of tracing paper over the page you were on -->
+<div id="m-menu" class="m-menu paper" hidden>
+  <span class="paper-sheet"></span>
+  <div class="m-top wrap">
+    <a class="brand t-mono" href={url('/')}><Logo /><span>Sasha Zolotarenko</span></a>
+    <button class="m-close t-mono" type="button">Close</button>
+  </div>
+  <div class="m-body wrap">
+    <nav class="m-links" aria-label="Main">
+      <a class="t-heading" href={url('/#work')}>Work</a>
+      <a class="t-heading" href={url('/about/')}>About</a>
+      <a class="t-heading" href="#contact" data-close>Contact</a>
+      <p class="m-cv"><span class="t-heading">CV ↓</span>
+        <span class="t-mono"><a href={url('/' + site.cv.brand)} download>Brand</a> · <a href={url('/' + site.cv.product)} download>Product</a>, PDF</span></p>
+    </nav>
+    <div class="m-block">
+      <p class="t-tag">Work shown for</p>
+      <div class="m-lens t-body">
+        <a href="?for=brand" data-lens="brand">Brand</a>
+        <a href="?for=product" data-lens="product">Product</a>
+        <a href="?for=all" data-lens="all">All</a>
+      </div>
+    </div>
+    <details class="m-block m-skills">
+      <summary class="t-tag">What you might look for <span aria-hidden="true">↓</span></summary>
+      <ul>
+        {skills.map(([label, n]) => <li><a class="t-body" href={url('/?filter=' + encodeURIComponent('skill:' + label) + '#work')}>{label}<sup class="t-mono">{pad(n)}</sup></a></li>)}
+      </ul>
+    </details>
+    <p class="m-lang t-mono"><span aria-current="true">EN</span> / <span class="dim">UA</span></p>
+  </div>
+</div>
 
 <!-- Outside the header, so the paper isn't inverted -->
 <div class="cv-menu paper t-mono" role="menu" hidden>
@@ -31,6 +69,26 @@ const site = (await getEntry('site', 'main'))!.data;
 </div>
 
 <script>
+  // Phone menu
+  const mBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const mMenu = document.querySelector<HTMLElement>('.m-menu');
+  if (mBtn && mMenu) {
+    const set = (open: boolean) => {
+      mMenu.hidden = !open; mBtn.setAttribute('aria-expanded', String(open));
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      document.documentElement.classList.toggle('menu-open', open);
+    };
+    mBtn.addEventListener('click', () => set(true));
+    mMenu.querySelector('.m-close')!.addEventListener('click', () => set(false));
+    mMenu.querySelectorAll('[data-close]').forEach((a) => a.addEventListener('click', () => set(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    const lens = document.documentElement.dataset.lens || 'all';
+    mMenu.querySelectorAll<HTMLAnchorElement>('[data-lens]').forEach((a) => {
+      if (a.dataset.lens === lens) a.setAttribute('aria-current', 'true');
+      a.href = location.pathname + '?for=' + a.dataset.lens;
+    });
+  }
+
   // CV: with ?for=brand or ?for=product the button gives that CV straight away,
   // otherwise it opens a small menu with both.
   const lens = document.documentElement.dataset.lens;
@@ -73,11 +131,38 @@ const site = (await getEntry('site', 'main'))!.data;
     display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; white-space: nowrap;
   }
   .cv-menu[hidden] { display: none; }
+  .menu-btn, .m-menu { display: none; }
+  :global(.menu-open) .site-header { visibility: hidden; }
   @media (max-width: 900px) {
-    :global(:root) { --header-h: 92px; }
-    .row { padding: 16px 0; row-gap: 10px; }
-    .brand { grid-column: 1 / -1; }
-    .nav { grid-column: 1 / -1; }
-    .nav-main { gap: 16px; }
+    :global(:root) { --header-h: 64px; }
+    .row { padding: 20px 0; display: flex; justify-content: space-between; }
+    .brand { gap: 12px; }
+    .nav { display: none; }
+    .menu-btn { display: inline-flex; align-items: center; gap: 8px; }
+    .burger { width: 14px; height: 8px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+
+    .m-menu:not([hidden]) {
+      --tp-alpha: 0.86;
+      display: flex; flex-direction: column;
+      position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain;
+    }
+    .m-menu .paper-sheet { position: fixed; }
+    .m-top { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; }
+    .m-body { flex: 1; display: flex; flex-direction: column; padding-top: 28px; padding-bottom: 24px; }
+    .m-links { display: flex; flex-direction: column; gap: 2px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+    .m-links > a, .m-cv .t-heading { line-height: 1.25; }
+    .m-links a:hover { text-decoration: none; }
+    .m-cv { display: flex; align-items: baseline; gap: 16px; margin: 0; }
+    .m-block { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+    .m-block > .t-tag { margin-bottom: 14px; }
+    .m-lens { display: flex; gap: 20px; }
+    .m-lens a { color: var(--ink-64); }
+    .m-lens a[aria-current='true'] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .m-skills summary { list-style: none; display: flex; justify-content: space-between; cursor: pointer; }
+    .m-skills summary::-webkit-details-marker { display: none; }
+    .m-skills[open] summary span { transform: rotate(180deg); }
+    .m-skills ul { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .m-skills sup { margin-left: 4px; font-size: 10px; color: var(--ink-64); }
+    .m-lang { margin-top: auto; padding-top: 24px; }
   }
 </style>

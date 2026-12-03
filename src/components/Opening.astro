@@ -12,8 +12,8 @@ const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
 ---
 <section class="opening wrap" data-opening>
   <div class="stage">
-    {d.opening.map((cell) => (
-      <div class="cell" style={`left:${(cell.x / W) * 100}%;top:${(cell.y / H) * 100}%;width:${(cell.w / W) * 100}%;height:${(cell.h / H) * 100}%`}>
+    {d.opening.map((cell, i) => (
+      <div class={`cell ${i < 6 ? 'm' + i : 'm-off'}`} style={`left:${(cell.x / W) * 100}%;top:${(cell.y / H) * 100}%;width:${(cell.w / W) * 100}%;height:${(cell.h / H) * 100}%`}>
         {cell.image
           ? <Image src={cell.image} alt={cell.alt} widths={[cell.w, cell.w * 2]} sizes={`${Math.round((cell.w / W) * 100)}vw`} loading="eager" />
           : <div class="cell-empty"></div>}
@@ -62,10 +62,8 @@ const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
 <style>
   .opening { --p: 0; }
   .cell-video { position: absolute; height: auto; display: block; }
-  @media (min-width: 901px) {
-    /* The cover stays in place; the case page slides up over it */
-    .opening { position: sticky; top: var(--header-h); z-index: 0; }
-  }
+  /* The cover stays in place; the case page slides up over it */
+  .opening { position: sticky; top: var(--header-h); z-index: 0; clip-path: inset(0 -100vw -100vh -100vw); }
   .stage {
     position: relative;
     width: calc(100% + 19px);
@@ -113,11 +111,30 @@ const tagLine = [d.kind, ...d.skills, d.year].filter(Boolean).join(' · ');
   .f5 { grid-column: 10 / 13; }
 
   @media (max-width: 900px) {
-    .stage { width: 100%; aspect-ratio: auto; max-height: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 8px; }
-    .cell { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; aspect-ratio: 4 / 5; transform: none; }
-    .sheet { position: relative; grid-column: 1 / -1; order: -1; left: 0; width: 100%; height: auto; padding: 16px; gap: 32px; transform: none; }
-    .title-block, .facts { grid-template-columns: 1fr 1fr; row-gap: 16px; }
-    .title-col, .desc { grid-column: 1 / -1; }
-    .fact { grid-column: auto !important; }
+    /* Phone: the same idea as desktop. Up to six photos in two columns
+       (the right one lower) under one sheet of paper that fills the screen. */
+    .stage { width: calc(100% + 20px); margin-left: -10px; aspect-ratio: auto; max-height: none; }
+    .cell { width: 44.6% !important; height: auto !important; aspect-ratio: 4 / 5; }
+    .m0, .m2, .m4 { left: 2.7% !important; }
+    .m1, .m3, .m5 { left: 52.7% !important; }
+    .m0 { top: 3.2% !important; }
+    .m1 { top: 12.6% !important; }
+    .m2 { top: 33.4% !important; }
+    .m3 { top: 42.8% !important; }
+    .m4 { top: 63.7% !important; }
+    .m5 { top: 73% !important; }
+    .m-off { display: none; }
+    .sheet {
+      position: relative; left: 0; width: 100%; height: auto;
+      min-height: calc(100svh - var(--header-h) - 16px);
+      padding: 16px 16px 20px; gap: 40px;
+    }
+    .title-block { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+    .title-col { gap: 24px; }
+    .desc { max-width: none; }
+    .facts { grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 4px; }
+    .fact { grid-column: auto !important; padding-top: 12px; gap: 8px; }
+    /* An odd last fact runs the full width */
+    .fact:last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
   }
 </style>

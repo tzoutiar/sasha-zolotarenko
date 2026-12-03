@@ -31,7 +31,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <aside class="sidebar">
         <p class="t-body intro ink">{site.intro}</p>
 
-        <nav class="list" aria-label="Work">
+        <nav class="list kinds" aria-label="Work">
           <p class="t-tag">Work</p>
           {kinds.map(([label, key, n]) => (
             <button class="item t-body ink" data-filter={key} aria-pressed={key === 'all' ? 'true' : 'false'}>
@@ -40,7 +40,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           ))}
         </nav>
 
-        <nav class="list" aria-label="What you might look for">
+        <nav class="list skills-list" aria-label="What you might look for">
           <p class="t-tag">What you might look for</p>
           {skills.map(([label, n]) => (
             <button class="item t-body ink" data-filter={'skill:' + label} aria-pressed="false">
@@ -49,7 +49,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           ))}
         </nav>
 
-        <div class="list">
+        <div class="list hello">
           <p class="t-tag">Say hello</p>
           <a class="item t-body ink" href={`mailto:${site.email}`}>{site.email}</a>
           {site.links.map((l) => <a class="item t-body ink" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
@@ -57,6 +57,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </aside>
 
       <section id="work" class="projects" aria-label="Projects">
+        <p class="filter-note t-mono" style="order:-2000" hidden>Shown: <span></span> · <button type="button" data-filter="all">Show all</button></p>
         {cases.map((c, i) => {
           const d = c.data;
           const href = d.ready ? url(`/work/${c.id}/`) : undefined;
@@ -96,7 +97,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <script>
   const projects = [...document.querySelectorAll<HTMLElement>('.project')];
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.sidebar [data-filter]')];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.sidebar [data-filter], .filter-note [data-filter]')];
 
   // Order by the link you sent: ?pick= first, then the lens (brand / product), then the default order.
   const lens = document.documentElement.dataset.lens;
@@ -114,16 +115,25 @@ const pad = (n: number) => String(n).padStart(2, '0');
   renumber();
 
   // Sidebar filters
-  buttons.forEach((b) => b.addEventListener('click', () => {
+  const applyFilter = (b: HTMLButtonElement) => {
     const f = b.dataset.filter!;
-    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === f)));
     projects.forEach((p) => {
       const show = f === 'all' || p.dataset.kind === f || (f.startsWith('skill:') && p.dataset.skills!.split('|').includes(f.slice(6)));
       p.hidden = !show;
     });
     renumber();
+    const note = document.querySelector<HTMLElement>('.filter-note');
+    if (note) { note.hidden = !f.startsWith('skill:'); note.querySelector('span')!.textContent = f.slice(6); }
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    applyFilter(b);
     if (scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
   }));
+  // ?filter=skill:Identity (from the phone menu) opens Home already filtered
+  const pre = new URLSearchParams(location.search).get('filter');
+  const preBtn = pre && buttons.find((b) => b.dataset.filter === pre);
+  if (preBtn) applyFilter(preBtn);
 
   // The hover paper follows the cursor
   document.querySelectorAll<HTMLElement>('.cover').forEach((cv) => {
@@ -185,10 +195,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @media (max-width: 900px) {
     .body { padding: 24px 0 96px; row-gap: 48px; }
     .sidebar { grid-column: 1 / -1; position: static; gap: 32px; }
-    .sidebar .list:not(:last-child) { display: none; }
+    .sidebar { gap: 40px; }
+    .intro { margin-bottom: 0; }
+    /* Phone: only the Work filter stays on the page; the rest lives in the menu and footer */
+    .skills-list, .hello { display: none; }
+    .kinds { flex-direction: row; flex-wrap: wrap; column-gap: 18px; row-gap: 6px; }
+    .kinds .t-tag:first-child { width: 100%; margin-bottom: 4px; }
+    .kinds .item { width: auto; justify-content: flex-start; gap: 3px; align-items: flex-start; }
+    .kinds .count { font-size: 10px; line-height: 1.2; }
     .projects { grid-column: 1 / -1; gap: 72px; }
     .project { grid-template-columns: 1fr; row-gap: 8px; }
     .caption { flex-direction: column; gap: 4px; }
     .hover { display: none; }
+    .filter-note:not([hidden]) { display: block; }
+    .filter-note button { text-decoration: underline; text-underline-offset: 3px; }
   }
+  .filter-note { display: none; margin: 0; }
 </style>
