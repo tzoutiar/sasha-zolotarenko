@@ -9,6 +9,8 @@ export const ROW_Y = { 1: 30, 2: 391 } as const;
 export const ROW_H = 263;
 type Cell = { row?: number; col?: number; span?: number; height?: number; shift?: number; x?: number; y?: number; w?: number; h?: number };
 export const box = (c: Cell) => {
+  // exact Figma px win when given
+  if (c.w != null && c.x != null) return { x: c.x, y: c.y ?? 0, w: c.w, h: c.h ?? ROW_H };
   if (c.col != null) {
     const span = Math.min(COLS, Math.max(1, c.span ?? 2));
     const col = Math.min(COLS - span + 1, Math.max(1, c.col));

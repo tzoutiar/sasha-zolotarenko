@@ -96,6 +96,12 @@ content:
           - { name: height, label: "Height, px (empty = 263, a normal photo)", type: number }
           - { name: shift, label: "Move up (−) or down (+), px (empty = on the row)", type: number }
           - { name: alt, label: Alt text, type: string }
+          - name: x
+            label: "Exact position instead of the grid: X, px on the 1379 × 800 Figma frame (leave empty to use the grid)"
+            type: number
+          - { name: y, label: "Exact Y, px", type: number }
+          - { name: w, label: "Exact width, px", type: number }
+          - { name: h, label: "Exact height, px", type: number }
           - name: video
             label: Video over this photo (MP4, optional)
             type: file
