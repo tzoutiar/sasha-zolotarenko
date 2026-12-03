@@ -19,10 +19,15 @@ content:
     type: collection
     path: src/content/cases
     format: yaml
+    extension: yaml
+    filename: "{primary}.yaml"
     view:
       fields: [homeTitle, kind, order, ready]
       primary: homeTitle
-      sort: [order]
+      sort: [order, homeTitle]
+      default:
+        sort: order
+        order: asc
     fields:
       - { name: homeTitle, label: Title on Home, type: string, required: true }
       - { name: title, label: Big title on the opening, type: string, required: true }
@@ -43,7 +48,6 @@ content:
         type: select
         options:
           multiple: true
-          creatable: true
           values:
             - Identity
             - Product thinking
