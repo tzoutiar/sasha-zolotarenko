@@ -27,6 +27,10 @@ facts:
 cover: ../../assets/covers/cover-18-brand-is-a-bridge-too.webp
 opening:
   - image: ../../assets/covers/cover-18-brand-is-a-bridge-too.webp
+    x: 0
+    y: 0
+    w: 1379
+    h: 800
 blocks:
   - label: Product
     paragraphs:
