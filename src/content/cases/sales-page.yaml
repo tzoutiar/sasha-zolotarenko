@@ -1,13 +1,14 @@
 number: "04"
 order: 8
-ready: false
+ready: true
 kind: Product
 skills:
-- Web & sales pages
+- "Web & sales pages"
 - Product thinking
 year: 2026
 title: A sales page where the plan is the spine
 homeTitle: A sales page where the plan is the spine
+stripTitle: A sales page where the plan is the spine
 description: Before-and-after and the plan were proven, and Promova had tested both. I made the plan the spine of the whole page, and gave the before-and-after a feeling people know.
 hook: Before-and-after and the plan were proven, and Promova had tested both. I made the plan the spine of the whole page, and gave the before-and-after a feeling people know.
 facts:
@@ -27,16 +28,76 @@ opening:
   y: 1
   w: 324
   h: 502
+  image: ../../assets/cases/sales-page/o01.webp
 - x: 461
   y: 277
   w: 209
   h: 504
+  image: ../../assets/cases/sales-page/o02.webp
 - x: 235
   y: 525
   w: 209
   h: 261
+  image: ../../assets/cases/sales-page/o03.webp
 - x: 460
   y: 430
   w: 210
   h: 240
+  image: ../../assets/cases/sales-page/o04.webp
+blocks:
+- type: section
+  label: Problem
+  paragraphs:
+  - "The best sales pages on the market do two things: they open on a before-and-after state, and they show the plan. Both are proven, and Promova had already tested both. So the real brief was to find a new way to run ideas that already work, so there would be something new left to test."
+  - "That made it an execution problem more than an invention one. With a proven structure, the difference has to come from how it’s built: who is in the pictures, and whether the plan reads like a plan or like a chart."
+- type: figure
+  caption: "Fig. 1 — the market: before-and-after, the plan as a graph"
+  image: ../../assets/cases/sales-page/f01-what-the-market-does.webp
+  ratio: 1.295
+- type: section
+  label: Decisions
+  paragraphs:
+  - I kept the proven parts and changed how they are built. Four decisions, from the top of the page to the bottom.
+- type: step
+  number: "01"
+  title: A hero about a feeling people know.
+  text: "“From ‘sorry, my English…’ to talking.” Today: knows the answer, says nothing. In three months: says it anyway. The same person in both pictures."
+- type: figure
+  caption: Fig. 2 — a feeling people know, one person on both sides
+  image: ../../assets/cases/sales-page/f02-the-hero.webp
+  ratio: 1.606
+- type: step
+  number: "02"
+  title: The plan as the spine of the page.
+  text: "Everyone draws the plan as a graph. I made it the structure of the whole page: three milestones in order, each a stage the person actually reaches. Each is tied to the Promova feature that gets you there and closed with a real review from someone who got there."
+- type: figure
+  caption: Fig. 3 — milestones, each with a feature and a review
+  image: ../../assets/cases/sales-page/f03-the-plan-as-the-spine.webp
+  ratio: 1.692
+- type: step
+  number: "03"
+  title: "A block nobody asked for: energy modes."
+  text: "People assume starting a language is hard work. Promova has an easy mode, and the page never said so. This block answers the objection before it’s raised: learn in focus mode, or on low energy."
+- type: figure
+  caption: Fig. 4 — low energy is enough
+  image: ../../assets/cases/sales-page/f04-energy-modes.webp
+  ratio: 2.482
+- type: step
+  number: "04"
+  title: Proven patterns for the rest.
+  text: FAQ, a payment block with trust signals, a money-back guarantee. These already work, so they stay as they are.
+- type: figure
+  caption: Fig. 5 — questions, payment, guarantee, as they were
+  image: ../../assets/cases/sales-page/f05-proven-patterns.webp
+  ratio: 1.839
+- type: section
+  label: What I’d measure
+  paragraphs:
+  - "Primary: start → purchase on the page."
+  - "Leading indicator: how many people reach the pricing block, because the whole structure bets that they read further."
+  - "Guardrails: cancellation and refund rate, since a page that oversells shows up there first."
+- type: section
+  label: Result
+  paragraphs:
+  - Delivered as the ambitious one of two options, and not tested before I left.
 next: kolo

@@ -1,17 +1,18 @@
 number: "14"
 order: 14
-ready: false
+ready: true
 kind: Brand
 skills:
 - Merch
 year: 2025
 title: Event design under a week
 homeTitle: Event design under a week
+stripTitle: A booth in under a week, and merch without mistakes
 description: "Promova at DOU Marketing Day 2025: a big booth built from the identity’s blocks in under a week, then a merch set, every piece prepared for print and every word checked."
 hook: "Promova at DOU Marketing Day 2025: a big booth built from the identity’s blocks in under a week, then a merch set, every piece prepared for print and every word checked."
 facts:
 - label: Role
-  value: Brand & Communication Designer
+  value: "Brand & Communication Designer"
 - label: Company
   value: Promova
 - label: Scope
@@ -26,16 +27,106 @@ opening:
   y: 30
   w: 321
   h: 263
+  image: ../../assets/cases/event-design/o01.webp
 - x: 688
   y: 391
   w: 325
   h: 263
+  image: ../../assets/cases/event-design/o02.webp
 - x: 114
   y: 392
   w: 210
   h: 263
+  image: ../../assets/cases/event-design/o03.webp
 - x: 347
   y: 392
   w: 210
   h: 263
+  image: ../../assets/cases/event-design/o04.webp
+blocks:
+- type: section
+  label: Problem
+  paragraphs:
+  - Promova went to DOU Marketing Day 2025 with a big booth, and I had less than a week to design it.
+  - "Then came a week for the merch: T-shirts, pencils, socks, shoppers and a few smaller pieces."
+- type: section
+  label: Decisions
+  paragraphs:
+  - With so little time, I didn’t invent a new look for the booth. Promova’s identity is built from blocks, so I built the booth from the same blocks.
+- type: step
+  number: "01"
+  title: I went to the venue first.
+  text: Before drawing anything, I visited the hall myself to understand the corners and which parts of the booth people would see from where.
+- type: figure
+  caption: "Fig. 1 — the empty hall: which walls people see first"
+  image: ../../assets/cases/event-design/f01-the-empty-hall-where-i-checked-which-wal.webp
+  ratio: 1.333
+- type: step
+  number: "02"
+  title: The identity, turned into a space.
+  text: "I applied the block idea of Promova’s identity to the whole scene: walls, cubes and counters became colour blocks. I sketched the booth in isometry, so the team could walk around it before it was built."
+- type: figure
+  caption: Fig. 2 — the final sketch in isometry
+  image: ../../assets/cases/event-design/f02-the-final-sketch-in-isometry.webp
+  ratio: 2.067
+- type: step
+  number: "03"
+  title: Every piece, ready for print.
+  text: "I prepared every file for production myself: RAL colours for painting the walls, the printed panels and separate elements of the booth, and then every piece of merch."
+- type: figure
+  caption: Fig. 3 — a RAL colour for each wall
+  image: ../../assets/cases/event-design/f03-a-ral-colour-for-each-wall-so-nothing-wa.webp
+  ratio: 1.778
+- type: figure
+  caption: Fig. 4 — the same booth on the day
+  image: ../../assets/cases/event-design/f04-and-the-same-booth-on-the-day.webp
+  ratio: 1.5
+- type: step
+  number: "04"
+  title: The shopper, checked for meaning.
+  text: "The line plays on “bright”, as in light and as in clever: “Це shiny, brilliant, luminous шопер, але все одно не такий яскравий, як ти.” Two of the English words we got had clearly gone through a translator: one wasn’t even an adjective (“brightness”), and one meant bright as in showy (“flashy”). I’m not a copywriter, but I read what I design. I checked every word in a dictionary (my philology degree came in handy) and chose “brilliant” and “luminous”, which keep both meanings. Mistakes like that, on the merch of a language learning app, would have been embarrassing to hand out."
+- type: figure
+  caption: Fig. 5 — the words on the shopper, after the dictionary
+  image: ../../assets/cases/event-design/f05-the-words-that-made-it-onto-the-shopper-.webp
+  ratio: 2.503
+- type: figure
+  caption: Fig. 6
+  image: ../../assets/cases/event-design/f06-figure-7.webp
+  ratio: 1.41
+- type: figure
+  caption: Fig. 7 — seven T-shirt designs
+  image: ../../assets/cases/event-design/f07-figure-8.webp
+  ratio: 1.436
+- type: figure
+  caption: Fig. 8
+  image: ../../assets/cases/event-design/f08-figure-8.webp
+  ratio: 1.436
+- type: figure
+  caption: Fig. 9 — the whole merch set, printed from my files
+  image: ../../assets/cases/event-design/f09-merch-bento.webp
+  ratio: 1.372
+- type: figure
+  caption: Fig. 10
+  image: ../../assets/cases/event-design/f10-figure-10.webp
+  ratio: 1.5
+- type: figure
+  caption: Fig. 11
+  image: ../../assets/cases/event-design/f11-figure-10.webp
+  ratio: 1.5
+- type: figure
+  caption: Fig. 12
+  image: ../../assets/cases/event-design/f12-figure-11.webp
+  ratio: 1.501
+- type: section
+  label: Result
+  stats:
+  - label: Booth
+    value: under a week
+    big: true
+  - label: Merch
+    value: one more week
+  - label: Files for print
+    value: prepared
+  paragraphs:
+  - A booth and a full merch set in two weeks, built on the identity, sent to print from my files, with no wrong words to hand out.
 next: kopilot

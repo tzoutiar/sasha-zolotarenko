@@ -1,13 +1,14 @@
 number: "06"
 order: 7
-ready: false
+ready: true
 kind: Brand
 skills:
 - Identity
 - Packaging
-- Web & sales pages
+- "Web & sales pages"
 title: "Maisternia: 122 tools in one box"
 homeTitle: Maisternia — 122 youth-work tools in one box
+stripTitle: "Maisternia: 122 tools in one box"
 description: "A card game for youth workers: 122 tools, each with a story from real practice. I designed it as one system, from the logo to the box, the website and an online demo."
 hook: "A card game for youth workers: 122 tools, each with a story from real practice. I designed it as one system, from the logo to the box, the website and an online demo."
 facts:
@@ -48,4 +49,78 @@ opening:
   w: 210
   h: 263
   image: ../../assets/cases/maisternia/o05.webp
+blocks:
+- type: section
+  label: Problem
+  paragraphs:
+  - Viktor, a youth worker and trainer, collected 122 youth-work tools, each backed by a story from real practice. The job was to turn that knowledge into Maisternia¹, a card game youth workers can pick up and use, and then into a product people can buy.
+  - There was no art director, PM or client in between, just the two of us.
+  notes:
+  - Майстерня молодіжної роботи, “the youth work workshop”.
+- type: section
+  label: Decisions
+  paragraphs:
+  - "Everything had to feel like one thing in the hands of a youth worker: the box, the cards, the instructions, the posts and the website."
+- type: step
+  number: "01"
+  title: One identity from logo to box.
+  text: I designed the logo, the cards, the box, the instructions, the packaging and the social media templates as one system. The whole system is connected with the idea of a workshop and toolbox.
+- type: figure
+  caption: Fig. 1 — the logo
+  ratio: 1.683
+- type: figure
+  caption: Fig. 2 — a logo inspired by a toolbox
+  ratio: 1.683
+- type: figure
+  caption: Fig. 3 — 122 tools from real practice
+  image: ../../assets/cases/maisternia/f01-the-logo.webp
+  ratio: 1.683
+- type: figure
+  caption: Fig. 4 — the box holds it all together
+  image: ../../assets/cases/maisternia/f02-the-box.webp
+  ratio: 1.614
+- type: figure
+  caption: Fig. 5 — one tool per card, no pictures
+  ratio: 1.683
+- type: figure
+  caption: Fig. 6 — post templates in the same voice
+  ratio: 1.683
+- type: step
+  number: "02"
+  title: Hands-on print production.
+  text: At the print house I chose the Pantone colours, the cardboard stock and the lamination, and worked out the die-cut with the printer.
+- type: figure
+  caption: Fig. 7 — Pantone, stock, lamination, die-cut
+  ratio: 1.683
+- type: figure
+  caption: Fig. 8 — the instructions
+  image: ../../assets/cases/maisternia/f03-instructions.webp
+  ratio: 1.683
+- type: step
+  number: "03"
+  title: A website sized to its audience.
+  text: "Viktor wrote the structure and text; I designed the site, made it responsive and built it in Weblium. Two pages: the main page and a payment page.\n\n[maisternia-youth-work.com.ua →](https://maisternia-youth-work.com.ua)"
+- type: figure
+  caption: "Fig. 9 — two pages: the game and the payment"
+  image: ../../assets/cases/maisternia/f04-the-website.webp
+  ratio: 1.683
+- type: step
+  number: "04"
+  title: A demo to try before buying.
+  text: "Later I vibe-coded an online demo:² draw a card, play the base game or “Guess the word” right from a phone.\n\n[demo.maisternia-youth-work.com.ua →](https://demo.maisternia-youth-work.com.ua)"
+  notes:
+  - My first vibe-coded project.
+- type: figure
+  caption: Fig. 10 — try a card before buying the box
+  image: ../../assets/cases/maisternia/f05-the-demo-live-embed-on-the-site.webp
+  ratio: 1.311
+- type: paper
+  label: What I cut
+  paragraphs:
+  - "Illustrations. 122 of them, before AI tools, would have been an enormous job, and most tools are abstract ideas: on a small card a picture would be too vague or too busy."
+  - A classic checkout. The audience is narrow, so a simple bank-transfer page does the job with far less to build and maintain.
+- type: section
+  label: Result
+  paragraphs:
+  - "A real, printed product that people can hold, buy and play. The website is live at [maisternia-youth-work.com.ua](https://maisternia-youth-work.com.ua)."
 next: annual-report

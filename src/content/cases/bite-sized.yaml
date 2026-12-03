@@ -1,13 +1,14 @@
 number: "01"
 order: 2
-ready: false
+ready: true
 kind: Product
 skills:
 - Product thinking
-- UX & flows
+- "UX & flows"
 year: 2026
 title: Bite-sized lessons in a real day
 homeTitle: Bite-sized lessons in a real day
+stripTitle: Bite-sized lessons in a real day
 description: "A plan screen that turned “bite-sized lessons” from a slogan into a real day: 10, 15 or 20 minutes, split into learn, practice and speak."
 hook: "A plan screen that turned “bite-sized lessons” from a slogan into a real day: 10, 15 or 20 minutes, split into learn, practice and speak."
 facts:
@@ -20,27 +21,83 @@ facts:
 - label: Team
   value: PM, engineer, head of design, UX writer
 - label: Outcome
-  value: +24% start → purchase on Android
+  value: "+24% start → purchase on Android"
 cover: ../../assets/covers/cover-01-bite-sized-lessons.webp
 opening:
 - x: 920
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/bite-sized/o01.webp
 - x: 230
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/bite-sized/o02.webp
 - x: 460
   y: 393
   w: 210
   h: 144
+  image: ../../assets/cases/bite-sized/o03.webp
 - x: 690
   y: 391
   w: 210
   h: 199
+  image: ../../assets/cases/bite-sized/o04.webp
 - x: 1150
   y: 391
   w: 210
   h: 263
+  image: ../../assets/cases/bite-sized/o05.webp
+blocks:
+- type: section
+  label: Problem
+  paragraphs:
+  - In January 2026 I moved from Promova’s brand team into the monetization squad. My part of the app was the moment right before someone decides to pay.
+  - Every language app promises “bite-sized lessons”, and almost none explains what that means in practice.¹ People who learn on their own often don’t know what a lesson should even look like. Right before the paywall, Promova’s main value was just a phrase.
+  notes:
+  - I know this from my own language learning and from my classmates at university.
+- type: step
+  number: "01"
+  title: A daily routine in place of an abstract plan.
+  text: I took 10, 15 and 20 minutes a day and worked out how each minute could be spent across Promova’s lessons. People see a real day of learning, which is what “bite-sized” actually means.
+  label: Decisions
+- type: step
+  number: "02"
+  title: The routine leads to the paywall.
+  text: Each part of the routine links to a paid feature, so the paywall reads as the next step of the same story, and the price arrives with a reason.
+- type: step
+  number: "03"
+  title: Profile details as chips.
+  text: People had just chosen all of those details themselves, and the plan is built from them. Small chips beside the plan keep the link visible and light.²
+  notes:
+  - I agreed the details with the head of design. The UX writer and I shaped the words together.
+- type: figure
+  caption: Fig. 1 — a real day of learning, fitted to your time
+  image: ../../assets/cases/bite-sized/f01-the-plan-screens-android-shipped.webp
+  ratio: 1.41
+- type: paper
+  label: What I cut
+  paragraphs:
+  - Promova’s funnels and many competitors show an “improvement” graph, and copying it would have been easy. A graph looks nice, though, and gives a self-learner nothing to do.
+  - A real day of lessons gives them a plan they can follow tomorrow morning, so that’s where I put the time.
+- type: section
+  label: Result
+  stats:
+  - label: Start → purchase
+    value: "4.87% → 6.04%"
+  - label: Revenue per user
+    value: "+76%"
+  - label: Annual revenue per subscriber
+    value: "+94%"
+  - label: Cancellations
+    value: unchanged
+  paragraphs:
+  - Rolled out on Android. The screen got more people to buy, and it got them to commit for longer. On iOS the same screen gave the opposite trade-off.³
+  notes:
+  - "On iOS fewer people bought (15.06% → 13.25%), but they were worth 16% more and cancelled less in the first week."
+- type: figure
+  caption: "Fig. 2 — next on iOS: a reason for every answer, a goal with a date"
+  image: ../../assets/cases/bite-sized/f02-ios-a-plan-that-argues-its-case.webp
+  ratio: 0.766
 next: paywall-story

@@ -1,13 +1,14 @@
 number: "03"
 order: 4
-ready: false
+ready: true
 kind: Product
 skills:
-- UX & flows
+- "UX & flows"
 - Product thinking
 year: 2026
 title: Sell after the value, not before it
 homeTitle: Sell after the value, not before it
+stripTitle: Sell after the value, not before it
 description: Three paywalls in three days were requested. I designed three days of lessons and one paywall at the end, mostly by adapting screens we already had.
 hook: Three paywalls in three days were requested. I designed three days of lessons and one paywall at the end, mostly by adapting screens we already had.
 facts:
@@ -27,4 +28,73 @@ opening:
   y: 324
   w: 675
   h: 337
+  image: ../../assets/cases/sell-after-the-value/o01.webp
+blocks:
+- type: section
+  label: Problem
+  paragraphs:
+  - After the intro lesson, new users landed on the My Plan tab. The manager wanted to offer them three AI tutor lessons for free instead, because that was what our ads promised.
+  - "To keep it cheap, without new screens: a free lesson, then the paywall, three days in a row. The paywall had to sell and also say “come back tomorrow”. But it was our default paywall, with no room for that message."
+- type: figure
+  caption: "Fig. 1 — the request: lesson, paywall, three days in a row"
+  image: ../../assets/cases/sell-after-the-value/f01-the-flow-i-was-asked-to-build.webp
+  ratio: 2.286
+- type: section
+  paragraphs:
+  - Each screen on its own looks fine. The trouble is the story the flow tells.
+- type: step
+  number: "01"
+  title: Every second screen sells.
+  text: Three lessons, three paywalls. Between short lessons, the user mostly meets the price.
+- type: step
+  number: "02"
+  title: The price comes before the value, and tomorrow goes unsaid.
+  text: The first paywall shows up after one short lesson, before a person has felt what the tutor can do.¹ And the default paywall can’t mention the two free lessons still waiting.
+  notes:
+  - "Promova’s own monetization playbook says it too: cold users don’t convert. The price arrives with no reason behind it."
+- type: section
+  label: Decisions
+  paragraphs:
+  - “Come back tomorrow” needed a place, and a default paywall wasn’t it. I put it on the lesson complete screen we already had, and moved the only paywall to the end of day three, after a recap of what the person got. Two screens are new, two are ones we already had, adapted.
+- type: figure
+  caption: "Fig. 2 — my proposal: three days of lessons, one paywall"
+  image: ../../assets/cases/sell-after-the-value/f02-what-i-proposed.webp
+  ratio: 2.804
+- type: step
+  number: "01"
+  title: An easy start.
+  text: A new “Meet the tutor” screen leads into the first free lesson, with the promise that you can already do this. “Maybe later” is allowed.
+- type: step
+  number: "02"
+  title: Lesson complete, adapted.
+  text: We already had this screen. I added the tutor and a counter of free chats left, so the user knows what tomorrow brings, and there’s no paywall yet.
+- type: figure
+  caption: Fig. 3 — day one ends with “see you tomorrow”
+  image: ../../assets/cases/sell-after-the-value/f03-day-one.webp
+  ratio: 1.576
+- type: step
+  number: "03"
+  title: A side door, not a new screen.
+  text: "The manager was worried we’d lose the people ready to pay after one lesson. Instead of another paywall, I used the AI tutor tab: a banner for those who want everything now, and a tag that says when the next free lesson opens."
+- type: figure
+  caption: "Fig. 4 — the AI tutor tab: a banner, not a paywall"
+  image: ../../assets/cases/sell-after-the-value/f04-the-ai-tutor-tab-before-and-after.webp
+  ratio: 1.576
+- type: step
+  number: "04"
+  title: A recap before the price.
+  text: "When the three free lessons are used, the screen before the paywall shows what the person already got: minutes of speaking and new words. Then our regular paywall."
+- type: figure
+  caption: Fig. 5 — what they got, before the price
+  image: ../../assets/cases/sell-after-the-value/f05-recap-before-the-price.webp
+  ratio: 1.576
+- type: paper
+  label: What I cut
+  paragraphs:
+  - A paywall after every free lesson, three days in a row, was the original request.
+  - The paywall stayed, once, at the end. Its “come back tomorrow” job moved to the lesson complete screen.
+- type: section
+  label: Result
+  paragraphs:
+  - A flow that sells after people have felt the value. It was delivered and hadn’t been tested before I left.
 next: sales-page

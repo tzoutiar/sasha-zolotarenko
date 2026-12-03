@@ -1,12 +1,13 @@
 number: "16"
 order: 15
-ready: false
+ready: true
 kind: Brand
 skills:
 - Packaging
 year: 2024
 title: A box that puts the tag in the centre
 homeTitle: Kopilot — a box that puts the tag in the centre
+stripTitle: A box that puts the tag in the centre
 description: Kopilot is an NFC tag that carries a person’s medical data. The tag is the whole product, so the box is built around it.
 hook: Kopilot is an NFC tag that carries a person’s medical data. The tag is the whole product, so the box is built around it.
 facts:
@@ -26,12 +27,86 @@ opening:
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/kopilot/o01.webp
 - x: 461
   y: 344
   w: 436
   h: 321
+  image: ../../assets/cases/kopilot/o02.webp
 - x: 1150
   y: 391
   w: 210
   h: 263
+  image: ../../assets/cases/kopilot/o03.webp
+blocks:
+- type: section
+  label: Problem
+  paragraphs:
+  - "Kopilot is a small NFC tag that carries a person’s medical data. At League, I developed its identity ([the identity project ↗](https://web-systems.solutions/en/case/kopilot-id)), and the box was the next carrier."
+  - The tag is tiny, and it is the whole product. So the box had to put it first.
+- type: step
+  number: "01"
+  title: References first.
+  text: "I started with references. We settled on kraft board, a tear-off strip and a foil sachet. Kraft was a deliberate choice: it matched the feel of the brand."
+  label: Process
+- type: figure
+  caption: Fig. 1 — the references; the last one came closest
+  image: ../../assets/cases/kopilot/f01-references.webp
+  ratio: 4.892
+- type: step
+  number: "02"
+  title: A draft the print house could build from.
+  text: I sketched how the dieline should work and placed the content on it. The print house turned my draft into their own dieline and a first sample.
+- type: figure
+  caption: "Fig. 2 — my draft: cut, folds, copy"
+  image: ../../assets/cases/kopilot/f02-draft.webp
+  ratio: 1.885
+- type: step
+  number: "03"
+  title: The tag goes in the centre.
+  text: Their sample was technically right, but the tag ended up at the top. It’s the most important element, so it belongs in the centre. I took their dieline, drew over it, printed it and cut it out of paper to test it in my hands. A few rounds later we had a version close to the final one.
+  notes:
+  - The print house engineers the construction. I bring the layout, the logic and the paper tests, and we meet in the middle.
+- type: figure
+  caption: Fig. 3 — their sample, tag at the top
+  image: ../../assets/cases/kopilot/f03-print-house-sample.webp
+  ratio: 1.747
+- type: figure
+  caption: Fig. 4 — my version over theirs, tested in paper
+  image: ../../assets/cases/kopilot/f04-paper-iteration.webp
+  ratio: 2.747
+- type: step
+  number: "04"
+  title: A pouch for the mounts.
+  text: The tag comes with mounts. They go into a foil pouch with a clear front, so you can see what’s inside, and the pouch fits into the box flap under the tag.
+  notes:
+  - For the visuals I used simple isometric illustrations, so we could iterate with the client quickly.
+- type: figure
+  caption: Fig. 5 — unfolded, the tag sits in the centre
+  image: ../../assets/cases/kopilot/f05-final-packaging.webp
+  ratio: 2.115
+- type: figure
+  caption: Fig. 6
+  image: ../../assets/cases/kopilot/f06-foil-pouch.webp
+  ratio: 1.637
+- type: figure
+  caption: Fig. 7
+  image: ../../assets/cases/kopilot/f07-foil-pouch.webp
+  ratio: 1.637
+- type: section
+  label: Result
+  stats:
+  - label: Where
+    value: kopilot.id
+    big: true
+  - label: Status
+    value: In production
+    big: true
+  paragraphs:
+  - The box went into production and is sold with the tag on kopilot.id. The final print differs a little from my files.
+- type: figure
+  caption: "Fig. 8 — the box as it sells now (photo: kopilot.id)"
+  image: ../../assets/cases/kopilot/f08-on-the-client-site.webp
+  ratio: 1.637
+credits: "Made at League Design Agency, which also built Kopilot’s website and app on this identity. Team Leader: Aleks Gusakov"
 next: functional-drink

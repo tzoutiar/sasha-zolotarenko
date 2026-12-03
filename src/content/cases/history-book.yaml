@@ -1,12 +1,13 @@
 number: "08"
 order: 12
-ready: false
+ready: true
 kind: Print
 skills:
 - Editorial
 year: 2021
 title: A 200-page history book, and old photos turned into a style
 homeTitle: A 200-page history book, and old photos turned into a style
+stripTitle: A 200-page history book
 description: A book on the history of the balance of power in independent Ukraine, full of archive photos too poor to print. I was the only designer, with no art director.
 hook: A book on the history of the balance of power in independent Ukraine, full of archive photos too poor to print. I was the only designer, with no art director.
 facts:
@@ -26,20 +27,97 @@ opening:
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/history-book/o01.webp
 - x: 805
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/history-book/o02.webp
 - x: 1036
   y: 30
   w: 324
   h: 263
+  image: ../../assets/cases/history-book/o03.webp
 - x: 460
   y: 391
   w: 323
   h: 262
+  image: ../../assets/cases/history-book/o04.webp
 - x: 805
   y: 391
   w: 210
   h: 263
+  image: ../../assets/cases/history-book/o05.webp
+blocks:
+- type: figure
+  caption: Fig. 1 — 200 pages of parliamentary history
+  image: ../../assets/cases/history-book/f01-book-03-cover-angle.webp
+  ratio: 1.499
+- type: section
+  label: Problem
+  paragraphs:
+  - A long book on the history of parliamentarism in Ukraine, full of historical photos. Many of them were old and too poor in quality to print.
+  - I was the only designer, with no art director, from the cover to the print file.
+- type: section
+  label: Decisions
+  paragraphs:
+  - "Every decision here protected either the Centre or the reader: what we were allowed to print, and what would still look good on paper."
+- type: step
+  number: "01"
+  title: Licensed photos only.
+  text: The team planned to use images found online. I stopped that because of the legal and professional risk, and pushed for licensing photos from news agencies.
+- type: step
+  number: "02"
+  title: Old photos turned into a style.
+  text: Many photos were too poor to print as they were. I restyled them in bitmap, matching the identity I was building for the Centre, so the fix became a design decision.¹
+  notes:
+  - This was before AI could restore old photos.
+- type: figure
+  caption: Fig. 2 — 2014 in the bitmap style
+  image: ../../assets/cases/history-book/f02-book-09-spread-2014.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 3 — up close, the bitmap hides the old print quality
+  image: ../../assets/cases/history-book/f03-book-16-page-macro.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 4 — 2006, the same treatment
+  image: ../../assets/cases/history-book/f04-book-10-spread-2006.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 5 — 1996, older photos, the same style
+  image: ../../assets/cases/history-book/f05-book-14-spread-1996.webp
+  ratio: 1.499
+- type: step
+  number: "03"
+  title: Layout and print, owned.
+  text: Layout in InDesign, end to end. I worked with the print house, prepared and adapted the print file, and pulled in colleagues to check the final quality.
+- type: figure
+  caption: "Fig. 6 — chapter openings: a pause between eras"
+  image: ../../assets/cases/history-book/f06-book-06-spread-chapter.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 7 — indented headings guide the story
+  image: ../../assets/cases/history-book/f07-book-07-spread-state-property.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 8 — a chapter closes with an image
+  image: ../../assets/cases/history-book/f08-08-spread-budget.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 9
+  image: ../../assets/cases/history-book/f09-book-13-in-hand-2014.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 10 — every photo licensed
+  image: ../../assets/cases/history-book/f10-book-18-pages-fan.webp
+  ratio: 1.499
+- type: section
+  label: Result
+  paragraphs:
+  - The book shipped in print, with every photo licensed and every page checked before it went to press.
+- type: section
+  label: What I keep
+  paragraphs:
+  - A constraint can become the style. The photos nobody could print became the book’s look, and licensing every image kept the Centre safe.
 next: octopi

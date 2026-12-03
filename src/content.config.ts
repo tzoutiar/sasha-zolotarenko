@@ -12,6 +12,9 @@ const cases = defineCollection({
     // A photo cell on the opening, positioned on the 1379 × 800 stage (Figma px).
     const cell = z.object({
       image: image().optional(),
+      // Optional looping video laid over the photo; box in % of the cell
+      video: z.string().optional(),
+      videoBox: z.object({ x: z.number(), y: z.number(), w: z.number(), radius: z.string().default('0') }).optional(),
       x: z.number(),
       y: z.number(),
       w: z.number(),
@@ -23,8 +26,9 @@ const cases = defineCollection({
       // Big section with a label on the left: Problem, Decisions, Result…
       z.object({
         type: z.literal('section'),
-        label: z.string(),
+        label: z.string().optional(), // empty = text without a heading
         paragraphs: z.array(z.string()).default([]),
+        stats: z.array(z.object({ label: z.string(), value: z.string(), big: z.boolean().default(false) })).default([]), // rows in Result; big = the value in large serif
         notes: z.array(z.string()).default([]),
         anchor: z.string().optional(),
       }),
@@ -33,8 +37,9 @@ const cases = defineCollection({
         type: z.literal('step'),
         number: z.coerce.string(),
         title: z.string(),
-        text: z.string(),
-        label: z.string().optional(),
+        text: z.string(), // a blank line starts a new paragraph; [link text](https://…) makes a link
+        label: z.string().optional(), // a section heading shown on the left, e.g. "Decisions"
+        anchor: z.string().optional(),
         notes: z.array(z.string()).default([]),
       }),
       // One image or video per screen, in its own proportions

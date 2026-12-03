@@ -1,13 +1,14 @@
 number: "17"
 order: 16
-ready: false
+ready: true
 kind: Brand
 skills:
 - Packaging
-- Workflow & AI
+- "Workflow & AI"
 year: 2026
 title: Packaging that fits the price of the drink
 homeTitle: A functional drink — packaging that fits its price
+stripTitle: Packaging that fits the price of the drink
 description: A functional drink in sachets. I took the box from a few AI pictures to a format, an exact drawing, a print-house sample and product photos.
 hook: A functional drink in sachets. I took the box from a few AI pictures to a format, an exact drawing, a print-house sample and product photos.
 facts:
@@ -27,20 +28,107 @@ opening:
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/functional-drink/o01.webp
 - x: 689
   y: 30
   w: 322
   h: 263
+  image: ../../assets/cases/functional-drink/o02.webp
 - x: 460
   y: 391
   w: 210
   h: 263
+  image: ../../assets/cases/functional-drink/o03.webp
 - x: 920
   y: 391
   w: 210
   h: 263
+  image: ../../assets/cases/functional-drink/o04.webp
 - x: 1150
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/functional-drink/o05.webp
+blocks:
+- type: section
+  label: Problem
+  paragraphs:
+  - The client came without a packaging concept, only visualisations generated in ChatGPT. They didn’t work as packaging, so the first thing the client asked for was help with the format.
+  - The drink comes in sachets, and the box had to fit its price.
+  notes:
+  - The brand is under NDA, so names and main copy are blurred.
+- type: figure
+  caption: "Fig. 1 — the start: a ChatGPT picture, not a box"
+  image: ../../assets/cases/functional-drink/f01-where-we-started.webp
+  ratio: 1.812
+- type: step
+  number: "01"
+  title: The category sets the price.
+  text: Most competitors sell a box of sticks or sachets with a tear-off top. Once opened, the box becomes the container until the product runs out.
+- type: figure
+  caption: Fig. 2 — tear-off boxes that become containers
+  image: ../../assets/cases/functional-drink/f02-the-category.webp
+  ratio: 5.428
+- type: step
+  number: "02"
+  title: Options inside the budget.
+  text: My first ideas, a rigid magnetic box and a sliding box with a ribbon, would have cost too much for the price of the drink. So competitors became the budget benchmark. Copying their boxes didn’t suit this brand, and the client felt the same, so I suggested options and generated a first mockup at the real sachet size right away.
+- type: figure
+  caption: Fig. 3 — three options and a first mockup
+  image: ../../assets/cases/functional-drink/f03-options.webp
+  ratio: 4.799
+- type: step
+  number: "03"
+  title: A box the print house already knew.
+  text: The engineers at the client’s print house recognised the type, a flip-top box like a cigarette pack, and made the first sample.
+- type: figure
+  caption: Fig. 4 — the first sample
+  image: ../../assets/cases/functional-drink/f04-print-house-sample.webp
+  ratio: 2.879
+- type: step
+  number: "04"
+  title: A drawing with exact dimensions.
+  text: "Together with Claude I drew the box from the print house’s dieline: 14 sachets across the full depth, an insert with a notch so the sachets are easy to reach, and a lid that opens to about 100°."
+  notes:
+  - A 100 × 150 sachet fits the inner space tightly, so we check it with the print house before the run.
+- type: figure
+  caption: Fig. 5 — closed, open, side; in millimetres
+  image: ../../assets/cases/functional-drink/f05-drawing.webp
+  ratio: 2.699
+- type: step
+  number: "05"
+  title: Mockups before print.
+  text: "From the drawing I generated a white mockup in Gemini: the closed box, the open box and a sachet. Then, with Claude, I put the design on it and kept the foil, embossing and paper texture, so the mockup looks close to the real print."
+- type: figure
+  caption: Fig. 6 — a white mockup for any design
+  image: ../../assets/cases/functional-drink/f06-white-mockup.webp
+  ratio: 1.93
+- type: figure
+  caption: Fig. 7 — foil and embossing up close
+  image: ../../assets/cases/functional-drink/f07-design-on-the-mockup.webp
+  ratio: 1.493
+- type: figure
+  caption: Fig. 8
+  image: ../../assets/cases/functional-drink/f08-open-box.webp
+  ratio: 1.493
+- type: step
+  number: "06"
+  title: Photos from the mockup.
+  text: I placed the mockup into a 3D scene for the final photo shoot.
+- type: figure
+  caption: Fig. 9 — the final photo, from the same mockup
+  image: ../../assets/cases/functional-drink/f09-photo-shoot.webp
+  ratio: 1.41
+- type: section
+  label: Result
+  stats:
+  - label: Format
+    value: Flip-top box
+    big: true
+  - label: Sample
+    value: Made by the print house
+    big: true
+  paragraphs:
+  - A flip-top box that fits the price of the drink, a drawing the print house can check against, and product photos made from the mockup.
+credits: Freelance, directly with the client.
 next: brand-is-a-bridge

@@ -3,15 +3,16 @@ order: 13
 ready: false
 kind: Brand
 skills:
-- Workflow & AI
+- "Workflow & AI"
 year: 2025
 title: "14 languages in an afternoon"
 homeTitle: "14 languages in an afternoon"
+stripTitle: "14 languages in an afternoon"
 description: Infographics and store screenshots in many languages were adapted by hand. A plugin and a format for translators cut days to hours, and then the routine moved to another team.
 hook: Infographics and store screenshots in many languages were adapted by hand. A plugin and a format for translators cut days to hours, and then the routine moved to another team.
 facts:
 - label: Role
-  value: Brand & Communication Designer
+  value: "Brand & Communication Designer"
 - label: Company
   value: Promova
 - label: Scope
@@ -26,12 +27,53 @@ opening:
   y: 391
   w: 210
   h: 263
+  image: ../../assets/cases/14-languages/o01.webp
 - x: 690
   y: 391
   w: 210
   h: 263
+  image: ../../assets/cases/14-languages/o02.webp
 - x: 230
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/14-languages/o03.webp
+blocks:
+- type: section
+  label: Problem
+  paragraphs:
+  - Promova’s infographics and store screenshots had to exist in many languages, and every version was adapted by hand.
+  - One infographic took me 15–20 minutes for all its languages.
+- type: figure
+  caption: Fig. 1 — one infographic, two of its languages
+  image: ../../assets/cases/14-languages/f01-one-infographic-two-of-its-languages.webp
+  ratio: 3.057
+- type: section
+  label: Decisions
+  paragraphs:
+  - I started a plugin to change that, and a format that made it work for everyone involved.
+- type: step
+  number: "01"
+  title: A plugin for human translations.
+  text: I designed its logic, and a developer adapted an existing Figma plugin built on ChatGPT so it inserts human translations. With the localisation team I agreed a format for translators, so their texts drop straight into the layouts.
+- type: step
+  number: "02"
+  title: Then I handed it over.
+  text: Routine adaptation didn’t need a designer anymore. So I made templates and mentored a colleague from the SEO team, reviewing the work until it could run without me. My manager doubted the idea at first.
+- type: figure
+  caption: Fig. 2 — the instructions I left behind
+  image: ../../assets/cases/14-languages/f02-the-instructions-i-left-so-the-routine-c.webp
+  ratio: 1.778
+- type: section
+  label: Result
+  stats:
+  - label: One infographic, every language
+    value: ~15 min → 5 min
+    big: true
+  - label: Store screenshots × 14 languages
+    value: days → about 4 hours
+  - label: Infographics adapted
+    value: ~1000
+  paragraphs:
+  - In the end the whole routine scope, plugin included, moved to the SEO team, and designers got their time back for harder work.
 next: event-design

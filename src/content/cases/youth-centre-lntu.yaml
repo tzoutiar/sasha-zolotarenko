@@ -1,6 +1,6 @@
 number: "12"
 order: 9
-ready: false
+ready: true
 kind: Brand
 skills:
 - Identity
@@ -8,6 +8,7 @@ skills:
 year: 2026
 title: "Youth Centre LNTU: an identity anyone can run"
 homeTitle: Youth Centre LNTU — an identity anyone can run
+stripTitle: "Youth Centre LNTU: an identity anyone can run"
 description: "A space that rearranges itself around the people who use it. The identity had to behave the same way: a logic people run themselves, which keeps working after I’m gone."
 hook: "A space that rearranges itself around the people who use it. The identity had to behave the same way: a logic people run themselves, which keeps working after I’m gone."
 facts:
@@ -27,20 +28,99 @@ opening:
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/youth-centre-lntu/o01.webp
 - x: 920
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/youth-centre-lntu/o02.webp
 - x: 460
   y: 390
   w: 210
   h: 262
+  image: ../../assets/cases/youth-centre-lntu/o03.webp
 - x: 690
   y: 391
   w: 210
   h: 263
+  image: ../../assets/cases/youth-centre-lntu/o04.webp
 - x: 1150
   y: 391
   w: 210
   h: 263
-next: 14-languages
+  image: ../../assets/cases/youth-centre-lntu/o05.webp
+blocks:
+- type: section
+  label: Problem
+  paragraphs:
+  - "The centre is a space that rearranges itself around the people who use it. The identity had to behave the same way: a logic people can run themselves, without a fixed face."
+  - And it had to keep working once I was gone.
+- type: section
+  label: Decisions
+  paragraphs:
+  - "Instead of one fixed layout, I designed rules: grid, shapes, colour. Every carrier is made from the same three steps."
+- type: step
+  number: "01"
+  title: Shapes that set the tone.
+  text: A grid gives the structure, and rectangles fill it. Corners come in three values, sharp, medium and fully round, and the same layout reads as urgent, warm or playful. Every poster looks related, and none repeats another.
+- type: figure
+  caption: Fig. 1 — one sign, three kinds of corners
+  ratio: 1.683
+- type: figure
+  caption: Fig. 2 — related posters, none repeated
+  image: ../../assets/cases/youth-centre-lntu/f01-posters-from-one-grid.webp
+  ratio: 1.42
+- type: figure
+  caption: Fig. 3 — other corners, another tone
+  image: ../../assets/cases/youth-centre-lntu/f02-one-layout-many-tones.webp
+  ratio: 1.477
+  video: /media/youth-centre-lntu/fig04-one-layout-many-tones.mp4
+- type: step
+  number: "02"
+  title: Loud colour with rules, type with energy.
+  text: Five saturated colours and no neutrals. One colour always leads, and every pair is checked for contrast. Headlines use two sizes set close together, always centred.¹
+  notes:
+  - Blogger Sans brings softness into the bold voice.
+- type: figure
+  caption: "Fig. 4 — pins: one colour always leads"
+  image: ../../assets/cases/youth-centre-lntu/f03-stickers.webp
+  ratio: 1.683
+- type: figure
+  caption: Fig. 5 — five loud colours, with rules
+  image: ../../assets/cases/youth-centre-lntu/f04-social-media.webp
+  ratio: 1.683
+- type: figure
+  caption: Fig. 6 — dynamic type for a dynamic space
+  image: ../../assets/cases/youth-centre-lntu/f05-type-with-energy.webp
+  ratio: 1.839
+  video: /media/youth-centre-lntu/fig07-type-with-energy.mp4
+- type: step
+  number: "03"
+  title: Three steps for anyone.
+  text: Grid, shapes, colour. With those, the centre’s team can make a social post or a T-shirt that stays recognisable without becoming a template.
+- type: figure
+  caption: Fig. 7 — the three steps on Instagram
+  image: ../../assets/cases/youth-centre-lntu/f06-on-instagram.webp
+  ratio: 1.683
+- type: figure
+  caption: Fig. 8 — and on merch
+  image: ../../assets/cases/youth-centre-lntu/f07-merch.webp
+  ratio: 1.683
+- type: figure
+  caption: Fig. 9 — merch people want to wear
+  image: ../../assets/cases/youth-centre-lntu/f08-a-t-shirt-in-use.webp
+  ratio: 1.683
+- type: figure
+  caption: Fig. 10 — even a cap, without a template
+  image: ../../assets/cases/youth-centre-lntu/f09-a-cap.webp
+  ratio: 1.45
+- type: paper
+  label: What I cut
+  paragraphs:
+  - A separate discovery stage. It wasn’t my first project for a youth organisation, so I already knew what to expect and how to balance it.
+  - The budget was tight again, so the time went into the system instead.
+- type: section
+  label: Result
+  paragraphs:
+  - A wide range of templates ready to use, built on three simple steps, so the centre’s team can keep making new carriers without a designer.
+next: "14-languages"

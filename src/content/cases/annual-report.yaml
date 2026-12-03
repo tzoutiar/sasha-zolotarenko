@@ -1,12 +1,13 @@
 number: "07"
 order: 11
-ready: false
+ready: true
 kind: Print
 skills:
 - Editorial
 year: 2021
 title: An annual report you read like a journey
 homeTitle: An annual report you read like a journey
+stripTitle: An annual report you read like a journey
 description: Right after a big rebrand, the Centre of United Actions expected a standard annual report. I proposed one where every spread moves the story forward, and defended it until the team agreed.
 hook: Right after a big rebrand, the Centre of United Actions expected a standard annual report. I proposed one where every spread moves the story forward, and defended it until the team agreed.
 facts:
@@ -26,16 +27,81 @@ opening:
   y: 391
   w: 210
   h: 263
+  image: ../../assets/cases/annual-report/o01.webp
 - x: 1150
   y: 391
   w: 210
   h: 263
+  image: ../../assets/cases/annual-report/o02.webp
 - x: 230
   y: 391
   w: 322
   h: 262
+  image: ../../assets/cases/annual-report/o03.webp
 - x: 920
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/annual-report/o04.webp
+blocks:
+- type: figure
+  caption: Fig. 1 — the new identity on its first big carrier
+  image: ../../assets/cases/annual-report/f01-report-dsc09622.webp
+  ratio: 1.499
+- type: section
+  label: Problem
+  paragraphs:
+  - "The organisation had just been through a big rebrand, and the team expected a standard annual report: numbers, lists, a photo or two."
+  - A report like that gets skimmed once and filed. And it would have been the first big carrier of the new identity.
+- type: section
+  label: Decisions
+  paragraphs:
+  - I treated the report as a journey through the year, and the new identity as the road it travels on.
+- type: step
+  number: "01"
+  title: A report you read like a journey.
+  text: "Each spread moves the story forward instead of listing results: people and power, decisions, institutions, finances. Numbers sit on the identity’s lines, so the data reads as a route."
+- type: figure
+  caption: Fig. 2 — the journey line
+  image: ../../assets/cases/annual-report/f02-report-publication-order-03.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 3 — data on the lines reads as a route
+  image: ../../assets/cases/annual-report/f03-report-dsc09627.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 4 — even finances move the story
+  image: ../../assets/cases/annual-report/f04-report-publication-order-07.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 5 — the whole year as one route
+  image: ../../assets/cases/annual-report/f05-report-publication-order-08.webp
+  ratio: 1.499
+- type: step
+  number: "02"
+  title: An idea worth defending.
+  text: The team was conservative, so I presented and defended the concept until they agreed.¹
+  notes:
+  - It shipped in print and as a PDF on the Centre’s site.
+- type: figure
+  caption: Fig. 6 — printed, it made sense to the team
+  image: ../../assets/cases/annual-report/f06-report-publication-order-02.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 7 — monitoring on the same route
+  image: ../../assets/cases/annual-report/f07-report-publication-order-04.webp
+  ratio: 1.499
+- type: figure
+  caption: Fig. 8 — the report and its tote bag
+  image: ../../assets/cases/annual-report/f08-c0308.webp
+  ratio: 1.778
+  video: /media/annual-report/fig08-report-and-tote-bag.mp4
+- type: section
+  label: Result
+  paragraphs:
+  - The report shipped in print and online, carrying the new identity into the Centre’s first big publication after the rebrand.
+- type: section
+  label: What I keep
+  paragraphs:
+  - A new idea needs defending as much as designing. The journey worked because I kept showing it until the team could see it too.
 next: history-book

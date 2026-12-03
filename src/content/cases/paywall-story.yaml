@@ -1,6 +1,6 @@
 number: "02"
 order: 6
-ready: false
+ready: true
 kind: Product
 skills:
 - Product thinking
@@ -8,6 +8,7 @@ skills:
 year: 2026
 title: A paywall story built on what people click
 homeTitle: A paywall story built on what people click
+stripTitle: A paywall story built on what people click
 description: "Eleven education paywalls and our own ad data, turned into one story across six screens: feel it, understand it, believe it, buy it."
 hook: "Eleven education paywalls and our own ad data, turned into one story across six screens: feel it, understand it, believe it, buy it."
 facts:
@@ -27,16 +28,77 @@ opening:
   y: 392
   w: 210
   h: 263
+  image: ../../assets/cases/paywall-story/o01.webp
 - x: 803
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/paywall-story/o02.webp
 - x: 1150
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/paywall-story/o03.webp
+  video: /media/paywall-story/opening-video.mp4
+  videoBox:
+    x: 11.43
+    y: 24.19
+    w: 77.14
+    radius: "5.4% / 4.9%"
 - x: 920
   y: 392
   w: 210
   h: 263
+  image: ../../assets/cases/paywall-story/o04.webp
+blocks:
+- type: section
+  label: Problem
+  paragraphs:
+  - I analysed 11 paywalls from education apps, together with Promova’s funnel drop-off. Promova had already tested almost every paywall structure. The story was the part still untested.¹
+  - Promova also has many great features, and only some of them sell. A paywall has room for a few, so I had to choose.
+  notes:
+  - "Structures tested before: comparison tables, trial timelines, review walls, single-screen offers."
+- type: step
+  number: "01"
+  title: Let the ads choose the features.
+  text: "I asked the performance marketers which ads people clicked most. That showed what really catches attention, and it built a bridge: the paywall continues the story the ad started."
+  label: Decisions
+- type: step
+  number: "02"
+  title: Shadowing gets its own place.
+  text: At first it wasn’t even a separate feature. The ad data showed it pulls attention, so I made it one of the story’s main features.
+- type: figure
+  caption: Fig. 1 — features the ads proved, taking turns
+  image: ../../assets/cases/paywall-story/f01-three-features-take-turns.webp
+  ratio: 2.488
+  video: /media/paywall-story/fig01-three-features.mp4
+- type: step
+  number: "03"
+  title: One story across about six screens.
+  text: Feel it, understand it, believe it, buy it. Each screen carries one step, with animation adapted for every language.²
+  notes:
+  - "I invited the UX writer myself: she knows best how each feature works and how to talk about it. She joined at the start and at the end."
+- type: figure
+  caption: Fig. 2 — one step per screen, the price last
+  image: ../../assets/cases/paywall-story/f02-the-story-feel-understand-believe-buy.webp
+  ratio: 1.036
+  video: /media/paywall-story/fig02-one-step-per-screen.mp4
+- type: step
+  number: "04"
+  title: Features chosen for each language.
+  text: Not every language has the same features. In Spanish, flashcards take the place of shadowing, and the table lists only what Spanish learners get. My manager believed it would sell, too.
+- type: figure
+  caption: "Fig. 3 — Spanish: flashcards instead of shadowing"
+  image: ../../assets/cases/paywall-story/f03-three-features-take-turns.webp
+  ratio: 2.488
+  video: /media/paywall-story/fig03-spanish-flashcards.mp4
+- type: paper
+  label: What I cut
+  paragraphs:
+  - Learn with songs is a cool feature, and personally my favourite. The ads showed it attracts less attention than the others.
+  - So it stayed out of the story (with a small sigh from me).
+- type: section
+  label: Result
+  paragraphs:
+  - "Concept. It didn’t ship before I left, so there are no numbers. The case shows how I work in product: research first, then one clear story from the ad to the paywall."
 next: sell-after-the-value

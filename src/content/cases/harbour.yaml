@@ -1,6 +1,6 @@
 number: "11"
 order: 3
-ready: false
+ready: true
 kind: Brand
 skills:
 - Identity
@@ -8,6 +8,7 @@ skills:
 year: 2024
 title: "Harbour: a transport hub between crypto and the bank"
 homeTitle: Harbour — a transport hub between crypto and the bank
+stripTitle: "Harbour: a transport hub between crypto and the bank"
 description: A British neobank that connects crypto and traditional finance in one app. I turned that into a transport hub, where you change between worlds without losing time.
 hook: A British neobank that connects crypto and traditional finance in one app. I turned that into a transport hub, where you change between worlds without losing time.
 facts:
@@ -27,16 +28,129 @@ opening:
   y: 30
   w: 210
   h: 263
+  image: ../../assets/cases/harbour/o01.webp
 - x: 230
   y: 391
   w: 321
   h: 262
+  image: ../../assets/cases/harbour/o02.webp
 - x: 919
   y: 30
   w: 326
   h: 262
+  image: ../../assets/cases/harbour/o03.webp
 - x: 920
   y: 391
   w: 210
   h: 263
+  image: ../../assets/cases/harbour/o04.webp
+blocks:
+- type: section
+  label: Problem
+  paragraphs:
+  - Harbour connects crypto and traditional finance in one app. The identity had to show how usual that is.
+  - "And it had to carry Harbour’s aim to be the most transparent bank in the world: simple and innovative at the same time."
+- type: section
+  label: Decisions
+  paragraphs:
+  - "Harbour is an unusual product, so every decision had to make it feel familiar: first as a bank, then as something new."
+- type: step
+  number: "01"
+  title: Idea. A hub for money.
+  text: "Harbour sounds complicated: crypto and a usual bank account in one app. The client needed people to get it at once, without jargon. A transport hub explains it, because everyone has been in one: trains, buses and planes meet there, and you change between them without losing time. Harbour is that hub for money, where you move between crypto and your bank account just as easily. Blue gradients and glossy icons give it the light, glassy feel of a modern hub."
+- type: figure
+  caption: "Fig. 1 — where the idea comes from: a real hub"
+  image: ../../assets/cases/harbour/f01-in-a-station.webp
+  ratio: 1.377
+- type: figure
+  caption: Fig. 2 — the light, glassy gradient
+  image: ../../assets/cases/harbour/f02-the-app.webp
+  ratio: 1.377
+- type: figure
+  caption: Fig. 3 — the arrow points where to go next
+  image: ../../assets/cases/harbour/f03-posts-in-motion.webp
+  ratio: 1.499
+  video: /media/harbour/fig03-posts-in-motion.mp4
+- type: figure
+  caption: Fig. 4 — each post works as navigation
+  image: ../../assets/cases/harbour/f04-social-media.webp
+  ratio: 1.495
+- type: figure
+  caption: Fig. 5 — glossy icons
+  image: ../../assets/cases/harbour/f05-icons.webp
+  ratio: 1.377
+- type: step
+  number: "02"
+  title: Blue, so it reads as a bank.
+  text: "Blue is the colour of banks, and this was the most important colour choice: Harbour had to feel closer to a bank than to crypto. A dark base and a deep blue gradient, made of two close, semi-transparent colours like light on glass, keep it techy. As in a transport hub, an arrow and a line show where to go next."
+- type: figure
+  caption: Fig. 6 — dark is techy, blue is a bank
+  image: ../../assets/cases/harbour/f06-the-website.webp
+  ratio: 1.377
+- type: figure
+  caption: Fig. 7 — paying bills feels as usual as at a bank
+  image: ../../assets/cases/harbour/f07-on-glass.webp
+  ratio: 1.377
+- type: figure
+  caption: Fig. 8 — arrows and lines lead you on
+  image: ../../assets/cases/harbour/f08-navigation.webp
+  ratio: 1.377
+- type: step
+  number: "03"
+  title: A logo that holds both worlds.
+  text: "Round and sharp shapes, wide and stable letters: unity, stability, innovation."
+- type: figure
+  caption: Fig. 9 — round and sharp in one word
+  image: ../../assets/cases/harbour/f09-the-logo.webp
+  ratio: 1.377
+- type: figure
+  caption: Fig. 10 — as trustworthy as any bank card
+  image: ../../assets/cases/harbour/f10-the-card.webp
+  ratio: 1.032
+- type: figure
+  caption: Fig. 11 — still holds at app-icon size
+  image: ../../assets/cases/harbour/f11-merch-and-the-app-icon.webp
+  ratio: 1.377
+- type: step
+  number: "04"
+  title: "3D that explains, not decorates."
+  text: "The client didn’t like the first 3D graphics of the concept: too abstract. That was why he gave it 7 out of 10. After we talked, I understood he needed 3D to explain what Harbour does as simply as possible. Inspired by classic Windows animations, I drew a few simple isometric drafts and presented the options before anything was rendered.¹"
+  notes:
+  - This was before AI image generation, and rendering glass was expensive and slow, so the drafts protected the 3D budget.
+- type: figure
+  caption: Fig. 12 — a draft to approve before rendering
+  image: ../../assets/cases/harbour/f12-the-sketch.webp
+  ratio: 1.45
+- type: figure
+  caption: Fig. 13 — the approved draft in glass
+  image: ../../assets/cases/harbour/f13-the-same-idea-in-glass.webp
+  ratio: 1.377
+- type: figure
+  caption: Fig. 14 — crypto and pounds, one balance
+  image: ../../assets/cases/harbour/f14-the-glass-in-3d.webp
+  ratio: 1.377
+- type: figure
+  caption: Fig. 15 — the same system carries the investor pitch
+  image: ../../assets/cases/harbour/f15-the-investor-pitch.webp
+  ratio: 1.499
+  video: /media/harbour/fig15-investor-pitch.mp4
+- type: paper
+  label: What I cut
+  paragraphs:
+  - The abstract first 3D direction. It looked impressive, but a neobank this unusual needed pictures that explain.
+  - The client was right, so I let it go instead of defending it.
+- type: section
+  label: Result
+  stats:
+  - label: Client score
+    value: "7 of 10 → satisfied"
+    big: true
+  - label: Built on the system
+    value: the app and the website
+  - label: Investor pitch
+    value: with League
+  paragraphs:
+  - The system was enough for other teams to build the app and the website. Later the client made a video on their own with the same idea.
+  - "[See the app concept by League ↗](https://league.design/portfolio/harbour-mobile-app/)"
+credits: "Made at League Design Agency. Design Director: Mike Samovarov · Team Leader: Aleks Gusakov · Graphic Designer: Sasha Zolotarenko · Creative Project Manager: Maryna Blyzniuk · 3D Designers: Vadim Revin, Dima Khrunov, directed by me · Case Design: Anna Fedorovych, Anton Bukoros, Alina Kovalenko, Dima Kaliberda"
 next: youth-centre-lntu

@@ -5,6 +5,7 @@ import Opening from '../../components/Opening.astro';
 import Blocks from '../../components/Blocks.astro';
 import NextCase from '../../components/NextCase.astro';
 import ShowThrough from '../../components/ShowThrough.astro';
+import { slugify as slug } from '../../lib/md';
 
 export async function getStaticPaths() {
   const cases = await getCollection('cases', (c) => c.data.ready && !c.data.hidden);
@@ -13,8 +14,7 @@ export async function getStaticPaths() {
 const { c } = Astro.props;
 const d = c.data;
 const next = d.next ? await getEntry('cases', d.next) : undefined;
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const sections = d.blocks.filter((b) => b.type === 'section' || b.type === 'paper') as { label: string; anchor?: string }[];
+const sections = d.blocks.filter((b) => (b.type === 'section' || b.type === 'paper' || b.type === 'step') && b.label) as { label: string; anchor?: string }[];
 ---
 <Base title={d.homeTitle} description={d.description}>
   <main>

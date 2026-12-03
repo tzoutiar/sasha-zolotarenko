@@ -2,10 +2,12 @@
 import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { url } from '../lib/url';
+import { md, paras, slugify as slug } from '../lib/md';
 interface Props { c: CollectionEntry<'cases'> }
 const { c } = Astro.props;
 const blocks = c.data.blocks;
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Credits: one person per line
+const creditLines = (c.data.credits ?? '').split(/ · |(?<=\.) (?=[A-Z][^.:]*:)/).filter(Boolean);
 let noteNo = 0;
 // Posters for videos: the still frame shows while the video loads
 const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' && b.video && b.image ? (await getImage({ src: b.image, width: 1015, format: 'webp' })).src : undefined));
@@ -13,29 +15,41 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
 <div class="blocks wrap">
   {blocks.map((b, i) => {
     const poster = posters[i];
-    const last = i === blocks.length - 1;
+    const last = i === blocks.length - 1 && creditLines.length === 0;
     if (b.type === 'section') return (
-      <section class={`grid block section ${last ? 'is-last' : ''}`} id={b.anchor ?? slug(b.label)}>
-        <h2 class="t-section label">{b.label}</h2>
-        <div class="body">{b.paragraphs.map((p) => <p class="t-body">{p}</p>)}</div>
-        <aside class="notes">{b.notes.map((n) => <p class="note"><span class="t-mono">{++noteNo}</span><span class="t-note">{n}</span></p>)}</aside>
+      <section class={`grid block ${b.label ? 'section' : 'plain'} ${last ? 'is-last' : ''}`} id={b.label ? (b.anchor ?? slug(b.label)) : undefined}>
+        {b.label && <h2 class="t-section label">{b.label}</h2>}
+        <div class="body">
+          {b.stats.length > 0 && (
+            <dl class="stats">
+              {b.stats.map((st) => (
+                <div class={`stat ${st.big ? 'big' : ''}`}>
+                  <dt class="t-tag ink-60">{st.label}</dt>
+                  <dd class={st.big ? 't-section' : 't-mono'}>{st.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {b.paragraphs.map((p) => <p class="t-body" set:html={md(p)} />)}
+        </div>
+        <aside class="notes">{b.notes.map((n) => <p class="note"><span class="t-mono">{++noteNo}</span><span class="t-note" set:html={md(n)} /></p>)}</aside>
       </section>
     );
     if (b.type === 'step') return (
-      <section class="grid block step">
+      <section class={`grid block step ${b.label ? 'section' : ''}`} id={b.label ? (b.anchor ?? slug(b.label)) : undefined}>
         {b.label && <h2 class="t-section label">{b.label}</h2>}
         <div class="body step-body">
           <span class="t-tag">{b.number}</span>
           <div class="step-text">
             <h3 class="t-body">{b.title}</h3>
-            <p class="t-body">{b.text}</p>
+            {paras(b.text).map((p) => <p class="t-body" set:html={md(p)} />)}
           </div>
         </div>
-        <aside class="notes">{b.notes.map((n) => <p class="note"><span class="t-mono">{++noteNo}</span><span class="t-note">{n}</span></p>)}</aside>
+        <aside class="notes">{b.notes.map((n) => <p class="note"><span class="t-mono">{++noteNo}</span><span class="t-note" set:html={md(n)} /></p>)}</aside>
       </section>
     );
     if (b.type === 'figure') return (
-      <figure class="grid block figure">
+      <figure class={`grid block figure ${last ? 'is-last' : ''}`}>
         <div class="media" style={!b.image && !b.video ? `aspect-ratio:${b.ratio ?? 1.6}` : undefined}>
           {b.video
             ? <video src={url(b.video)} poster={poster} autoplay muted loop playsinline aria-label={b.alt || b.caption}></video>
@@ -51,12 +65,12 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
         <h2 class="t-section label">{b.label}</h2>
         <div class="paper cut">
           <span class="paper-sheet"></span>
-          {b.paragraphs.map((p) => <p class="t-body">{p}</p>)}
+          {b.paragraphs.map((p) => <p class="t-body" set:html={md(p)} />)}
         </div>
       </section>
     );
   })}
-  {c.data.credits && <p class="grid credits"><span class="t-body muted">{c.data.credits}</span></p>}
+  {creditLines.length > 0 && <div class="grid credits"><p class="t-body">{creditLines.map((l) => <span>{l}</span>)}</p></div>}
 </div>
 
 <dialog class="lightbox" aria-label="Image, enlarged"><img alt="" /><button class="t-mono close">Close ×</button></dialog>
@@ -79,7 +93,7 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
 <style>
   .block { padding-top: 104px; align-items: start; }
   .section { padding-top: 168px; }
-  .section.is-last { padding-bottom: 168px; }
+  .is-last { padding-bottom: 168px; }
   .label { grid-column: 1 / 4; }
   .body { grid-column: 4 / 9; display: flex; flex-direction: column; gap: 22px; }
   .notes { grid-column: 10 / 13; display: flex; flex-direction: column; gap: 18px; padding-top: 4px; }
@@ -98,8 +112,16 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
   .figure figcaption { margin-top: 12px; max-width: 700px; }
 
   .cut { --tp-alpha: 0.88; grid-column: 4 / 9; max-width: 495px; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; }
-  .credits { padding-top: 40px; }
-  .credits span { grid-column: 4 / 9; }
+  .plain { padding-top: 56px; }
+  .step-text p + p { margin-top: 10px; }
+  .body :global(a) { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .stats { display: flex; flex-direction: column; margin: 0 0 8px; }
+  .stat { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .stat:first-child { border-top: 1px solid var(--rule); }
+  .stat dd { margin: 0; text-align: right; }
+  .stat.big { padding: 14px 0; }
+  .credits { padding-top: 40px; padding-bottom: 120px; }
+  .credits p { grid-column: 4 / 9; display: flex; flex-direction: column; }
 
   .lightbox { border: 0; padding: 0; max-width: 96vw; max-height: 96vh; background: var(--paper); }
   .lightbox::backdrop { background: rgb(241 241 238 / 0.92); }
@@ -109,8 +131,10 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
   @media (max-width: 900px) {
     .block { padding-top: 56px; }
     .section { padding-top: 80px; }
-    .section.is-last { padding-bottom: 80px; }
-    .label, .body, .notes, .media, .figure figcaption, .cut, .credits span { grid-column: 1 / -1; }
+    .is-last { padding-bottom: 80px; }
+    .label, .body, .notes, .media, .figure figcaption, .cut, .credits p { grid-column: 1 / -1; }
+    .plain { padding-top: 32px; }
+    .credits { padding-bottom: 64px; }
     .label { margin-bottom: 16px; }
     .notes { padding-top: 16px; }
   }
