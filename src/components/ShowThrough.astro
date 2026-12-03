@@ -1,0 +1,63 @@
+---
+// The back of another page showing through the thin paper:
+// real content from another page, mirrored, at 6% with a 1 px blur (as in Figma).
+import { getCollection, getEntry } from 'astro:content';
+interface Props {
+  kind: 'case' | 'index' | 'sidebar';
+  top: number; // px from the top of the page area it sits in
+  exclude?: string; // don't show the current case on its own back
+}
+const { kind, top, exclude } = Astro.props;
+const cases = (await getCollection('cases', (c) => !c.data.hidden)).sort((a, b) => a.data.order - b.data.order);
+const site = (await getEntry('site', 'main'))!.data;
+const other = cases.find((c) => c.id !== exclude && c.data.blocks.length > 0) ?? cases.find((c) => c.id !== exclude);
+const sections = (other?.data.blocks ?? []).filter((b) => b.type === 'section' || b.type === 'step').slice(0, 4);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<div class={`show-through ${kind}`} style={`top:${top}px`} aria-hidden="true">
+  {kind === 'case' && sections.map((b) => (
+    <div class="st-row">
+      <p class="t-section st-label">{b.type === 'section' ? b.label : ''}</p>
+      <div class="st-body">
+        {b.type === 'section' && b.paragraphs.map((p) => <p class="t-body">{p}</p>)}
+        {b.type === 'step' && <><p class="t-body">{b.number} {b.title}</p><p class="t-body">{b.text}</p></>}
+      </div>
+    </div>
+  ))}
+  {kind === 'index' && cases.map((c, i) => (
+    <div class="st-index-row">
+      <span class="t-tag">{pad(i + 1)}</span>
+      <span class="t-heading">{c.data.homeTitle}</span>
+      <span class="t-tag">{[c.data.kind, ...c.data.skills.slice(0, 2)].join(' · ')}</span>
+      <span class="t-tag">{c.data.year ?? ''}</span>
+    </div>
+  ))}
+  {kind === 'sidebar' && (
+    <div class="st-side">
+      <p class="t-body">{site.intro}</p>
+      <p class="t-tag">Work</p>
+      {['All work', 'Brand', 'Product', 'Print', 'Notes'].map((l) => <p class="t-body">{l}</p>)}
+      <p class="t-tag">What you might look for</p>
+      {['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Presentations', 'Packaging', 'Merch'].map((l) => <p class="t-body">{l}</p>)}
+    </div>
+  )}
+</div>
+
+<style>
+  .show-through {
+    position: absolute; left: var(--margin); right: var(--margin);
+    z-index: -1; pointer-events: none; user-select: none;
+    opacity: 0.06; filter: blur(1px);
+    transform: scaleX(-1);
+  }
+  .show-through * { filter: none; }
+  .st-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: 168px; }
+  .st-row:first-child { padding-top: 0; }
+  .st-label { grid-column: 1 / 4; }
+  .st-body { grid-column: 4 / 9; display: flex; flex-direction: column; gap: 22px; }
+  .st-index-row { display: grid; grid-template-columns: 1fr 7fr 3fr 1fr; gap: var(--gutter); align-items: baseline; padding: 18px 0; border-top: 1px solid var(--ink); }
+  .sidebar { right: auto; width: min(325px, 30%); }
+  .st-side { display: flex; flex-direction: column; gap: 8px; }
+  .st-side .t-tag { margin-top: 48px; }
+  @media (max-width: 900px) { .show-through { display: none; } }
+</style>

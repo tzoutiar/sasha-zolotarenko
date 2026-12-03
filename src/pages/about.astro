@@ -2,11 +2,14 @@
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
+import ShowThrough from '../components/ShowThrough.astro';
 import { url } from '../lib/url';
 const site = (await getEntry('site', 'main'))!.data;
 ---
 <Base title="About">
-  <main class="wrap">
+  <main class="wrap about">
+    <ShowThrough kind="case" top={700} />
+    <ShowThrough kind="index" top={1900} />
     <section class="grid sec first">
       <div class="label"><h1 class="t-section">Hi, I’m Sasha</h1><p class="t-tag muted">About · Kyiv</p></div>
       <div class="body">
@@ -37,6 +40,7 @@ const site = (await getEntry('site', 'main'))!.data;
 </Base>
 
 <style>
+  .about { position: relative; }
   .sec { padding-top: 168px; align-items: start; }
   .first { padding-top: 104px; }
   .last { padding-bottom: 168px; }

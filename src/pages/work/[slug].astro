@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Opening from '../../components/Opening.astro';
 import Blocks from '../../components/Blocks.astro';
 import NextCase from '../../components/NextCase.astro';
+import ShowThrough from '../../components/ShowThrough.astro';
 
 export async function getStaticPaths() {
   const cases = await getCollection('cases', (c) => c.data.ready && !c.data.hidden);
@@ -19,6 +20,8 @@ const sections = d.blocks.filter((b) => b.type === 'section' || b.type === 'pape
   <main>
     <Opening c={c} />
     <div class="case-sheet" data-sheet-page>
+      <ShowThrough kind="index" top={573} />
+      <ShowThrough kind="sidebar" top={2173} />
       <Blocks c={c} />
       {next && !next.data.hidden && <NextCase next={next} />}
     </div>
@@ -43,7 +46,11 @@ const sections = d.blocks.filter((b) => b.type === 'section' || b.type === 'pape
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (sheetPage && !reduceMotion && matchMedia('(min-width: 901px)').matches) {
     let busy = false;
-    const target = () => sheetPage.offsetTop;
+    // Land with the first section label (Problem) just under the header
+    const firstLabel = sheetPage.querySelector<HTMLElement>('.label');
+    const target = () => firstLabel
+      ? Math.round(firstLabel.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76) - 48)
+      : sheetPage.offsetTop;
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const glide = (to: number) => {
       busy = true;
@@ -99,7 +106,7 @@ const sections = d.blocks.filter((b) => b.type === 'section' || b.type === 'pape
 <style>
   .case-sheet {
     position: relative; z-index: 1;
-    background: var(--paper);
+    background: var(--grain-soft), var(--paper);
     box-shadow: 0 -1px 2px rgb(0 0 0 / 0.08), 0 -10px 24px rgb(0 0 0 / 0.05);
   }
   .case-bar {
