@@ -4,7 +4,7 @@ import Logo from './Logo.astro';
 import { url } from '../lib/url';
 const site = (await getEntry('site', 'main'))!.data;
 const cases = await getCollection('cases', (c) => !c.data.hidden);
-const skillOrder = ['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Presentations', 'Packaging', 'Merch', 'Editorial', 'Motion', 'Art direction', 'Workflow & AI'];
+const skillOrder = site.lookFor;
 const skills = skillOrder.map((s) => [s, cases.filter((c) => c.data.skills.includes(s)).length] as const).filter(([, n]) => n > 0);
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -79,20 +79,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
     b.addEventListener('click', () => {
       const on = !soundOn(); setSound(on);
       document.querySelectorAll('[data-sound-toggle]').forEach((x) => x.setAttribute('aria-pressed', String(on)));
-      if (on) setTimeout(() => paper('tap'), 30);
+      if (on) setTimeout(() => paper('open'), 30);
     });
   });
-  // A rustle on every click on a link or button (not on the toggle itself);
-  // internal links wait a moment so the sound can start before the page changes.
+  // A paper sound on clicks that open something (not on the toggle itself).
+  // Links to other pages wait a moment so the sound can start before the page changes.
   document.addEventListener('click', (e) => {
     const el = (e.target as HTMLElement).closest('a, button, summary');
     if (!el || el.hasAttribute('data-sound-toggle')) return;
-    paper('tap');
+    paper('open');
     const a = el as HTMLAnchorElement;
-    if (soundOn() && a.tagName === 'A' && a.href && a.origin === location.origin && !a.hasAttribute('download')
-        && !a.target && !(e as MouseEvent).metaKey && !(e as MouseEvent).ctrlKey && a.pathname !== location.pathname) {
+    const page = a.tagName === 'A' && a.href && a.origin === location.origin && !a.hasAttribute('download')
+      && !a.hasAttribute('data-zoom') && !a.target && a.pathname !== location.pathname && a.pathname.endsWith('/');
+    if (soundOn() && page && !(e as MouseEvent).metaKey && !(e as MouseEvent).ctrlKey) {
       e.preventDefault();
-      setTimeout(() => { location.href = a.href; }, 140);
+      setTimeout(() => { location.href = a.href; }, 160);
     }
   }, true);
 

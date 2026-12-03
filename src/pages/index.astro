@@ -16,7 +16,7 @@ const kinds = [
   ['Print', 'Print', cases.filter((c) => c.data.kind === 'Print').length],
   ['Notes', 'Note', cases.filter((c) => c.data.kind === 'Note').length],
 ] as const;
-const skillOrder = ['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Presentations', 'Packaging', 'Merch', 'Editorial', 'Motion', 'Art direction', 'Workflow & AI'];
+const skillOrder = site.lookFor;
 const skills = skillOrder
   .map((s) => [s, cases.filter((c) => c.data.skills.includes(s)).length] as const)
   .filter(([, n]) => n > 0);
@@ -40,14 +40,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
           ))}
         </nav>
 
-        <nav class="list skills-list" aria-label="What you might look for">
-          <p class="t-tag">What you might look for</p>
+        <details class="list skills-list" aria-label="What you might look for">
+          <summary class="t-tag"><span>What you might look for</span><span class="arrow" aria-hidden="true">↓</span></summary>
+          <div class="items">
           {skills.map(([label, n]) => (
             <button class="item t-body ink" data-filter={'skill:' + label} aria-pressed="false">
               <span>{label}</span><span class="t-tag ink-72 count">{pad(n)}</span>
             </button>
           ))}
-        </nav>
+          </div>
+        </details>
 
         <div class="list hello">
           <p class="t-tag">Say hello</p>
@@ -63,7 +65,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           const href = d.ready ? url(`/work/${c.id}/`) : undefined;
           const Tag = href ? 'a' : 'div';
           return (
-            <article class="project" data-kind={d.kind} data-skills={d.skills.join('|')} data-lens={lensOf(d.kind).join(' ')} data-slug={c.id} style={`order:${i}`}>
+            <article class="project" data-kind={d.kind} data-skills={d.skills.join('|')} data-lens={lensOf(d.kind).join(' ')} data-slug={c.id} data-ob={d.orderBrand ?? ''} data-op={d.orderProduct ?? ''} style={`order:${i}`}>
               <span class="num t-tag">({pad(i + 1)})</span>
               <Tag class="card" href={href}>
                 <div class="cover">
@@ -106,7 +108,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   projects.forEach((p, i) => {
     const pi = pick.indexOf(p.dataset.slug!);
     const inLens = lens === 'all' || !lens || p.dataset.lens!.split(' ').includes(lens);
-    p.style.order = String(pi >= 0 ? pi - 1000 : inLens ? i : i + 100);
+    // her own order for this lens (orderBrand / orderProduct), else the default order
+    const own = lens === 'brand' ? p.dataset.ob : lens === 'product' ? p.dataset.op : '';
+    const rank = own ? +own : 100 + i;
+    p.style.order = String(pi >= 0 ? pi - 1000 : inLens ? rank : rank + 500);
   });
   // Numbers count the projects in the section that is shown, in visual order
   const renumber = () => [...projects].filter((p) => !p.hidden)
@@ -123,6 +128,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       p.hidden = !show;
     });
     renumber();
+    if (f.startsWith('skill:')) document.querySelector<HTMLDetailsElement>('.skills-list')!.open = true;
     const note = document.querySelector<HTMLElement>('.filter-note');
     if (note) { note.hidden = !f.startsWith('skill:'); note.querySelector('span')!.textContent = f.slice(6); }
   };
@@ -135,10 +141,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const preBtn = pre && buttons.find((b) => b.dataset.filter === pre);
   if (preBtn) applyFilter(preBtn);
 
-  // The hover paper follows the cursor
+  // The hover paper follows the cursor; a soft rustle when it appears,
+  // tiny crackles while it is moved around
+  const sound = (k: string) => (window as any).paperSound?.(k);
   document.querySelectorAll<HTMLElement>('.cover').forEach((cv) => {
     const paper = cv.querySelector<HTMLElement>('.hover')!;
+    let last = 0, lx = 0, ly = 0;
+    cv.addEventListener('mouseenter', (e) => { sound('hover'); lx = e.clientX; ly = e.clientY; });
     cv.addEventListener('mousemove', (e) => {
+      const now = performance.now(), d = Math.hypot(e.clientX - lx, e.clientY - ly);
+      if (d > 40 && now - last > 110) { sound('brush'); last = now; lx = e.clientX; ly = e.clientY; }
       const r = cv.getBoundingClientRect();
       const x = Math.min(e.clientX - r.left - 30, r.width - paper.offsetWidth);
       const y = Math.min(e.clientY - r.top + 18, r.height - paper.offsetHeight);
@@ -163,6 +175,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .list .t-tag:first-child { margin-bottom: 12px; }
   .item { display: flex; justify-content: space-between; align-items: baseline; text-align: left; width: 100%; }
   .item[aria-pressed='true'] > span:first-child { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .skills-list summary { list-style: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .skills-list summary::-webkit-details-marker { display: none; }
+  .skills-list summary:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+  .skills-list { display: block; }
+  .skills-list .items { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .skills-list[open] .arrow { transform: rotate(180deg); }
   button.item:hover > span:first-child { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
   .projects { grid-column: 6 / 13; display: flex; flex-direction: column; gap: 168px; }

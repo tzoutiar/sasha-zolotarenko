@@ -28,6 +28,8 @@ content:
       - { name: title, label: Big title on the opening, type: string, required: true }
       - { name: stripTitle, label: Short title in the case bar, type: string }
       - { name: order, label: Position on Home (1 = first), type: number, required: true }
+      - { name: orderBrand, label: "Position for Brand links (?for=brand); empty = after the numbered ones", type: number }
+      - { name: orderProduct, label: "Position for Product links (?for=product); empty = after the numbered ones", type: number }
       - { name: ready, label: Case page is ready, type: boolean }
       - { name: hidden, label: Hide from the site, type: boolean }
       - name: kind
@@ -37,10 +39,11 @@ content:
         options:
           values: [Brand, Product, Print, Note]
       - name: skills
-        label: Tags (What you might look for)
+        label: Tags (What you might look for) — a new tag must also be added in Site → What you might look for
         type: select
         options:
           multiple: true
+          creatable: true
           values:
             - Identity
             - Product thinking
@@ -76,6 +79,10 @@ content:
           - { name: w, label: Width, type: number }
           - { name: h, label: Height, type: number }
           - { name: alt, label: Alt text, type: string }
+          - name: video
+            label: Video over this photo (MP4, optional)
+            type: file
+            options: { media: videos }
       - name: blocks
         label: Story
         type: block
@@ -85,15 +92,24 @@ content:
           - name: section
             label: Section (Problem, Decisions, Result…)
             fields:
-              - { name: label, label: Label, type: string }
-              - { name: paragraphs, label: Paragraphs, type: text, list: true }
+              - { name: label, label: "Label (empty = text without a heading)", type: string }
+              - name: stats
+                label: Result rows (label on the left, value on the right)
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: Label, type: string }
+                  - { name: value, label: Value, type: string }
+                  - { name: big, label: Big value (serif), type: boolean }
+              - { name: paragraphs, label: "Paragraphs (a link: [text](https://…))", type: text, list: true }
               - { name: notes, label: Notes on the margin, type: text, list: true }
           - name: step
             label: Numbered step
             fields:
+              - { name: label, label: "Section heading on the left (only on the first step of a section)", type: string }
               - { name: number, label: Number, type: string }
               - { name: title, label: Title, type: string }
-              - { name: text, label: Text, type: text }
+              - { name: text, label: "Text (empty line = new paragraph; a link: [text](https://…))", type: text }
               - { name: notes, label: Notes on the margin, type: text, list: true }
           - name: figure
             label: Figure (image or video)
@@ -103,6 +119,8 @@ content:
                 label: Video (MP4, optional)
                 type: file
                 options: { media: videos }
+              - { name: embed, label: "Live page inside the figure (URL, optional)", type: string }
+              - { name: ratio, label: "Width ÷ height (only for an empty figure or an embed)", type: number }
               - { name: caption, label: Caption, type: string }
               - { name: alt, label: Alt text, type: string }
           - name: paper
@@ -140,6 +158,10 @@ content:
             fields:
               - { name: brand, label: Brand CV, type: file, options: { media: cv } }
               - { name: product, label: Product CV, type: file, options: { media: cv } }
+          - name: lookFor
+            label: What you might look for (tags, in this order; a tag shows only if a case has it)
+            type: string
+            list: true
           - name: faq
             label: FAQ
             type: object

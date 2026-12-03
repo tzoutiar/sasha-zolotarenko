@@ -12,6 +12,19 @@ main:
   cv:
     brand: cv/Sasha-Zolotarenko-CV-Brand.pdf
     product: cv/Sasha-Zolotarenko-CV-Product.pdf
+  lookFor:
+    - Identity
+    - Product thinking
+    - Design systems
+    - UX & flows
+    - Web & sales pages
+    - Presentations
+    - Packaging
+    - Merch
+    - Editorial
+    - Motion
+    - Art direction
+    - Workflow & AI
   faq:
     - q: Where are you based, and do you work remotely?
       a: Kyiv, Ukraine, UTC+2. Open to remote. I’ve worked with clients in the UK and the US and set call times that suit both sides.

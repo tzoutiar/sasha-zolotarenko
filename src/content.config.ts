@@ -64,6 +64,8 @@ const cases = defineCollection({
     return z.object({
       number: z.coerce.string(), // case folder number in Figma, e.g. "05"
       order: z.number(), // position on Home and Work index
+      orderBrand: z.number().optional(), // position when the page is opened for Brand (?for=brand); empty = after the numbered ones
+      orderProduct: z.number().optional(), // the same for Product (?for=product)
       ready: z.boolean().default(false), // false = listed, but the page isn't built yet
       hidden: z.boolean().default(false), // true = not shown anywhere yet
       kind: z.enum(['Brand', 'Product', 'Print', 'Note']),
@@ -92,6 +94,8 @@ const site = defineCollection({
     email: z.string(),
     links: z.array(z.object({ label: z.string(), url: z.string() })),
     cv: z.object({ brand: z.string(), product: z.string() }),
+    // "What you might look for": the tags, in the order shown. A tag appears only if some case has it.
+    lookFor: z.array(z.string()).default(['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Presentations', 'Packaging', 'Merch', 'Editorial', 'Motion', 'Art direction', 'Workflow & AI']),
     faq: z.array(z.object({ q: z.string(), a: z.string(), home: z.boolean().default(false) })),
   }),
 });
