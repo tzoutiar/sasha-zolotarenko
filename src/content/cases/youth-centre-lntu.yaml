@@ -5,12 +5,14 @@ kind: Brand
 skills:
 - Identity
 - Design systems
+- Merch
+- Social media
 year: 2026
 title: "Youth Centre LNTU: an identity anyone can run"
 homeTitle: Youth Centre LNTU — an identity anyone can run
 stripTitle: "Youth Centre LNTU: an identity anyone can run"
-description: "A space that rearranges itself around the people who use it. The identity had to behave the same way: a logic people run themselves, which keeps working after I’m gone."
-hook: "A space that rearranges itself around the people who use it. The identity had to behave the same way: a logic people run themselves, which keeps working after I’m gone."
+description: "Three steps, grid, shapes and colour, and the centre’s team makes posters, posts and T-shirts without a designer. None of them repeats another."
+hook: "Three steps, grid, shapes and colour, and the centre’s team makes posters, posts and T-shirts without a designer. None of them repeats another."
 facts:
 - label: Role
   value: Brand designer, solo
@@ -49,7 +51,7 @@ blocks:
   label: Problem
   paragraphs:
   - "The centre is a space that rearranges itself around the people who use it. The identity had to behave the same way: a logic people can run themselves, without a fixed face."
-  - And it had to keep working once I was gone.
+  - And it had to keep working after the project ended.
 - type: section
   label: Decisions
   paragraphs:

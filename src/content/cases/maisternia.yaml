@@ -6,6 +6,10 @@ skills:
 - Identity
 - Packaging
 - "Web & sales pages"
+- Product thinking
+- Social media
+- "Workflow & AI"
+year: 2025
 title: "Maisternia: 122 tools in one box"
 homeTitle: Maisternia — 122 youth-work tools in one box
 stripTitle: "Maisternia: 122 tools in one box"
@@ -107,7 +111,7 @@ blocks:
 - type: step
   number: "04"
   title: A demo to try before buying.
-  text: "Later I vibe-coded an online demo:² draw a card, play the base game or “Guess the word” right from a phone.\n\n[demo.maisternia-youth-work.com.ua →](https://demo.maisternia-youth-work.com.ua)"
+  text: "Later I vibe-coded an online demo:² draw a card, play the base game or “Guess the word” right from a phone. On a phone the cards stay small, just like in the box: the demo should make people want the real game, not replace it.\n\n[demo.maisternia-youth-work.com.ua →](https://demo.maisternia-youth-work.com.ua)"
   notes:
   - My first vibe-coded project.
 - type: figure

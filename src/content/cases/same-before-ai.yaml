@@ -1,0 +1,56 @@
+homeTitle: We looked alike before AI
+title: We looked alike before AI
+stripTitle: We looked alike before AI
+order: 19
+ready: true
+hidden: true
+kind: Note
+skills:
+  - Identity
+year: 2026
+description: >-
+  Designers say portfolios all look the same now, and blame AI. I think
+  sameness is much older, and it is exactly what brand design is for.
+hook: >-
+  Designers say portfolios all look the same now, and blame AI. I think
+  sameness is much older, and it is exactly what brand design is for.
+facts:
+  - label: Kind
+    value: Note
+  - label: About
+    value: Brand identity and sameness
+  - label: Grew from
+    value: Complaints about look-alike portfolios
+  - label: Read
+    value: 1 minute
+blocks:
+  - label: The complaint
+    paragraphs:
+      - >-
+        Almost every day I see posts saying designers’ portfolios all look the
+        same now. AI usually gets the blame.
+    type: section
+  - label: Phones
+    paragraphs:
+      - >-
+        Remember phones. Samsung and Nokia once looked like they came from
+        different planets. Now almost every smartphone is a black rectangle
+        with cameras in the corner. (We can still tell an iPhone from a Pixel,
+        but it’s a game of spot the difference.)
+      - >-
+        Or fashion and car brands, switching one after another to similar
+        grotesques and flat signs. No AI involved.
+    type: section
+  - label: Why
+    paragraphs:
+      - >-
+        Sameness shows up when a brand wants to enter a big market and please
+        everyone at once. AI only sped it up.
+    type: section
+  - label: What’s left
+    paragraphs:
+      - >-
+        People still want something of their own, something they recognise.
+        That’s exactly what brand design works with.
+    type: section
+number: "19"

@@ -1,6 +1,7 @@
 main:
-  intro: "I design identities, and the systems that hold them up: inside apps, on sales pages, on paper. Six years in brand, eight months in product."
-  footer: "Sasha Zolotarenko designs identities and the systems that hold them up. Logo drawn by hand, the rest built in code. All projects shown with permission."
+  intro: "A brand that works like a product. A product that looks like a brand. I’m Sasha, a brand designer from Kyiv who spent most of 2026 inside a product team. Six years, 10+ identities and one card game in a box."
+  introNote: "Some afternoons I’m beading or doing calligraphy. Focus, unfocus, focus again: that keeps my brain fed, not overloaded."
+  footer: "Sasha Zolotarenko, brand and product designer, Kyiv. Logo drawn by hand, the rest built in code (after a lot of talking to Claude). All projects shown with permission."
   email: tzoutiar@gmail.com
   links:
     - label: LinkedIn
@@ -30,8 +31,26 @@ main:
     - src/content/cases/kopilot.yaml
     - src/content/cases/functional-drink.yaml
     - src/content/cases/brand-is-a-bridge.yaml
-  brandOrder: []
-  productOrder: []
+  brandOrder:
+    - src/content/cases/kolo.yaml
+    - src/content/cases/octopi.yaml
+    - src/content/cases/harbour.yaml
+    - src/content/cases/maisternia.yaml
+    - src/content/cases/youth-centre-lntu.yaml
+    - src/content/cases/kopilot.yaml
+    - src/content/cases/functional-drink.yaml
+    - src/content/cases/event-design.yaml
+    - src/content/cases/14-languages.yaml
+    - src/content/cases/annual-report.yaml
+    - src/content/cases/history-book.yaml
+  productOrder:
+    - src/content/cases/bite-sized.yaml
+    - src/content/cases/paywall-story.yaml
+    - src/content/cases/sell-after-the-value.yaml
+    - src/content/cases/sales-page.yaml
+    - src/content/cases/maisternia.yaml
+    - src/content/cases/14-languages.yaml
+    - src/content/cases/brand-is-a-bridge.yaml
   lookFor:
     - Identity
     - Product thinking
@@ -43,14 +62,14 @@ main:
     - Merch
     - Editorial
     - Motion
-    - Art direction
+    - Social media
     - Workflow & AI
   faq:
     - q: Where are you based, and do you work remotely?
       a: Kyiv, Ukraine, UTC+2. Open to remote. I’ve worked with clients in the UK and the US and set call times that suit both sides.
       home: true
     - q: What are your salary expectations?
-      a: From $1,800 a month for a full-time role. The final number depends on the role, the field and the scope, so I’m happy to talk it through.
+      a: It depends on the role, the scope and the field. Tell me a bit about the work, and I’ll name a range that fits it.
       home: true
     - q: Full-time or contract?
       a: Both. As a sole proprietor I can invoice B2B. I work best with a flexible schedule.
@@ -61,19 +80,19 @@ main:
     - q: What roles are you looking for?
       a: Brand designer in a product company, or a product designer where the brand matters. The domain is open.
       home: true
+    - q: What products won’t you work on?
+      a: Ones that deceive users or harm their health.
     - q: What languages do you speak?
       a: Ukrainian (native) and English (C1). I run client calls and presentations in English.
     - q: Where have you worked?
-      a: "Promova: Brand & Communication Designer 2025–26, Product Designer (Monetization) 2026 · League Design Agency: Brand Designer 2021–25 · Centre of United Actions: in-house designer 2020–21"
+      a: "Promova: Brand & Communication Designer 2025–26, Product Designer (Monetization) 2026 · League Design Agency: Brand Designer 2021–25 (credited as Sasha Hevko) · Centre of United Actions: in-house designer 2020–21"
     - q: What’s your education?
       a: Ostroh Academy, Germanic languages and literature · School of Visual Communication · Projector
     - q: What tools do you use?
-      a: Figma, Illustrator, Photoshop, InDesign, After Effects, Jitter, Weblium, Claude, Gemini
-    - q: What’s outside your field?
-      a: Illustration and 3D. I direct 3D artists, I don’t model.
+      a: "Figma (with Figma Motion), Illustrator, Photoshop, InDesign, After Effects, Jitter · AI: Claude, Gemini · Weblium for small sites"
     - q: What’s your process?
-      a: I start from the brief and what the business needs from it, look at what’s already out there, and sketch a few directions. We choose one together, and I test it where it will live — a mockup, a print sample, a screen in the flow — before I hand over files people can keep using.
-    # - q: What work do you enjoy least?
-    #   a: (Sasha's answer)
+      a: "Brief and questions first, then research for bigger projects, then a few directions with references. We pick one together, and I build it out and test it where it will live: a mockup, a print sample, a screen in the flow."
+    - q: What work do you enjoy least?
+      a: "Routine adaptation, like the same layout in fourteen languages, or a technical change with no design question in it. When there’s a lot of it, I look for a way to automate it or hand it over, as I did at Promova."
     - q: Do you do test tasks?
-      a: Yes, when they’re scoped. Have a look through the work here first — I may have done something close already.
+      a: "Yes, when I know what it checks and where the result would live. Have a look through the work here first, I may have done something close already. A big task, like a whole identity, I’d rather do as a short paid project with the team, with calls, the way real work happens."

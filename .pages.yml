@@ -234,6 +234,7 @@ content:
         type: object
         fields:
           - { name: intro, label: Intro on Home, type: text }
+          - { name: introNote, label: Small italic line under the intro, type: text }
           - { name: footer, label: Footer text, type: text }
           - { name: email, label: Email, type: string }
           - name: links
@@ -287,6 +288,7 @@ content:
         type: object
         fields:
           - { name: intro, label: Intro on Home, type: text }
+          - { name: introNote, label: Small italic line under the intro, type: text }
           - { name: footer, label: Footer text, type: text }
           - name: faq
             label: FAQ

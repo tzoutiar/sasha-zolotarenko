@@ -2,8 +2,8 @@ homeTitle: 14 languages in an afternoon
 title: 14 languages in an afternoon
 stripTitle: 14 languages in an afternoon
 order: 13
-ready: false
-hidden: true
+ready: true
+hidden: false
 kind: Brand
 skills:
   - Workflow & AI

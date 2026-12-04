@@ -4,6 +4,7 @@ ready: true
 kind: Print
 skills:
 - Editorial
+- Merch
 year: 2021
 title: An annual report you read like a journey
 homeTitle: An annual report you read like a journey
@@ -80,7 +81,7 @@ blocks:
   notes:
   - It shipped in print and as a PDF on the Centre’s site.
 - type: figure
-  caption: Fig. 6 — printed, it made sense to the team
+  caption: Fig. 6
   image: ../../assets/cases/annual-report/f06-report-publication-order-02.webp
   ratio: 1.499
 - type: figure
@@ -99,5 +100,5 @@ blocks:
 - type: section
   label: What I keep
   paragraphs:
-  - A new idea needs defending as much as designing. The journey worked because I kept showing it until the team could see it too.
+  - The printed proof did more than my arguments. Once the team held it, the journey made sense to them.
 next: history-book

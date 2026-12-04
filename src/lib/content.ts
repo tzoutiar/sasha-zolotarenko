@@ -53,6 +53,7 @@ export const getSite = async (lang: Lang) => {
   return {
     ...en,
     intro: pick(ua?.intro, en.intro),
+    introNote: pick(ua?.introNote, en.introNote),
     footer: pick(ua?.footer, en.footer),
     faq: pick(ua?.faq, en.faq),
     tags: ua?.tags ?? [],

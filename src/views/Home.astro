@@ -39,7 +39,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <ShowThrough kind="case" top={5124} skip={3} />
     <div class="grid body">
       <aside class="sidebar">
-        <p class="t-body intro ink">{site.intro}</p>
+        <div class="intro">
+          <p class="t-body ink">{site.intro}</p>
+          {site.introNote && <p class="t-note ink-72 intro-note">{site.introNote}</p>}
+        </div>
 
         <nav class="list kinds" aria-label={t(lang, 'work')}>
           <p class="t-tag">{t(lang, 'work')}</p>
@@ -185,7 +188,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     display: flex; flex-direction: column; gap: 64px;
   }
   .sidebar::-webkit-scrollbar { display: none; }
-  .intro { margin-bottom: 40px; }
+  .intro { margin-bottom: 40px; display: flex; flex-direction: column; gap: 14px; }
   .list { display: flex; flex-direction: column; gap: 8px; }
   .list .t-tag:first-child { margin-bottom: 12px; }
   .item { display: flex; justify-content: space-between; align-items: baseline; text-align: left; width: 100%; }

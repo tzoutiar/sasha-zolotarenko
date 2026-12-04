@@ -9,11 +9,11 @@ year: 2026
 title: Sell after the value, not before it
 homeTitle: Sell after the value, not before it
 stripTitle: Sell after the value, not before it
-description: Three paywalls in three days were requested. I designed three days of lessons and one paywall at the end, mostly by adapting screens we already had.
-hook: Three paywalls in three days were requested. I designed three days of lessons and one paywall at the end, mostly by adapting screens we already had.
+description: "The request: a paywall after every free lesson, three days in a row. I suggested three days of lessons and one paywall at the end, built mostly from screens we already had."
+hook: "The request: a paywall after every free lesson, three days in a row. I suggested three days of lessons and one paywall at the end, built mostly from screens we already had."
 facts:
 - label: Role
-  value: Product Designer, Monetization
+  value: Product designer
 - label: Company
   value: Promova
 - label: Scope
@@ -21,7 +21,7 @@ facts:
 - label: Team
   value: PM, manager, engineers
 - label: Outcome
-  value: Delivered, not tested before I left
+  value: Delivered, ready to test
 cover: ../../assets/covers/cover-03-sell-after-the-value.webp
 opening:
 - image: ../../assets/cases/sell-after-the-value/o01.webp
@@ -42,7 +42,7 @@ blocks:
   ratio: 2.286
 - type: section
   paragraphs:
-  - Each screen on its own looks fine. The trouble is the story the flow tells.
+  - "Each screen was fine on its own. Then I drew the whole flow and counted: every second screen asked for money."
 - type: step
   number: "01"
   title: Every second screen sells.
@@ -78,7 +78,7 @@ blocks:
   title: A side door, not a new screen.
   text: "The manager was worried we’d lose the people ready to pay after one lesson. Instead of another paywall, I used the AI tutor tab: a banner for those who want everything now, and a tag that says when the next free lesson opens."
 - type: figure
-  caption: "Fig. 4 — the AI tutor tab: a banner, not a paywall"
+  caption: "Fig. 4 — the AI tutor tab: a banner for those ready now"
   image: ../../assets/cases/sell-after-the-value/f04-the-ai-tutor-tab-before-and-after.webp
   ratio: 1.576
 - type: step
@@ -97,5 +97,5 @@ blocks:
 - type: section
   label: Result
   paragraphs:
-  - A flow that sells after people have felt the value. It was delivered and hadn’t been tested before I left.
+  - "The flow and two new screens were delivered to the team. What I’d watch: how many people come back on days two and three, and start → purchase after the recap compared with the old flow."
 next: sales-page

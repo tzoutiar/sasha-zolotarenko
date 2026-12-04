@@ -5,6 +5,9 @@ kind: Brand
 skills:
 - Identity
 - Art direction
+- Design systems
+- Presentations
+- Social media
 year: 2024
 title: "Harbour: a transport hub between crypto and the bank"
 homeTitle: Harbour — a transport hub between crypto and the bank
@@ -19,9 +22,9 @@ facts:
 - label: Scope
   value: Identity and 3D direction
 - label: Team
-  value: Design director Mike Samovarov, team lead Aleks Gusakov, project manager Maryna Blyzniuk; 3D designers Vadim Revin and Dima Khrunov, directed by me
+  value: Design director, team lead, PM; two 3D designers, directed by me
 - label: Outcome
-  value: From 7 of 10 to a satisfied client
+  value: 7/10 after round one → approved; app and site built on it
 cover: ../../assets/covers/cover-10-harbour.webp
 opening:
 - image: ../../assets/cases/harbour/o01.webp
@@ -53,7 +56,7 @@ blocks:
 - type: step
   number: "01"
   title: Idea. A hub for money.
-  text: "Harbour sounds complicated: crypto and a usual bank account in one app. The client needed people to get it at once, without jargon. A transport hub explains it, because everyone has been in one: trains, buses and planes meet there, and you change between them without losing time. Harbour is that hub for money, where you move between crypto and your bank account just as easily. Blue gradients and glossy icons give it the light, glassy feel of a modern hub."
+  text: "Harbour sounds complicated: crypto and a usual bank account in one app. The client needed people to get it at once, without jargon.\n\nA transport hub explains it, because everyone has been in one: trains, buses and planes meet there, and you change between them without losing time. Harbour is that hub for money, where you move between crypto and your bank account just as easily. Blue gradients and glossy icons give it the light, glassy feel of a modern hub."
 - type: figure
   caption: "Fig. 1 — where the idea comes from: a real hub"
   image: ../../assets/cases/harbour/f01-in-a-station.webp
@@ -109,7 +112,7 @@ blocks:
   ratio: 1.377
 - type: step
   number: "04"
-  title: "3D that explains, not decorates."
+  title: "3D that shows what Harbour does."
   text: "The client didn’t like the first 3D graphics of the concept: too abstract. That was why he gave it 7 out of 10. After we talked, I understood he needed 3D to explain what Harbour does as simply as possible. Inspired by classic Windows animations, I drew a few simple isometric drafts and presented the options before anything was rendered.¹"
   notes:
   - This was before AI image generation, and rendering glass was expensive and slow, so the drafts protected the 3D budget.
@@ -139,7 +142,7 @@ blocks:
   label: Result
   stats:
   - label: Client score
-    value: "7 of 10 → satisfied"
+    value: "7/10 → approved"
     big: true
   - label: Built on the system
     value: the app and the website
@@ -148,5 +151,5 @@ blocks:
   paragraphs:
   - The system was enough for other teams to build the app and the website. Later the client made a video on their own with the same idea.
   - "[See the app concept by League ↗](https://league.design/portfolio/harbour-mobile-app/)"
-credits: "Made at League Design Agency. Design Director: Mike Samovarov · Team Leader: Aleks Gusakov · Graphic Designer: Sasha Zolotarenko · Creative Project Manager: Maryna Blyzniuk · 3D Designers: Vadim Revin, Dima Khrunov, directed by me · Case Design: Anna Fedorovych, Anton Bukoros, Alina Kovalenko, Dima Kaliberda"
+credits: "Made at League Design Agency. Design Director: Mike Samovarov · Team Leader: Aleks Gusakov · Brand Designer: Sasha Zolotarenko · Creative Project Manager: Maryna Blyzniuk · 3D Designers: Vadim Revin, Dima Khrunov, directed by me · Case Design: Anna Fedorovych, Anton Bukoros, Alina Kovalenko, Dima Kaliberda"
 next: youth-centre-lntu

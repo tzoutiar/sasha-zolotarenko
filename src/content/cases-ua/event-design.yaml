@@ -1,9 +1,9 @@
 # Ukrainian texts for this case. Photos, order and settings live in the English file.
 # Blocks go in the same order as in the English file; leave a field out to keep the English one.
 file: "event-design"
-title: "Дизайн для події менш ніж за тиждень"
-homeTitle: "Дизайн для події менш ніж за тиждень"
-stripTitle: "Стенд менш ніж за тиждень і мерч без помилок"
+title: "Стенд менш ніж за тиждень і мерч, де перевірене кожне слово"
+homeTitle: "Стенд менш ніж за тиждень і мерч, де перевірене кожне слово"
+stripTitle: "Стенд менш ніж за тиждень і мерч, де перевірене кожне слово"
 description: "Promova на DOU Marketing Day 2025: великий стенд із блоків айдентики менш ніж за тиждень, а потім набір мерчу — кожна річ підготовлена до друку, кожне слово перевірене."
 hook: "Promova на DOU Marketing Day 2025: великий стенд із блоків айдентики менш ніж за тиждень, а потім набір мерчу — кожна річ підготовлена до друку, кожне слово перевірене."
 facts:

@@ -5,6 +5,7 @@ kind: Product
 skills:
 - Product thinking
 - Motion
+- "UX & flows"
 year: 2026
 title: A paywall story built on what people click
 homeTitle: A paywall story built on what people click
@@ -13,7 +14,7 @@ description: "Eleven education paywalls and our own ad data, turned into one sto
 hook: "Eleven education paywalls and our own ad data, turned into one story across six screens: feel it, understand it, believe it, buy it."
 facts:
 - label: Role
-  value: Product Designer, Monetization
+  value: Product designer
 - label: Company
   value: Promova
 - label: Scope
@@ -21,7 +22,7 @@ facts:
 - label: Team
   value: PM, engineers, UX writer
 - label: Outcome
-  value: Concept, not shipped before I left
+  value: Concept, agreed with PM and engineering
 cover: ../../assets/covers/cover-02-paywall-story.webp
 opening:
 - image: ../../assets/cases/paywall-story/o01.webp
@@ -96,5 +97,5 @@ blocks:
 - type: section
   label: Result
   paragraphs:
-  - "Concept. It didn’t ship before I left, so there are no numbers. The case shows how I work in product: research first, then one clear story from the ad to the paywall."
+  - "A concept the PM and engineers agreed on. It didn’t ship, so there are no numbers yet. What I’d test first: the new story against the current paywall on start → purchase, and the Spanish version against the general one."
 next: sell-after-the-value

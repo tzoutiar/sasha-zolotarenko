@@ -101,6 +101,7 @@ const site = defineCollection({
   loader: file('./src/content/site/site.yaml'),
   schema: z.object({
     intro: z.string(),
+    introNote: z.string().optional(), // a small italic line under the intro, like a margin note
     footer: z.string(),
     email: z.string(),
     links: z.array(z.object({ label: z.string(), url: z.string() })),
@@ -148,6 +149,7 @@ const siteUa = defineCollection({
   loader: file('./src/content/site/site-ua.yaml'),
   schema: z.object({
     intro: z.string().optional(),
+    introNote: z.string().optional(),
     footer: z.string().optional(),
     faq: z.array(z.object({ q: z.string(), a: z.string(), home: z.boolean().default(false) })).optional(),
     // how each tag of "What you might look for" reads in Ukrainian

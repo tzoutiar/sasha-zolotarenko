@@ -9,11 +9,11 @@ year: 2026
 title: A sales page where the plan is the spine
 homeTitle: A sales page where the plan is the spine
 stripTitle: A sales page where the plan is the spine
-description: Before-and-after and the plan were proven, and Promova had tested both. I made the plan the spine of the whole page, and gave the before-and-after a feeling people know.
-hook: Before-and-after and the plan were proven, and Promova had tested both. I made the plan the spine of the whole page, and gave the before-and-after a feeling people know.
+description: "Every strong sales page shows a before-and-after and a plan, and Promova had tested both. So I kept them and changed how they’re built: the plan became the spine of the page."
+hook: "Every strong sales page shows a before-and-after and a plan, and Promova had tested both. So I kept them and changed how they’re built: the plan became the spine of the page."
 facts:
 - label: Role
-  value: Product Designer, Monetization
+  value: Product designer
 - label: Company
   value: Promova
 - label: Scope
@@ -21,7 +21,7 @@ facts:
 - label: Team
   value: PM
 - label: Outcome
-  value: Delivered, not tested before I left
+  value: Delivered as the bolder of two options
 cover: ../../assets/covers/cover-04-sales-page.webp
 opening:
 - image: ../../assets/cases/sales-page/o01.webp
@@ -52,7 +52,7 @@ blocks:
   label: Problem
   paragraphs:
   - "The best sales pages on the market do two things: they open on a before-and-after state, and they show the plan. Both are proven, and Promova had already tested both. So the real brief was to find a new way to run ideas that already work, so there would be something new left to test."
-  - "That made it an execution problem more than an invention one. With a proven structure, the difference has to come from how it’s built: who is in the pictures, and whether the plan reads like a plan or like a chart."
+  - "So the work was in the details: who is in the pictures, and whether the plan reads like a plan or like a chart."
 - type: figure
   caption: "Fig. 1 — the market: before-and-after, the plan as a graph"
   image: ../../assets/cases/sales-page/f01-what-the-market-does.webp
@@ -102,5 +102,5 @@ blocks:
 - type: section
   label: Result
   paragraphs:
-  - Delivered as the ambitious one of two options, and not tested before I left.
+  - I delivered two options, and this is the bolder one. The block above is how I’d judge it.
 next: kolo

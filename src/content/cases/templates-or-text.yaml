@@ -1,0 +1,70 @@
+homeTitle: Templates first, or text first?
+title: Templates first, or text first?
+stripTitle: Templates first, or text first?
+order: 18
+ready: true
+hidden: true
+kind: Note
+skills:
+  - Presentations
+year: 2026
+description: >-
+  Clients want to see templates before they write. Designers want the text
+  before they design. Someone has to go first, and I think it should be the
+  designer.
+hook: >-
+  Clients want to see templates before they write. Designers want the text
+  before they design. Someone has to go first, and I think it should be the
+  designer.
+facts:
+  - label: Kind
+    value: Note
+  - label: About
+    value: Presentations and working with clients
+  - label: Grew from
+    value: Client decks at League and in freelance
+  - label: Read
+    value: 2 minutes
+blocks:
+  - label: The loop
+    paragraphs:
+      - >-
+        Almost every client who orders a presentation wants to see templates
+        first. The designer wants the text first.
+      - And while each waits for the other, the deadline creeps up.
+    type: section
+  - label: Their side
+    paragraphs:
+      - >-
+        From the client’s side it makes sense. For years they built decks in
+        PowerPoint or Google Slides, where you pick a template first and it
+        suggests the structure. They won’t invent a new kind of presentation.
+        They just need something to lean on.
+    type: section
+  - label: My side
+    paragraphs:
+      - >-
+        So I give them that support myself, before the text. First I ask what
+        the deck is for. Will it be sent to read, or shown live? On a laptop,
+        a phone or a big screen in a hall? A short pitch, a lecture, something
+        else?
+      - >-
+        Then I build the structure: sections, and a limit for each slide. The
+        client sees right away: one photo here, not thirteen; two sentences
+        here, not a paragraph.¹
+    notes:
+      - >-
+        At League I started making sales presentations in each project’s own
+        style, and it became the agency’s standard.
+    type: section
+  - label: Honestly
+    paragraphs:
+      - >-
+        Does it work perfectly? No. The text still spills over, and PowerPoint
+        quietly shrinks the font.
+      - >-
+        But a designer is the client’s partner, and a partner doesn’t wait for
+        the perfect brief.
+    type: section
+next: same-before-ai
+number: "18"
