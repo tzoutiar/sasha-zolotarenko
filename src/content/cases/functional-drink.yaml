@@ -38,7 +38,8 @@ opening:
     row: "1"
     col: "7"
     span: "3"
-  - phone: true
+  - image: ../../assets/c17-o04.png
+    phone: true
     row: "2"
     col: "5"
     span: "2"
