@@ -4,8 +4,10 @@ import { shownTags } from '../lib/tags';
 // with the title and facts. On scroll the paper slides up and the photos grow.
 import { Image } from 'astro:assets';
 import { url } from '../lib/url';
-import type { CollectionEntry } from 'astro:content';
-interface Props { c: CollectionEntry<'cases'> }
+import type { Case } from '../lib/content';
+import { getSite } from '../lib/content';
+import { langOf, kindLabel, tagLabel } from '../lib/i18n';
+interface Props { c: Case }
 const { c } = Astro.props;
 const d = c.data;
 // Fact strip: always the full 12 columns. Each fact gets 2; the spare columns go,
@@ -22,7 +24,9 @@ import { box, W, H } from '../lib/grid';
 // phone cover: up to six photos, in list order, left / right alternating
 let phoneSlot = 0;
 
-const tagLine = [...shownTags(d.kind, d.skills), d.year].filter(Boolean).join(' · ');
+const lang = langOf(Astro.url);
+const site = await getSite(lang);
+const tagLine = [...shownTags(d.kind, d.skills).map((x, j) => (j === 0 ? kindLabel(lang, x) : tagLabel(lang, x, site.tags))), d.year].filter(Boolean).join(' · ');
 ---
 <section class="opening wrap" data-opening>
   <div class="stage">

@@ -113,4 +113,44 @@ const site = defineCollection({
   }),
 });
 
-export const collections = { cases, site };
+/*
+  Ukrainian texts. One file per case in src/content/cases-ua/ with the same name as the
+  English one. It holds only words: photos, order and settings come from the English file.
+  Blocks are matched by position; a field left empty falls back to English.
+*/
+const uaBlock = z.object({
+  type: z.string().optional(),
+  label: z.string().optional(),
+  paragraphs: z.array(z.string()).optional(),
+  notes: z.array(z.string()).optional(),
+  stats: z.array(z.object({ label: z.string(), value: z.string() })).optional(),
+  title: z.string().optional(),
+  text: z.string().optional(),
+  caption: z.string().optional(),
+  alt: z.string().optional(),
+});
+const casesUa = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/cases-ua' }),
+  schema: z.object({
+    title: z.string().optional(),
+    homeTitle: z.string().optional(),
+    stripTitle: z.string().optional(),
+    description: z.string().optional(),
+    hook: z.string().optional(),
+    facts: z.array(z.object({ label: z.string(), value: z.string() })).optional(),
+    blocks: z.array(uaBlock).default([]),
+    credits: z.string().optional(),
+  }),
+});
+const siteUa = defineCollection({
+  loader: file('./src/content/site/site-ua.yaml'),
+  schema: z.object({
+    intro: z.string().optional(),
+    footer: z.string().optional(),
+    faq: z.array(z.object({ q: z.string(), a: z.string(), home: z.boolean().default(false) })).optional(),
+    // how each tag of "What you might look for" reads in Ukrainian
+    tags: z.array(z.object({ en: z.string(), ua: z.string() })).default([]),
+  }),
+});
+
+export const collections = { cases, site, casesUa, siteUa };

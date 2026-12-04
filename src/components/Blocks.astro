@@ -1,14 +1,16 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
+import type { Case } from '../lib/content';
 import { url } from '../lib/url';
+import { langOf, t } from '../lib/i18n';
 import Cross from './Cross.astro';
 import { md, paras, slugify as slug } from '../lib/md';
-interface Props { c: CollectionEntry<'cases'> }
+interface Props { c: Case }
 const { c } = Astro.props;
+const lang = langOf(Astro.url);
 const blocks = c.data.blocks;
 // Credits: one person per line
-const creditLines = (c.data.credits ?? '').split(/ · |(?<=\.) (?=[A-Z][^.:]*:)/).filter(Boolean);
+const creditLines = (c.data.credits ?? '').split(/ · |(?<=\.) (?=[A-ZА-ЯІЇЄҐ][^.:]*:)/).filter(Boolean);
 let noteNo = 0;
 // Posters for videos: the still frame shows while the video loads
 const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' && b.video && b.image ? (await getImage({ src: b.image, width: 1015, format: 'webp' })).src : undefined));
@@ -60,9 +62,9 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
             ? <video data-inview src={url(b.video)} poster={poster} muted loop playsinline preload="metadata" aria-label={b.alt || b.caption}></video>
             : b.image
               ? <a class="zoom" href={b.image.src} data-zoom><Image src={b.image} alt={b.alt || b.caption} widths={[1015, 2030]} sizes="(max-width: 900px) 100vw, 1015px" /></a>
-              : <div class="media-empty t-tag">Image to come</div>}
+              : <div class="media-empty t-tag">{t(lang, 'imageToCome')}</div>}
         </div>
-        {b.caption && <figcaption class="t-caption">{b.caption}{b.embed && <> · <a href={b.embed} target="_blank" rel="noopener">Open it full screen ↗&#xFE0E;</a></>}</figcaption>}
+        {b.caption && <figcaption class="t-caption">{b.caption}{b.embed && <> · <a href={b.embed} target="_blank" rel="noopener">{t(lang, 'openFull')} ↗&#xFE0E;</a></>}</figcaption>}
       </figure>
     );
     if (b.type === 'paper') return (
@@ -78,8 +80,8 @@ const posters = await Promise.all(blocks.map(async (b) => b.type === 'figure' &&
   {creditLines.length > 0 && <div class="grid credits"><p class="t-body">{creditLines.map((l) => <span>{l}</span>)}</p></div>}
 </div>
 
-<dialog class="lightbox" aria-label="Image, enlarged">
-  <button class="x-btn close" type="button" aria-label="Close"><Cross /></button>
+<dialog class="lightbox" aria-label={lang === 'uk' ? 'Зображення, збільшено' : 'Image, enlarged'}>
+  <button class="x-btn close" type="button" aria-label={t(lang, 'close')}><Cross /></button>
   <figure><img alt="" /><figcaption class="t-caption"></figcaption></figure>
 </dialog>
 

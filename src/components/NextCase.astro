@@ -3,20 +3,23 @@ import { shownTags } from '../lib/tags';
 // "Next case": the next project under a sheet of tracing paper.
 // Scrolling it up to ~40% of the screen turns over to the next case.
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
-import { url } from '../lib/url';
-interface Props { next: CollectionEntry<'cases'> }
+import type { Case } from '../lib/content';
+import { langOf, href as hrefL, t, kindLabel, tagLabel } from '../lib/i18n';
+import { getSite } from '../lib/content';
+interface Props { next: Case }
 const { next } = Astro.props;
 const d = next.data;
 import { box, W, H } from '../lib/grid';
-const href = d.ready ? url(`/work/${next.id}/`) : url('/#work');
+const lang = langOf(Astro.url);
+const site = await getSite(lang);
+const href = d.ready ? hrefL(lang, `/work/${next.id}/`) : hrefL(lang, '/#work');
 // The next case's cover as laid out in Figma (export page "next-<slug>"), if there is one
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/next/*.webp', { eager: true });
 const cover = covers[`../assets/next/next-${next.id}.webp`]?.default;
 ---
-<section class="next wrap" aria-label="Next case" data-next={d.ready ? href : undefined}>
+<section class="next wrap" aria-label={t(lang, 'nextCase')} data-next={d.ready ? href : undefined}>
   <div class="label">
-    <p class="t-tag ink-72">Next case</p>
+    <p class="t-tag ink-72">{t(lang, 'nextCase')}</p>
     <span class="progress" aria-hidden="true"></span>
   </div>
   <a class="block" href={href}>
@@ -27,7 +30,7 @@ const cover = covers[`../assets/next/next-${next.id}.webp`]?.default;
     ); })}
     <div class="sheet paper">
       <span class="paper-sheet"></span>
-      <p class="t-tag ink-72">{shownTags(d.kind, d.skills).join(' · ')}</p>
+      <p class="t-tag ink-72">{shownTags(d.kind, d.skills).map((x, j) => (j === 0 ? kindLabel(lang, x) : tagLabel(lang, x, site.tags))).join(' · ')}</p>
       <p class="t-heading">{d.title} →</p>
     </div>
   </a>

@@ -1,0 +1,66 @@
+---
+import { getSite } from '../lib/content';
+import { langOf, t } from '../lib/i18n';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import ShowThrough from '../components/ShowThrough.astro';
+import { url } from '../lib/url';
+const lang = langOf(Astro.url);
+const site = await getSite(lang);
+// The two About paragraphs; Ukrainian written fresh, not translated word for word
+const intro = lang === 'uk'
+  ? [
+      'Я створюю айдентики й системи, на яких вони тримаються: у застосунках, на сейлз-сторінках, на папері. Шість років у бренді, а з січня 2026 — ще й у продукті, де я зрозуміла, що хороший інтерфейс має ще й продавати.',
+      'Я не стільки впорядковую хаос, скільки роблю з нього щось: шукаю, збираю, поєдную, доки один варіант не стане очевидно правильним для клієнта.',
+    ]
+  : [
+      'I design identities, and the systems that hold them up: inside apps, on sales pages, on paper. Six years in brand, and since January 2026 in product, where I learned that a good interface also has to sell.',
+      'I don’t so much organise chaos as make things out of it: searching, collecting, combining, until one option is clearly the right one for the client.',
+    ];
+---
+<Base title={t(lang, 'aboutTitle')} lang={lang}>
+  <main class="wrap about">
+    <ShowThrough kind="case" top={700} />
+    <ShowThrough kind="index" top={1900} />
+    <section class="grid sec first">
+      <div class="label"><h1 class="t-section">{t(lang, 'hi')}</h1><p class="t-tag muted">{t(lang, 'aboutKyiv')}</p></div>
+      <div class="body">
+        {intro.map((p) => <p class="t-body">{p}</p>)}
+      </div>
+    </section>
+
+    <!-- Portrait and "Hands" come later, when Sasha has the photos and lines. -->
+
+    <section class="grid sec">
+      <div class="label"><h2 class="t-section">{t(lang, 'quickFacts')}</h2><p class="t-tag muted">{t(lang, 'forRecruiters')}</p></div>
+      <div class="body">
+        <p class="t-body muted">{t(lang, 'askedFirst')}</p>
+        <Faq items={site.faq} />
+        <p class="t-body cv">CV · <a href={url('/' + site.cv.brand)} download>{t(lang, 'lensBrand')} ↓</a> · <a href={url('/' + site.cv.product)} download>{t(lang, 'lensProduct')} ↓</a></p>
+      </div>
+    </section>
+
+    <section class="grid sec last">
+      <div class="label"><h2 class="t-section">{t(lang, 'sayHello')}</h2><p class="t-tag muted">{t(lang, 'contactTag')}</p></div>
+      <div class="body">
+        <a class="t-body" href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="t-body links">{site.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗︎</a>)}</p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .about { position: relative; overflow: clip; }
+  .sec { padding-top: 168px; align-items: start; }
+  .first { padding-top: 104px; }
+  .last { padding-bottom: 168px; }
+  .label { grid-column: 1 / 4; display: flex; flex-direction: column; gap: 10px; }
+  .body { grid-column: 4 / 9; display: flex; flex-direction: column; gap: 22px; }
+  .links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .cv { padding-top: 12px; }
+  @media (max-width: 900px) {
+    .sec { padding-top: 80px; row-gap: 20px; }
+    .label, .body { grid-column: 1 / -1; }
+  }
+</style>

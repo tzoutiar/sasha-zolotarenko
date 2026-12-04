@@ -1,7 +1,8 @@
 ---
-import { getEntry } from 'astro:content';
+import { getSite } from '../lib/content';
+import { langOf } from '../lib/i18n';
 import Logo from './Logo.astro';
-const site = (await getEntry('site', 'main'))!.data;
+const site = await getSite(langOf(Astro.url));
 ---
 <footer id="contact" class="site-footer wrap">
   <div class="grid row t-mono">

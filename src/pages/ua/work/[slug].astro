@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import Case from '../../../views/Case.astro';
+export async function getStaticPaths() {
+  const cases = await getCollection('cases', (c) => c.data.ready && !c.data.hidden);
+  return cases.map((c) => ({ params: { slug: c.id }, props: { id: c.id } }));
+}
+---
+<Case id={Astro.props.id} />

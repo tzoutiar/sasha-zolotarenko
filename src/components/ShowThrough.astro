@@ -3,7 +3,8 @@
 // real text from another page, small, mirrored, at 6% with a 1 px blur. No images.
 //   kind="case"  — the start of another case page (labels, text, steps, notes)
 //   kind="index" — the Work index: sidebar + the list of projects
-import { getCollection, getEntry } from 'astro:content';
+import { getCases, getSite } from '../lib/content';
+import { langOf, t, kindLabel, tagLabel } from '../lib/i18n';
 import { md } from '../lib/md';
 interface Props {
   kind: 'case' | 'index';
@@ -13,13 +14,14 @@ interface Props {
   skip?: number; // start a few blocks in, so two backs on one page differ
 }
 const { kind, top, caseId, exclude, skip = 0 } = Astro.props;
-const cases = (await getCollection('cases', (c) => !c.data.hidden)).sort((a, b) => a.data.order - b.data.order);
-const site = (await getEntry('site', 'main'))!.data;
+const lang = langOf(Astro.url);
+const cases = (await getCases(lang, (c) => !c.data.hidden)).sort((a, b) => a.data.order - b.data.order);
+const site = await getSite(lang);
 const withText = cases.filter((c) => c.id !== exclude && c.data.blocks.length > 0);
 const other = withText.find((c) => c.id === caseId) ?? withText[0];
 const blocks = (other?.data.blocks ?? []).filter((b) => b.type === 'section' || b.type === 'step').slice(skip, skip + 5);
 const pad = (n: number) => String(n).padStart(2, '0');
-const kinds = [['All work', cases.length], ['Brand', 0], ['Product', 0], ['Print', 0]].map(([l, n]) => [l, n || cases.filter((c) => c.data.kind === l).length] as const);
+const kinds = ([['All work', cases.length], ['Brand', 0], ['Product', 0], ['Print', 0]] as const).map(([l, n]) => [l === 'All work' ? t(lang, 'allWork') : kindLabel(lang, l), n || cases.filter((c) => c.data.kind === l).length] as const);
 const skills = ['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Packaging', 'Presentations', 'Motion'];
 ---
 <div class={`show-through ${kind}`} style={`top:${top}px`} aria-hidden="true">
@@ -42,19 +44,19 @@ const skills = ['Identity', 'Product thinking', 'Design systems', 'UX & flows', 
     <div class="st-index">
       <div class="st-side">
         <p class="t-body">{site.intro}</p>
-        <p class="t-tag st-gap">Work</p>
+        <p class="t-tag st-gap">{t(lang, 'work')}</p>
         {kinds.map(([l, n]) => <p class="t-body st-item"><span>{l}</span><span class="t-tag">{pad(n)}</span></p>)}
-        <p class="t-tag st-gap">What you might look for</p>
-        {skills.map((l) => <p class="t-body st-item"><span>{l}</span></p>)}
+        <p class="t-tag st-gap">{t(lang, 'lookFor')}</p>
+        {skills.map((l) => <p class="t-body st-item"><span>{tagLabel(lang, l, site.tags)}</span></p>)}
       </div>
       <div class="st-list">
-        <div class="st-li st-head t-tag"><span>No.</span><span>Title</span><span>Field</span><span>Kind</span></div>
+        <div class="st-li st-head t-tag">{lang === 'uk' ? <><span>№</span><span>Назва</span><span>Сфера</span><span>Тип</span></> : <><span>No.</span><span>Title</span><span>Field</span><span>Kind</span></>}</div>
         {cases.map((c, i) => (
           <div class="st-li">
             <span class="t-tag">({pad(i + 1)})</span>
             <span class="t-body">{c.data.homeTitle}</span>
-            <span class="t-tag">{c.data.kind}</span>
-            <span class="t-tag">{c.data.kind === 'Note' ? 'Note' : 'Case'}</span>
+            <span class="t-tag">{kindLabel(lang, c.data.kind)}</span>
+            <span class="t-tag">{kindLabel(lang, c.data.kind === 'Note' ? 'Note' : 'Case')}</span>
           </div>
         ))}
       </div>

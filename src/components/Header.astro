@@ -1,10 +1,14 @@
 ---
-import { getEntry, getCollection } from 'astro:content';
+import { getCases, getSite } from '../lib/content';
+import { langOf, href as H, t, tagLabel, otherLang } from '../lib/i18n';
 import Logo from './Logo.astro';
 import Cross from './Cross.astro';
 import { url } from '../lib/url';
-const site = (await getEntry('site', 'main'))!.data;
-const cases = await getCollection('cases', (c) => !c.data.hidden);
+const lang = langOf(Astro.url);
+const site = await getSite(lang);
+const cases = await getCases(lang, (c) => !c.data.hidden);
+const other = otherLang(Astro.url);
+const tg = (s: string) => tagLabel(lang, s, site.tags);
 const skillOrder = site.lookFor;
 const skills = skillOrder.map((s) => [s, cases.filter((c) => c.data.skills.includes(s)).length] as const).filter(([, n]) => n > 0);
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -12,21 +16,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <!-- No background: the header inverts against what is under it (dark on paper, light on dark images). -->
 <header class="site-header wrap">
   <div class="grid row">
-    <a class="brand t-mono" href={url('/')} aria-label="Sasha Zolotarenko, home">
+    <a class="brand t-mono" href={H(lang, '/')} aria-label={t(lang, 'home')}>
       <Logo />
       <span>Sasha Zolotarenko</span>
     </a>
     <nav class="nav t-mono" aria-label="Main">
       <div class="nav-main">
-        <a href={url('/#work')}>Work</a>
-        <a href={url('/about/')}>About</a>
-        <a href="#contact">Contact</a>
-        <a class="cv-link" href={url('/' + site.cv.brand)} data-brand={url('/' + site.cv.brand)} data-product={url('/' + site.cv.product)} download aria-haspopup="menu">CV ↓</a>
+        <a href={H(lang, '/#work')}>{t(lang, 'work')}</a>
+        <a href={H(lang, '/about/')}>{t(lang, 'about')}</a>
+        <a href="#contact">{t(lang, 'contact')}</a>
+        <a class="cv-link" href={url('/' + site.cv.brand)} data-brand={url('/' + site.cv.brand)} data-product={url('/' + site.cv.product)} download aria-haspopup="menu">{t(lang, 'cv')} ↓</a>
       </div>
-      <div class="nav-end"><button class="sound" type="button" data-sound-toggle aria-pressed="true">Sound <span class="on-label">on</span><span class="off-label">off</span></button>
-      <div class="lang"><span aria-current="true">EN</span> / <span class="dim" title="Ukrainian version coming soon">UA</span></div></div>
+      <div class="nav-end"><button class="sound" type="button" data-sound-toggle aria-pressed="true">{t(lang, 'sound')} <span class="on-label">{t(lang, 'soundOn')}</span><span class="off-label">{t(lang, 'soundOff')}</span></button>
+      <div class="lang">{lang === 'en' ? <><span aria-current="true">EN</span> / <a class="dim" href={other} hreflang="uk" lang="uk">UA</a></> : <><a class="dim" href={other} hreflang="en" lang="en">EN</a> / <span aria-current="true">UA</span></>}</div></div>
     </nav>
-    <button class="menu-btn t-mono" type="button" aria-expanded="false" aria-controls="m-menu">Menu <span class="burger" aria-hidden="true"></span></button>
+    <button class="menu-btn t-mono" type="button" aria-expanded="false" aria-controls="m-menu">{t(lang, 'menu')} <span class="burger" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -34,41 +38,41 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <div id="m-menu" class="m-menu paper" hidden>
   <span class="paper-sheet"></span>
   <div class="m-top wrap">
-    <a class="brand t-mono" href={url('/')}><Logo /><span>Sasha Zolotarenko</span></a>
-    <button class="m-close x-btn" type="button" aria-label="Close"><Cross /></button>
+    <a class="brand t-mono" href={H(lang, '/')}><Logo /><span>Sasha Zolotarenko</span></a>
+    <button class="m-close x-btn" type="button" aria-label={t(lang, 'close')}><Cross /></button>
   </div>
   <div class="m-body wrap">
     <nav class="m-links" aria-label="Main">
-      <a class="t-heading" href={url('/#work')}>Work</a>
-      <a class="t-heading" href={url('/about/')}>About</a>
-      <a class="t-heading" href="#contact" data-close>Contact</a>
-      <a class="t-heading m-cv" href={url('/' + site.cv.brand)} download>CV Brand ↓ <span class="t-mono">PDF</span></a>
-      <a class="t-heading m-cv" href={url('/' + site.cv.product)} download>CV Product ↓ <span class="t-mono">PDF</span></a>
+      <a class="t-heading" href={H(lang, '/#work')}>{t(lang, 'work')}</a>
+      <a class="t-heading" href={H(lang, '/about/')}>{t(lang, 'about')}</a>
+      <a class="t-heading" href="#contact" data-close>{t(lang, 'contact')}</a>
+      <a class="t-heading m-cv" href={url('/' + site.cv.brand)} download>{t(lang, 'cvBrand')} ↓ <span class="t-mono">PDF</span></a>
+      <a class="t-heading m-cv" href={url('/' + site.cv.product)} download>{t(lang, 'cvProduct')} ↓ <span class="t-mono">PDF</span></a>
     </nav>
     <div class="m-block">
-      <p class="t-tag">Work shown for</p>
+      <p class="t-tag">{t(lang, 'workShownFor')}</p>
       <div class="m-lens t-body">
-        <a href={url('/?for=brand')} data-home={url('/')} data-lens="brand">Brand</a>
-        <a href={url('/?for=product')} data-home={url('/')} data-lens="product">Product</a>
-        <a href={url('/?for=all')} data-home={url('/')} data-lens="all">All</a>
+        <a href={H(lang, '/?for=brand')} data-home={H(lang, '/')} data-lens="brand">{t(lang, 'lensBrand')}</a>
+        <a href={H(lang, '/?for=product')} data-home={H(lang, '/')} data-lens="product">{t(lang, 'lensProduct')}</a>
+        <a href={H(lang, '/?for=all')} data-home={H(lang, '/')} data-lens="all">{t(lang, 'lensAll')}</a>
       </div>
     </div>
     <details class="m-block m-skills">
-      <summary class="t-tag">What you might look for <span aria-hidden="true">↓</span></summary>
+      <summary class="t-tag">{t(lang, 'lookFor')} <span aria-hidden="true">↓</span></summary>
       <ul>
-        {skills.map(([label, n]) => <li><a class="t-body" href={url('/?filter=' + encodeURIComponent('skill:' + label) + '#work')}>{label}<sup class="t-mono">{pad(n)}</sup></a></li>)}
+        {skills.map(([label, n]) => <li><a class="t-body" href={H(lang, '/?filter=' + encodeURIComponent('skill:' + label) + '#work')}>{tg(label)}<sup class="t-mono">{pad(n)}</sup></a></li>)}
       </ul>
     </details>
-    <p class="m-lang t-mono"><span><span aria-current="true">EN</span> / <span class="dim">UA</span></span>
-      <button class="sound t-mono" type="button" data-sound-toggle aria-pressed="true">Sound <span class="on-label">on</span><span class="off-label">off</span></button></p>
+    <p class="m-lang t-mono"><span>{lang === 'en' ? <><span aria-current="true">EN</span> / <a class="dim" href={other} hreflang="uk">UA</a></> : <><a class="dim" href={other} hreflang="en">EN</a> / <span aria-current="true">UA</span></>}</span>
+      <button class="sound t-mono" type="button" data-sound-toggle aria-pressed="true">{t(lang, 'sound')} <span class="on-label">{t(lang, 'soundOn')}</span><span class="off-label">{t(lang, 'soundOff')}</span></button></p>
   </div>
 </div>
 
 <!-- Outside the header, so the paper isn't inverted -->
 <div class="cv-menu paper t-mono" role="menu" hidden>
   <span class="paper-sheet"></span>
-  <a role="menuitem" href={url('/' + site.cv.brand)} download>Brand CV ↓</a>
-  <a role="menuitem" href={url('/' + site.cv.product)} download>Product CV ↓</a>
+  <a role="menuitem" href={url('/' + site.cv.brand)} download>{t(lang, 'brandCv')} ↓</a>
+  <a role="menuitem" href={url('/' + site.cv.product)} download>{t(lang, 'productCv')} ↓</a>
 </div>
 
 <script>

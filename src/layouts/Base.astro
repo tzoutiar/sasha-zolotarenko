@@ -6,20 +6,24 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { url } from '../lib/url';
+import { t, otherLang, type Lang } from '../lib/i18n';
 
 interface Props {
   title?: string;
   description?: string;
   footer?: boolean;
+  lang?: Lang;
 }
-const { title, description = 'Sasha Zolotarenko designs identities, and the systems that hold them up: inside apps, on sales pages, on paper.', footer = true } = Astro.props;
-const pageTitle = title ? `${title} — Sasha Zolotarenko` : 'Sasha Zolotarenko — brand and product designer';
+const { lang = 'en', title, footer = true } = Astro.props;
+const description = Astro.props.description || t(lang, 'siteDescription');
+const name = lang === 'uk' ? 'Саша Золотаренко' : 'Sasha Zolotarenko';
+const pageTitle = title ? `${title} — ${name}` : t(lang, 'siteTitle');
 // Periodica is only loaded in local previews (desktop licence). On the live site
 // it will come from Rentafont web hosting; until then the free fallback serif is used.
 const localFonts = import.meta.env.LOCAL_FONTS === '1' || process.env.LOCAL_FONTS === '1';
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang === 'uk' ? 'uk' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,6 +32,7 @@ const localFonts = import.meta.env.LOCAL_FONTS === '1' || process.env.LOCAL_FONT
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" hreflang={lang === 'uk' ? 'en' : 'uk'} href={otherLang(Astro.url)} />
     {/* Periodica web fonts from Rentafont (order 333929, licensed for tzoutiar.github.io/sasha-zolotarenko).
         Local previews use the desktop files instead (npm run local). */}
     {!localFonts && (

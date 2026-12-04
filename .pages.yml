@@ -168,6 +168,52 @@ content:
       - { name: next, label: Next case (file name without .yaml), type: string }
       - { name: number, label: Case number in Figma, type: string }
 
+  - name: casesUa
+    label: Cases — Ukrainian texts
+    type: collection
+    path: src/content/cases-ua
+    format: yaml
+    extension: yaml
+    filename: "{fields.file}.yaml"
+    view:
+      fields: [homeTitle]
+      primary: homeTitle
+      sort: [homeTitle]
+    fields:
+      - { name: file, label: "File name of the English case, without .yaml (e.g. kolo) — only for a new case", type: string }
+      - { name: homeTitle, label: Title on Home, type: string }
+      - { name: title, label: Big title on the opening, type: string }
+      - { name: stripTitle, label: Short title in the case bar, type: string }
+      - { name: hook, label: Line under the title, type: text }
+      - { name: description, label: Description for search and link previews, type: text }
+      - name: facts
+        label: Fact strip (same order as in English)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
+      - name: blocks
+        label: "Blocks — same order as in the English case; fill only the fields that block has"
+        type: object
+        list: true
+        fields:
+          - { name: type, label: "Type (section, step, figure, paper) — keep as in English", type: string }
+          - { name: label, label: Label on the left, type: string }
+          - { name: title, label: Step title, type: string }
+          - { name: text, label: Step text, type: text }
+          - { name: paragraphs, label: Paragraphs, type: text, list: true }
+          - name: stats
+            label: Numbers
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: value, label: Value, type: string }
+          - { name: notes, label: Side notes, type: text, list: true }
+          - { name: caption, label: Figure caption, type: string }
+          - { name: alt, label: Image description for screen readers, type: string }
+      - { name: credits, label: Credits, type: text }
   - name: site
     label: Site texts, contacts, FAQ, CV
     type: file
@@ -221,3 +267,30 @@ content:
               - { name: q, label: Question, type: string }
               - { name: a, label: Answer, type: text }
               - { name: home, label: Also on Home (Quick answers), type: boolean }
+  - name: siteUa
+    label: Site texts — Ukrainian
+    type: file
+    path: src/content/site/site-ua.yaml
+    format: yaml
+    fields:
+      - name: main
+        label: Site (Ukrainian)
+        type: object
+        fields:
+          - { name: intro, label: Intro on Home, type: text }
+          - { name: footer, label: Footer text, type: text }
+          - name: faq
+            label: FAQ
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: Answer, type: text }
+              - { name: home, label: Also on Home (Quick answers), type: boolean }
+          - name: tags
+            label: How tags read in Ukrainian
+            type: object
+            list: true
+            fields:
+              - { name: en, label: Tag in English, type: string }
+              - { name: ua, label: In Ukrainian, type: string }

@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Opening from '../components/Opening.astro';
+import Blocks from '../components/Blocks.astro';
+import NextCase from '../components/NextCase.astro';
+import ShowThrough from '../components/ShowThrough.astro';
+import { slugify as slug } from '../lib/md';
+
+import { getCase } from '../lib/content';
+import { langOf, t } from '../lib/i18n';
+interface Props { id: string }
+const lang = langOf(Astro.url);
+const c = (await getCase(lang, Astro.props.id))!;
+const d = c.data;
+const next = d.next ? await getCase(lang, d.next) : undefined;
+const sections = d.blocks.filter((b) => (b.type === 'section' || b.type === 'paper' || b.type === 'step') && b.label) as { label: string; anchor?: string }[];
+---
+<Base title={d.homeTitle} description={d.description} lang={lang}>
+  <main>
+    <Opening c={c} />
+    <div class="case-sheet" data-sheet-page>
+      <ShowThrough kind="case" caseId={d.next} exclude={c.id} top={480} />
+      <ShowThrough kind="index" top={2700} />
+      <ShowThrough kind="case" caseId={d.next} exclude={c.id} skip={3} top={5000} />
+      <Blocks c={c} />
+      {next && !next.data.hidden && <NextCase next={next} />}
+    </div>
+  </main>
+
+  <!-- Case bar at the bottom: title on the left, sections on the right, reading progress on top.
+       Like the header, it has no background and inverts against what's under it. -->
+  <div class="case-bar wrap" data-casebar>
+    <span class="progress" aria-hidden="true"></span>
+    <div class="grid bar-row">
+      <p class="t-mono bar-title">{d.stripTitle ?? d.homeTitle}</p>
+      <nav class:list={['bar-nav', { wide: lang === 'uk' }]} aria-label={t(lang, 'sections')}>
+        {sections.map((s) => <a class="t-tag" href={`#${s.anchor ?? slug(s.label)}`} data-target={s.anchor ?? slug(s.label)}>{s.label}</a>)}
+      </nav>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-casebar]');
+  const opening = document.querySelector<HTMLElement>('[data-opening]');
+  if (bar && opening) {
+    const progress = bar.querySelector<HTMLElement>('.progress')!;
+    const links = [...bar.querySelectorAll<HTMLAnchorElement>('[data-target]')];
+    const targets = links.map((a) => document.getElementById(a.dataset.target!)).filter(Boolean) as HTMLElement[];
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = scrollY, vh = innerHeight;
+      const start = opening.offsetTop + opening.offsetHeight * 0.6;
+      const end = document.documentElement.scrollHeight - vh;
+      bar.classList.toggle('show', y > start && y < end - 40);
+      progress.style.transform = `scaleX(${Math.min(1, Math.max(0, (y - start) / (end - start)))})`;
+      // current section = the last one whose top has passed the middle of the screen
+      let cur = -1;
+      targets.forEach((t, i) => { if (t.getBoundingClientRect().top < vh * 0.5) cur = i; });
+      links.forEach((a, i) => a.classList.toggle('on', i === cur));
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>
+
+<style>
+  .case-sheet {
+    position: relative; z-index: 1; overflow: clip;
+    background: var(--grain-soft), var(--paper);
+    box-shadow: 0 -1px 2px rgb(0 0 0 / 0.08), 0 -10px 24px rgb(0 0 0 / 0.05);
+  }
+  .case-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    color: #fff; mix-blend-mode: difference;
+    opacity: 0; transform: translateY(8px); pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .case-bar:global(.show) { opacity: 1; transform: none; pointer-events: auto; }
+  .progress { position: absolute; left: var(--margin); right: var(--margin); top: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; }
+  .bar-row { padding: 14px 0 18px; align-items: baseline; }
+  .bar-title { grid-column: 1 / 7; }
+  .bar-nav { grid-column: 10 / 13; display: flex; justify-content: space-between; gap: 12px; }
+  .bar-nav a { opacity: 0.55; white-space: nowrap; }
+  .bar-nav.wide { grid-column: 9 / 13; }
+  .bar-nav a:global(.on), .bar-nav a:hover { opacity: 1; text-decoration: none; }
+  @media (max-width: 900px) {
+    .case-bar, .case-bar.show { display: none !important; }
+    .bar-nav, .progress { display: none; }
+    .bar-title { grid-column: 1 / -1; }
+  }
+</style>
