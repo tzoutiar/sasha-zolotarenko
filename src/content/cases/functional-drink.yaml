@@ -26,21 +26,19 @@ facts:
     value: Figma, Illustrator, Gemini, Claude
   - label: Outcome
     value: A print-house sample and product photos
-cover: ../../assets/covers/cover-20-functional-drink-box.webp
 opening:
-  - image: ../../assets/cases/functional-drink/o01.webp
+  - image: ../../assets/c17-o01.png
     phone: true
     row: "1"
     col: "3"
     span: "2"
-    height: 263
-  - image: ../../assets/cases/functional-drink/o02.webp
+    height: 284
+  - image: ../../assets/c17-f09-photo-shoot.png
     phone: true
     row: "1"
     col: "7"
     span: "3"
-  - image: ../../assets/cases/functional-drink/o03.webp
-    phone: true
+  - phone: true
     row: "2"
     col: "5"
     span: "2"
