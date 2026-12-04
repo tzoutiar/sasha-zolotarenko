@@ -70,6 +70,10 @@ content:
           - { name: label, label: Label, type: string }
           - { name: value, label: Value, type: string }
       - { name: cover, label: Cover on Home (1340 × 940), type: image }
+      - name: coverVideo
+        label: Animated cover on Home (MP4, optional; plays over the cover)
+        type: file
+        options: { media: videos }
       - name: opening
         label: "Cover photos: on the 12-column grid, 2 rows (as in Figma). Add ?grid to the case address to see the columns"
         type: object

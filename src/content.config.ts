@@ -86,6 +86,7 @@ const cases = defineCollection({
       hook: z.string().default(''), // text on the hover paper on Home
       facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       cover: image().optional(),
+      coverVideo: z.string().optional(), // a looping MP4 played over the cover on Home (the cover stays as its first frame)
       opening: z.array(cell).default([]),
       blocks: z.array(block).default([]),
       credits: z.string().optional(),

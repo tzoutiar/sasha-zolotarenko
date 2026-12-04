@@ -26,6 +26,7 @@ facts:
     value: Figma, Illustrator, Gemini, Claude
   - label: Outcome
     value: A print-house sample and product photos
+cover: ../../assets/covers/cover-20-functional-drink-box.webp
 opening:
   - image: ../../assets/c17-o01.png
     phone: true

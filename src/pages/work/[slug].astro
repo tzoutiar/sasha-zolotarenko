@@ -87,6 +87,7 @@ const sections = d.blocks.filter((b) => (b.type === 'section' || b.type === 'pap
   .bar-nav a { opacity: 0.55; }
   .bar-nav a:global(.on), .bar-nav a:hover { opacity: 1; text-decoration: none; }
   @media (max-width: 900px) {
+    .case-bar, .case-bar.show { display: none !important; }
     .bar-nav, .progress { display: none; }
     .bar-title { grid-column: 1 / -1; }
   }

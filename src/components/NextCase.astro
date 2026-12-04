@@ -1,4 +1,5 @@
 ---
+import { shownTags } from '../lib/tags';
 // "Next case": the next project under a sheet of tracing paper.
 // Scrolling it up to ~40% of the screen turns over to the next case.
 import { Image } from 'astro:assets';
@@ -26,7 +27,7 @@ const cover = covers[`../assets/next/next-${next.id}.webp`]?.default;
     ); })}
     <div class="sheet paper">
       <span class="paper-sheet"></span>
-      <p class="t-tag ink-72">{[d.kind, ...d.skills].join(' · ')}</p>
+      <p class="t-tag ink-72">{shownTags(d.kind, d.skills).join(' · ')}</p>
       <p class="t-heading">{d.title} →</p>
     </div>
   </a>
