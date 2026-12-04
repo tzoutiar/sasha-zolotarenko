@@ -11,6 +11,8 @@ import { url, lensOf } from '../lib/url';
 const lang = langOf(Astro.url);
 const site = await getSite(lang);
 const tg = (s: string) => tagLabel(lang, s, site.tags);
+// a case can sit under more than one kind (e.g. Brand, and Print for its merch)
+const isKind = (c: { data: { kind: string; alsoKinds: string[] } }, k: string) => c.data.kind === k || c.data.alsoKinds.includes(k);
 // Order: the list in Site → "Order on Home" (drag to reorder in Pages CMS); cases not in it follow by their own number
 const slugOf = (v: string) => v.split('/').pop()!.replace(/\.ya?ml$/, '');
 const rankIn = (list: string[], id: string) => { const i = list.map(slugOf).indexOf(id); return i < 0 ? null : i + 1; };
@@ -19,10 +21,10 @@ const cases = (await getCases(lang, (c) => !c.data.hidden)).sort((a, b) =>
 
 const kinds = [
   [t(lang, 'allWork'), 'all', cases.length],
-  [kindLabel(lang, 'Brand'), 'Brand', cases.filter((c) => c.data.kind === 'Brand').length],
-  [kindLabel(lang, 'Product'), 'Product', cases.filter((c) => c.data.kind === 'Product').length],
-  [kindLabel(lang, 'Print'), 'Print', cases.filter((c) => c.data.kind === 'Print').length],
-  [t(lang, 'notes'), 'Note', cases.filter((c) => c.data.kind === 'Note').length],
+  [kindLabel(lang, 'Brand'), 'Brand', cases.filter((c) => isKind(c, 'Brand')).length],
+  [kindLabel(lang, 'Product'), 'Product', cases.filter((c) => isKind(c, 'Product')).length],
+  [kindLabel(lang, 'Print'), 'Print', cases.filter((c) => isKind(c, 'Print')).length],
+  [t(lang, 'notes'), 'Note', cases.filter((c) => isKind(c, 'Note')).length],
 ] as const;
 const skillOrder = site.lookFor;
 const skills = skillOrder
@@ -73,7 +75,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           const href = d.ready ? hrefL(lang, `/work/${c.id}/`) : undefined;
           const Tag = href ? 'a' : 'div';
           return (
-            <article class="project" data-kind={d.kind} data-skills={d.skills.join('|')} data-lens={lensOf(d.kind).join(' ')} data-slug={c.id} data-ob={rankIn(site.brandOrder, c.id) ?? d.orderBrand ?? ''} data-op={rankIn(site.productOrder, c.id) ?? d.orderProduct ?? ''} style={`order:${i}`}>
+            <article class="project" data-kind={[d.kind, ...d.alsoKinds].join(' ')} data-skills={d.skills.join('|')} data-lens={[...new Set([d.kind, ...d.alsoKinds].flatMap(lensOf))].join(' ')} data-slug={c.id} data-ob={rankIn(site.brandOrder, c.id) ?? d.orderBrand ?? ''} data-op={rankIn(site.productOrder, c.id) ?? d.orderProduct ?? ''} style={`order:${i}`}>
               <span class="num t-tag">({pad(i + 1)})</span>
               <Tag class="card" href={href}>
                 <div class="cover">
@@ -133,10 +135,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const f = b.dataset.filter!;
     buttons.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === f)));
     projects.forEach((p) => {
-      const show = f === 'all' || p.dataset.kind === f || (f.startsWith('skill:') && p.dataset.skills!.split('|').includes(f.slice(6)));
+      const show = f === 'all' || p.dataset.kind!.split(' ').includes(f) || (f.startsWith('skill:') && p.dataset.skills!.split('|').includes(f.slice(6)));
       p.hidden = !show;
     });
     renumber();
+    // remember the filter in the address, so switching language or sharing the link keeps it
+    const q = new URLSearchParams(location.search);
+    if (f === 'all') q.delete('filter'); else q.set('filter', f);
+    history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash);
     if (f.startsWith('skill:')) document.querySelector<HTMLDetailsElement>('.skills-list')!.open = true;
     const note = document.querySelector<HTMLElement>('.filter-note');
     if (note) { note.hidden = !f.startsWith('skill:'); const map = JSON.parse(document.querySelector<HTMLElement>('#work')!.dataset.tags || '{}'); note.querySelector('span')!.textContent = map[f.slice(6)] || f.slice(6); }

@@ -2,6 +2,7 @@ number: "05"
 order: 1
 ready: true
 kind: Brand
+alsoKinds: [Print]
 skills:
 - Identity
 - Presentations

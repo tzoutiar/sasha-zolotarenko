@@ -77,6 +77,8 @@ const cases = defineCollection({
       ready: z.boolean().default(false), // false = listed, but the page isn't built yet
       hidden: z.boolean().default(false), // true = not shown anywhere yet
       kind: z.enum(['Brand', 'Product', 'Print', 'Note']),
+      // also listed under these kinds in Work (e.g. a brand case with merch also under Print)
+      alsoKinds: z.array(z.enum(['Brand', 'Product', 'Print', 'Note'])).default([]),
       skills: z.array(z.string()).default([]),
       year: z.number().optional(),
       title: z.string(), // big title on the opening

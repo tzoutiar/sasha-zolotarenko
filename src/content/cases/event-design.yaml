@@ -2,6 +2,7 @@ number: "14"
 order: 14
 ready: true
 kind: Brand
+alsoKinds: [Print]
 skills:
 - Merch
 year: 2025

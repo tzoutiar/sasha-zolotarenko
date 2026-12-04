@@ -41,6 +41,12 @@ content:
         required: true
         options:
           values: [Brand, Product, Print, Note]
+      - name: alsoKinds
+        label: Also show under (Work filters) — e.g. Print for a case with merch or packaging
+        type: select
+        options:
+          multiple: true
+          values: [Brand, Product, Print, Note]
       - name: skills
         label: Tags (What you might look for) — a new tag must also be added in Site → What you might look for
         type: select
@@ -69,8 +75,9 @@ content:
         fields:
           - { name: label, label: Label, type: string }
           - { name: value, label: Value, type: string }
-      - { name: cover, label: Cover on Home (1340 × 940), type: image }
+      - { name: cover, label: Cover on Home (1340 × 940), type: image, description: "To replace: click the bin on the picture, then Select (from the library) or Upload a new one, then Save" }
       - name: coverVideo
+        description: "To replace: click the bin next to the file, then Select or Upload a new one, then Save"
         label: Animated cover on Home (MP4, optional; plays over the cover)
         type: file
         options: { media: videos }
@@ -79,7 +86,7 @@ content:
         type: object
         list: true
         fields:
-          - { name: image, label: Photo, type: image }
+          - { name: image, label: Photo, type: image, description: "To replace: click the bin on the picture, then Select (from the library) or Upload a new one, then Save" }
           - { name: phone, label: "Show on phone (phones show up to 6 photos in two columns: 1st left, 2nd right, 3rd left…)", type: boolean, default: true }
           - name: row
             label: Row
@@ -108,6 +115,7 @@ content:
           - { name: w, label: "Exact width, px", type: number }
           - { name: h, label: "Exact height, px", type: number }
           - name: video
+            description: "To replace: click the bin next to the file, then Select or Upload a new one, then Save"
             label: Video over this photo (MP4, optional)
             type: file
             options: { media: videos }
@@ -150,8 +158,9 @@ content:
           - name: figure
             label: Figure (image or video)
             fields:
-              - { name: image, label: Image, type: image }
+              - { name: image, label: Image, type: image, description: "To replace: click the bin on the picture, then Select (from the library) or Upload a new one, then Save" }
               - name: video
+                description: "To replace: click the bin next to the file, then Select or Upload a new one, then Save"
                 label: Video (MP4, optional)
                 type: file
                 options: { media: videos }

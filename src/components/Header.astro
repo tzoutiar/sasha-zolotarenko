@@ -92,6 +92,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   document.addEventListener('click', (e) => {
     const el = (e.target as HTMLElement).closest('a, button, summary');
     if (!el || el.hasAttribute('data-sound-toggle')) return;
+    // EN / UA keeps what you were looking at: the lens, the filter, the place on the page
+    if (el.hasAttribute('hreflang')) { const a = el as HTMLAnchorElement; a.href = a.pathname + location.search + location.hash; }
     paper('open');
     const a = el as HTMLAnchorElement;
     const page = a.tagName === 'A' && a.href && a.origin === location.origin && !a.hasAttribute('download')

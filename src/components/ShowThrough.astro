@@ -21,7 +21,7 @@ const withText = cases.filter((c) => c.id !== exclude && c.data.blocks.length > 
 const other = withText.find((c) => c.id === caseId) ?? withText[0];
 const blocks = (other?.data.blocks ?? []).filter((b) => b.type === 'section' || b.type === 'step').slice(skip, skip + 5);
 const pad = (n: number) => String(n).padStart(2, '0');
-const kinds = ([['All work', cases.length], ['Brand', 0], ['Product', 0], ['Print', 0]] as const).map(([l, n]) => [l === 'All work' ? t(lang, 'allWork') : kindLabel(lang, l), n || cases.filter((c) => c.data.kind === l).length] as const);
+const kinds = ([['All work', cases.length], ['Brand', 0], ['Product', 0], ['Print', 0]] as const).map(([l, n]) => [l === 'All work' ? t(lang, 'allWork') : kindLabel(lang, l), n || cases.filter((c) => c.data.kind === l || c.data.alsoKinds.includes(l)).length] as const);
 const skills = ['Identity', 'Product thinking', 'Design systems', 'UX & flows', 'Web & sales pages', 'Packaging', 'Presentations', 'Motion'];
 ---
 <div class={`show-through ${kind}`} style={`top:${top}px`} aria-hidden="true">
