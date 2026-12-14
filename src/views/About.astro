@@ -23,7 +23,7 @@ const intro = lang === 'uk'
     <ShowThrough kind="case" top={700} />
     <ShowThrough kind="index" top={1900} />
     <section class="grid sec first">
-      <div class="label"><h1 class="t-section">{t(lang, 'hi')}</h1><p class="t-tag muted">{t(lang, 'aboutKyiv')}</p></div>
+      <div class="label"><h1 class="t-section">{t(lang, 'hi')}</h1></div>
       <div class="body">
         {intro.map((p) => <p class="t-body">{p}</p>)}
       </div>
@@ -32,7 +32,7 @@ const intro = lang === 'uk'
     <!-- Portrait and "Hands" come later, when Sasha has the photos and lines. -->
 
     <section class="grid sec">
-      <div class="label"><h2 class="t-section">{t(lang, 'quickFacts')}</h2><p class="t-tag muted">{t(lang, 'forRecruiters')}</p></div>
+      <div class="label"><h2 class="t-section">{t(lang, 'quickFacts')}</h2></div>
       <div class="body">
         <p class="t-body muted">{t(lang, 'askedFirst')}</p>
         <Faq items={site.faq} />
@@ -41,7 +41,7 @@ const intro = lang === 'uk'
     </section>
 
     <section class="grid sec last">
-      <div class="label"><h2 class="t-section">{t(lang, 'sayHello')}</h2><p class="t-tag muted">{t(lang, 'contactTag')}</p></div>
+      <div class="label"><h2 class="t-section">{t(lang, 'sayHello')}</h2></div>
       <div class="body">
         <a class="t-body" href={`mailto:${site.email}`}>{site.email}</a>
         <p class="t-body links">{site.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗︎</a>)}</p>
