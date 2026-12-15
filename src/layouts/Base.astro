@@ -31,7 +31,9 @@ const localFonts = import.meta.env.LOCAL_FONTS === '1' || process.env.LOCAL_FONT
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    <link rel="icon" href={url('/favicon.ico')} sizes="32x32" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="alternate" hreflang={lang === 'uk' ? 'en' : 'uk'} href={otherLang(Astro.url)} />
     {/* Periodica web fonts from Rentafont (order 333929, licensed for tzoutiar.github.io/sasha-zolotarenko).
         Local previews use the desktop files instead (npm run local). */}

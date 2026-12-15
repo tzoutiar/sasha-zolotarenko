@@ -23,7 +23,7 @@ const frames = kind === 'header'
   : [['her', footHer], ['a', footA], ['b', footB], ['c', footC]];
 const rest = kind === 'header' ? 'b' : 'her';
 ---
-<span class:list={['mark', kind === 'header' ? 'mark-h' : 'mark-f']} data-mark={kind} aria-hidden="true">
+<span class:list={['mark', kind === 'header' ? 'mark-h' : 'mark-f']} data-mark={kind} data-rest={rest} aria-hidden="true">
   {frames.map(([k, s]) => <span class:list={['f', { on: k === rest }]} data-f={k} set:html={svg(s)} />)}
 </span>
 
@@ -31,8 +31,9 @@ const rest = kind === 'header' ? 'b' : 'her';
   .mark { position: relative; display: inline-block; flex: none; line-height: 0; overflow: visible; }
   .mark-h { width: 35px; height: 20px; }
   .mark-f { display: block; width: 328px; max-width: 100%; height: 42px; }
-  .f { position: absolute; left: 0; top: 50%; transform: translateY(-50%); visibility: hidden; pointer-events: none; }
-  .f.on { visibility: visible; }
+  /* display (not visibility) so Safari repaints each drawing inside the blended header */
+  .f { position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: none; pointer-events: none; }
+  .f.on { display: block; }
   .mark-f .f :global(svg) { max-width: calc(100vw - 40px); height: auto; }
 </style>
 
@@ -41,7 +42,11 @@ const rest = kind === 'header' ? 'b' : 'her';
   const FRAME = 110; // ms per drawing, like stop-motion on paper
 
   type Mark = HTMLElement & { _t?: number };
-  const show = (m: Mark, k: string) => m.querySelectorAll<HTMLElement>('.f').forEach((f) => f.classList.toggle('on', f.dataset.f === k));
+  const show = (m: Mark, k: string) => {
+    const fs = m.querySelectorAll<HTMLElement>('.f');
+    if (![...fs].some((f) => f.dataset.f === k)) k = m.dataset.rest!; // never leave the mark empty
+    fs.forEach((f) => f.classList.toggle('on', f.dataset.f === k));
+  };
   const play = (m: Mark, seq: string[], done?: () => void) => {
     clearInterval(m._t);
     if (still) { show(m, seq[seq.length - 1]); done?.(); return; }
@@ -87,12 +92,26 @@ const rest = kind === 'header' ? 'b' : 'her';
     brand.addEventListener('blur', () => walk(['213', '107', 'b']));
   });
 
-  // Footer: the same flicking, in the wide marks, each time the footer comes into view
-  const FOOT = ['a', 'c', 'b', 'her', 'a', 'c', 'b', 'her'];
+  // Footer: the same flicking, in the wide marks, for as long as the pointer is on it (it links to Home)
+  const FOOT = ['a', 'c', 'b', 'her'];
   document.querySelectorAll<Mark>('[data-mark="footer"]').forEach((m) => {
-    let last = 0;
-    new IntersectionObserver((es) => {
-      if (es[0].isIntersecting && performance.now() - last > 1500) { last = performance.now(); play(m, FOOT); }
-    }, { threshold: 0.6 }).observe(m);
+    const link = m.closest<HTMLElement>('a') || m;
+    let i = 0;
+    const start = () => {
+      clearInterval(m._t);
+      if (still) return;
+      show(m, FOOT[i++ % FOOT.length]);
+      m._t = window.setInterval(() => show(m, FOOT[i++ % FOOT.length]), FRAME);
+    };
+    const stop = () => { clearInterval(m._t); i = 0; show(m, 'her'); };
+    link.addEventListener('mouseenter', start); link.addEventListener('focus', start);
+    link.addEventListener('mouseleave', stop); link.addEventListener('blur', stop);
+  });
+
+  // Back/forward restores the page as it was left (often mid-hover): put everything back at rest
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    document.querySelectorAll<Mark>('[data-mark]').forEach((m) => { clearInterval(m._t); show(m, m.dataset.rest!); });
+    document.querySelectorAll<HTMLElement>('[data-name] > span').forEach((l) => { l.style.visibility = ''; });
   });
 </script>

@@ -1,12 +1,13 @@
 ---
 import { getSite } from '../lib/content';
-import { langOf } from '../lib/i18n';
+import { langOf, href as H, t } from '../lib/i18n';
 import Logo from './Logo.astro';
-const site = await getSite(langOf(Astro.url));
+const lang = langOf(Astro.url);
+const site = await getSite(lang);
 ---
 <footer id="contact" class="site-footer wrap">
   <div class="grid row t-mono">
-    <div class="c1"><Logo kind="footer" /></div>
+    <div class="c1"><a class="home" href={H(lang, '/')} aria-label={t(lang, 'home')}><Logo kind="footer" /></a></div>
     <div class="c2">
       <a href={`mailto:${site.email}`}>{site.email}</a>
       <div class="links">
@@ -21,6 +22,7 @@ const site = await getSite(langOf(Astro.url));
 <style>
   .row { padding: 28px 0 60px; align-items: start; }
   .c1 { grid-column: 1 / 4; margin-top: -11px; overflow: visible; }
+  .home { display: inline-block; max-width: 100%; }
   .c2 { grid-column: 4 / 7; display: flex; flex-direction: column; gap: 8px; }
   .links { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .c3 { grid-column: 7 / 12; max-width: 555px; }
