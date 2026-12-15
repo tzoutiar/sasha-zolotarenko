@@ -2,7 +2,7 @@ homeTitle: 14 languages in an afternoon
 title: 14 languages in an afternoon
 stripTitle: 14 languages in an afternoon
 order: 13
-ready: true
+ready: false
 hidden: false
 kind: Brand
 skills:
@@ -99,3 +99,4 @@ blocks:
     type: section
 next: event-design
 number: "13"
+alsoKinds: []
