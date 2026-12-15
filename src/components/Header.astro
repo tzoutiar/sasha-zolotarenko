@@ -12,13 +12,16 @@ const tg = (s: string) => tagLabel(lang, s, site.tags);
 const skillOrder = site.lookFor;
 const skills = skillOrder.map((s) => [s, cases.filter((c) => c.data.skills.includes(s)).length] as const).filter(([, n]) => n > 0);
 const pad = (n: number) => String(n).padStart(2, '0');
+const name = lang === 'uk' ? 'Саша Золотаренко' : 'Sasha Zolotarenko';
+// One span per letter, so the stretching loop can eat the name without moving it
+const letters = [...name].map((ch) => (ch === ' ' ? '\u00a0' : ch));
 ---
 <!-- No background: the header inverts against what is under it (dark on paper, light on dark images). -->
 <header class="site-header wrap">
   <div class="grid row">
     <a class="brand t-mono" href={H(lang, '/')} aria-label={t(lang, 'home')}>
       <Logo />
-      <span>Sasha Zolotarenko</span>
+      <span class="name" data-name>{letters.map((ch) => <span>{ch}</span>)}</span>
     </a>
     <nav class="nav t-mono" aria-label="Main">
       <div class="nav-main">
@@ -38,7 +41,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <div id="m-menu" class="m-menu paper" hidden>
   <span class="paper-sheet"></span>
   <div class="m-top wrap">
-    <a class="brand t-mono" href={H(lang, '/')}><Logo /><span>Sasha Zolotarenko</span></a>
+    <a class="brand t-mono" href={H(lang, '/')}><Logo /><span class="name" data-name>{letters.map((ch) => <span>{ch}</span>)}</span></a>
     <button class="m-close x-btn" type="button" aria-label={t(lang, 'close')}><Cross /></button>
   </div>
   <div class="m-body wrap">

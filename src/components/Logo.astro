@@ -1,14 +1,98 @@
 ---
-// Placeholder mark (the ink loop from Figma). Sasha will draw the real logo by hand.
-interface Props { width?: number }
-const { width = 40 } = Astro.props;
+// Sasha's hand-drawn mark: chaos → a long loop → the solution right next to it.
+// Drawn by her in Figma (file Portfolio, page "Logo — chaos → solution", frame "Logo motion — for the build").
+// Header: three marks of about the same width flick like stop-motion on paper when a page opens;
+// on hover over the logo or the name the loop stretches over the name, in her drawn widths, and eats it.
+// Footer: the same flicking, in the wide marks.
+import headA from '../assets/logo/head-a.svg?raw';
+import headB from '../assets/logo/head-b.svg?raw';
+import headC from '../assets/logo/head-c.svg?raw';
+import s107 from '../assets/logo/stretch-107.svg?raw';
+import s213 from '../assets/logo/stretch-213.svg?raw';
+import s320 from '../assets/logo/stretch-320.svg?raw';
+import footHer from '../assets/logo/foot-her.svg?raw';
+import footA from '../assets/logo/foot-a.svg?raw';
+import footB from '../assets/logo/foot-b.svg?raw';
+import footC from '../assets/logo/foot-c.svg?raw';
+
+interface Props { kind?: 'header' | 'footer' }
+const { kind = 'header' } = Astro.props;
+const svg = (s: string) => s.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+const frames = kind === 'header'
+  ? [['a', headA], ['b', headB], ['c', headC], ['107', s107], ['213', s213], ['320', s320]]
+  : [['her', footHer], ['a', footA], ['b', footB], ['c', footC]];
+const rest = kind === 'header' ? 'b' : 'her';
 ---
-<svg class="logo" width={width} height={width / 2} viewBox="0 0 40 20" fill="none" aria-hidden="true">
-  <defs>
-    <filter id="ink-edge" x="-10%" y="-20%" width="120%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.83" numOctaves="3" seed="2" result="n" />
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </defs>
-  <path filter="url(#ink-edge)" d="M4.667 11.333C4 4.667 28 1.333 34.667 6.667c6 5.333-10 11.333-23.334 10C2.667 15.667 1.333 10 7.333 6.667 13.333 3.333 30.667 4 36 8.667" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
-</svg>
+<span class:list={['mark', kind === 'header' ? 'mark-h' : 'mark-f']} data-mark={kind} aria-hidden="true">
+  {frames.map(([k, s]) => <span class:list={['f', { on: k === rest }]} data-f={k} set:html={svg(s)} />)}
+</span>
+
+<style>
+  .mark { position: relative; display: inline-block; flex: none; line-height: 0; overflow: visible; }
+  .mark-h { width: 35px; height: 20px; }
+  .mark-f { display: block; width: 328px; max-width: 100%; height: 42px; }
+  .f { position: absolute; left: 0; top: 50%; transform: translateY(-50%); visibility: hidden; pointer-events: none; }
+  .f.on { visibility: visible; }
+  .mark-f .f :global(svg) { max-width: calc(100vw - 40px); height: auto; }
+</style>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FRAME = 110; // ms per drawing, like stop-motion on paper
+
+  type Mark = HTMLElement & { _t?: number };
+  const show = (m: Mark, k: string) => m.querySelectorAll<HTMLElement>('.f').forEach((f) => f.classList.toggle('on', f.dataset.f === k));
+  const play = (m: Mark, seq: string[], done?: () => void) => {
+    clearInterval(m._t);
+    if (still) { show(m, seq[seq.length - 1]); done?.(); return; }
+    let i = 0;
+    show(m, seq[i++]);
+    m._t = window.setInterval(() => {
+      if (i < seq.length) show(m, seq[i++]);
+      else { clearInterval(m._t); done?.(); }
+    }, FRAME);
+  };
+
+  // Header: flick a few times when the page opens, then rest
+  const OPEN = ['a', 'c', 'b', 'a', 'c', 'b', 'a', 'b'];
+  document.querySelectorAll<Mark>('[data-mark="header"]').forEach((m) => {
+    setTimeout(() => play(m, OPEN), 180);
+
+    // Hover over the logo or the name: the loop stretches over the name and eats it, letter by letter
+    const brand = m.closest<HTMLElement>('.brand');
+    const letters = brand ? [...brand.querySelectorAll<HTMLElement>('[data-name] > span')] : [];
+    if (!brand) return;
+    const widths: Record<string, number> = {};
+    const eat = (k: string) => {
+      const edge = m.getBoundingClientRect().left + (k in widths ? widths[k] : 35) + 4;
+      letters.forEach((l) => { l.style.visibility = l.getBoundingClientRect().left < edge && k !== 'b' ? 'hidden' : ''; });
+    };
+    // her drawn widths: 35 → 107 → 213 → 320
+    const measure = () => m.querySelectorAll<HTMLElement>('.f').forEach((f) => { widths[f.dataset.f!] = (f.firstElementChild as SVGSVGElement).width.baseVal.value; });
+    measure();
+    let at = 'b';
+    let timer = 0;
+    const walk = (path: string[]) => {
+      clearInterval(m._t); clearInterval(timer);
+      if (still) { at = path[path.length - 1]; show(m, at); eat(at); return; }
+      let i = 0;
+      const step = () => { at = path[i++]; show(m, at); eat(at); if (i >= path.length) clearInterval(timer); };
+      step(); timer = window.setInterval(step, 85);
+    };
+    const ORDER = ['b', '107', '213', '320'];
+    const from = () => Math.max(0, ORDER.indexOf(at));
+    brand.addEventListener('mouseenter', () => walk(ORDER.slice(from() + 1).length ? ORDER.slice(from() + 1) : ['320']));
+    brand.addEventListener('mouseleave', () => walk(ORDER.slice(0, from()).reverse().length ? ORDER.slice(0, from()).reverse() : ['b']));
+    brand.addEventListener('focus', () => walk(ORDER.slice(1)));
+    brand.addEventListener('blur', () => walk(['213', '107', 'b']));
+  });
+
+  // Footer: the same flicking, in the wide marks, each time the footer comes into view
+  const FOOT = ['a', 'c', 'b', 'her', 'a', 'c', 'b', 'her'];
+  document.querySelectorAll<Mark>('[data-mark="footer"]').forEach((m) => {
+    let last = 0;
+    new IntersectionObserver((es) => {
+      if (es[0].isIntersecting && performance.now() - last > 1500) { last = performance.now(); play(m, FOOT); }
+    }, { threshold: 0.6 }).observe(m);
+  });
+</script>

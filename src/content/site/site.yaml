@@ -1,7 +1,7 @@
 main:
   intro: "A brand that works like a product. A product that looks like a brand. I’m Sasha, a brand designer from Kyiv who spent most of 2026 inside a product team. Six years, 10+ identities and one card game in a box."
   introNote: "Some afternoons I’m beading or doing calligraphy. Focus, unfocus, focus again: that keeps my brain fed, not overloaded."
-  footer: "Sasha Zolotarenko, brand and product designer, Kyiv. Logo drawn by hand, the rest built in code (after a lot of talking to Claude). All projects shown with permission."
+  footer: "Sasha Zolotarenko, brand and product designer, Kyiv. Logo drawn by hand, the rest built in code (after a lot of talking to Claude)."
   email: tzoutiar@gmail.com
   links:
     - label: LinkedIn
